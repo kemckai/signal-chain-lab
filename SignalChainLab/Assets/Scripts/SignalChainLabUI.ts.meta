@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/d77d0bda-dc78-49ec-ba98-a6c089e5c170>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 2cf5b19f-b405-4d88-8d97-52c325783ac0
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 2cf5b19f-b405-4d88-8d97-52c325783ac0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5ca3784b-43ac-4bf2-af74-5caf0e4d9ee3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5ca3784b-43ac-4bf2-af74-5caf0e4d9ee3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: b45dd75e-a554-4a75-bf0b-cfc366ebfbd1
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    chainReadoutRoot: false
+    chainTextColor: false
+    chevronLeftIcon: false
+    chevronRightIcon: false
+    controlBarSizeCm: false
+    pauseIcon: false
+    pedalControlBarRoot: false
+    playPauseRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - chainReadoutRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      playPauseRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pedalControlBarRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pauseIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      chevronLeftIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      chevronRightIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      chainTextColor: !<Vec4> {x: 1.000000, y: 0.950000, z: 0.850000, w: 1.000000}
+      controlBarSizeCm: !<Vec2> {x: 0.000000, y: 0.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">SignalChainLabUI – Studio surfaces</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">References</span>"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - // @input SceneObject chainReadoutRoot
+    - // @input SceneObject playPauseRoot
+    - // @input SceneObject pedalControlBarRoot
+    - // @input Asset.Texture pauseIcon
+    - // @input Asset.Texture chevronLeftIcon
+    - // @input Asset.Texture chevronRightIcon
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Settings</span>"}'
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input vec4 chainTextColor = "{1.0, 0.96, 0.88, 1.0}" {"widget":"color"}'
+    - // @input vec2 controlBarSizeCm
+    - '// @ui {"widget":"group_end"}'

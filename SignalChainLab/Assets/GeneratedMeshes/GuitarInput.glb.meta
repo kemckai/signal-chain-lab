@@ -1,0 +1,149 @@
+- !<AssetImportMetadata/b831b8b3-f1a0-4cb0-aacb-fe74584da9da>
+  ImportedAssetIds:
+    .hidden/Voxel_black: !<reference> 3790a968-c123-406a-b789-4b3af5b5a13b
+    081049f9c1bc9a2e: !<reference> 0f9aebea-d3e1-4639-b386-001db93f4c89
+    26ba073d67b9d0dd: !<reference> dd6b2bf4-8ed7-48cb-9283-43fcfa94964a
+    3d476ac03766e06b: !<reference> 9201f183-96b2-4de0-8357-c0b25d522374
+    5febfe7313519abd: !<reference> 30d08079-abb9-4553-9481-8171ea65b00c
+    657c264db4d38ac9: !<reference> 2c7db74e-64b8-4d43-bf35-ec1e892aa605
+    88ab437fd121cc69: !<reference> 9bf511eb-44e4-4900-a322-6048778888c4
+    96e493aa3c8651be: !<reference> 7d69ad41-a978-440c-8139-b9aa92c56281
+    Materials/Voxel_black: !<reference> 45209325-0921-4607-b95b-7f4a53b87241
+    Materials/Voxel_black|Voxel_black|GraphPassInfo: !<reference> 2813ed83-2e58-4fcd-bb4a-580d6f378969
+    Materials/Voxel_cyan: !<reference> 4becf370-721b-4b36-a600-943928648882
+    Materials/Voxel_cyan|Voxel_cyan|GraphPassInfo: !<reference> 7a8e3358-7a24-4b69-bea0-93d74a322467
+    Materials/Voxel_gray: !<reference> 00ac670d-f6ac-48dd-bfac-35945351b69f
+    Materials/Voxel_gray|Voxel_gray|GraphPassInfo: !<reference> 22b1cca7-e562-4444-a128-3d8daf564219
+    Materials/Voxel_iron: !<reference> e86fdb9b-793a-46f6-9a5a-70f754f1d0dd
+    Materials/Voxel_iron|Voxel_iron|GraphPassInfo: !<reference> 67b34e8c-31c1-4d2f-a0f9-2ff792aee585
+    Materials/Voxel_light_gray: !<reference> 531bdede-49a1-4680-95d2-679d483158a3
+    Materials/Voxel_light_gray|Voxel_light_gray|GraphPassInfo: !<reference> f909de82-fa78-4931-b631-36578cae5236
+    Materials/Voxel_white: !<reference> eaccc8a6-f866-47ca-afcb-007724124714
+    Materials/Voxel_white|Voxel_white|GraphPassInfo: !<reference> ec4fba39-b735-469e-867e-cbda9fb574b2
+    Meshes/GuitarInput: !<reference> 6b956374-80bd-4401-9ef7-606af1e45879
+    Meshes/GuitarInput1: !<reference> 44a3b7f5-3d39-4f77-a85d-97ba16d5cd1d
+    Meshes/GuitarInput2: !<reference> 259a19c0-428b-487f-b4c7-083b2d189bfe
+    Meshes/GuitarInput3: !<reference> d949961e-365a-45e3-b6d0-455a282097e4
+    Meshes/GuitarInput4: !<reference> 85dfa321-92a9-4c0d-b8b0-479a9a9161bc
+    Meshes/GuitarInput5: !<reference> c6a9a221-2845-4ee9-acb0-c62ff4c20dd4
+    Scene: !<reference> 6136d4f7-8e2f-4343-bced-53dfa8bb995c
+    c3f4a8f0606cd2dd: !<reference> b9d914b8-f56e-4663-ac67-0e7889548ba1
+    d0dcf60523d07e4b: !<reference> c30d2a32-685e-4824-820b-ab284004f763
+    e410d76e6002c7df: !<reference> 0fbdc380-2444-40e6-a24a-2e14ea00526f
+    e91e5f33e7e771a9: !<reference> 49a79cee-c870-4ab0-a386-16e96c160123
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 6136d4f7-8e2f-4343-bced-53dfa8bb995c
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 1fb19ed1-7e73-41e2-a85f-2acf6c8fa675
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/1fb19ed1-7e73-41e2-a85f-2acf6c8fa675>
+  Prototype: !<ObjectOwner/5c63d915-1855-49ed-814f-fd3296eb14ee>
+    PackagePath: ""
+    objects:
+      - !<own> dd6b2bf4-8ed7-48cb-6d7c-bc03056b69b5
+- !<SceneObject/6c4113ea-6c55-40f9-4324-4560bf5ecf88>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ef30fc09-c30d-4f3a-5359-26ad68487dab
+- !<SceneObject/9bf511eb-44e4-4900-5cdd-9fb78877773b>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> bded2e9f-a8c2-4d85-41df-d657aadff583
+  Components:
+    []
+- !<SceneObject/bded2e9f-a8c2-4d85-41df-d657aadff583>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6c4113ea-6c55-40f9-4324-4560bf5ecf88
+  Components:
+    []
+- !<SceneObject/dd6b2bf4-8ed7-48cb-6d7c-bc03056b69b5>
+  PrefabRemaps:
+    []
+  Name: GuitarInput
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9bf511eb-44e4-4900-5cdd-9fb78877773b
+  Components:
+    []
+- !<RenderMeshVisual/ef30fc09-c30d-4f3a-5359-26ad68487dab>
+  PrefabRemaps:
+    []
+  Name: ""
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> 6137f16e-8900-456e-80b2-5199bcf9d28c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

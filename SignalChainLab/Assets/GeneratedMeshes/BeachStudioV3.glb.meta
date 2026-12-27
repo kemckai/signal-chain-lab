@@ -1,0 +1,685 @@
+- !<AssetImportMetadata/b13e120d-b440-461a-a0d4-3277bd6af06d>
+  ImportedAssetIds:
+    .hidden/Beach_DeepOcean: !<reference> 1b767416-1377-4232-a1d9-8c6e120a39df
+    0c034fcc1cbac294: !<reference> ccd5c854-163c-4716-a5ee-13452d722095
+    0de6385904337635: !<reference> 81b66263-f0ea-4ea3-a26c-607da5c4a645
+    1596edf0c4d144e3: !<reference> d73e3d9e-45d0-4555-935a-b8cfd03e22af
+    26ba073d67b9d0dd: !<reference> beb501ef-cee1-4b02-86c7-59bb97659eef
+    2f41dca223b4884b: !<reference> 3edc441c-96c0-4450-a3ef-a161c36ccbf5
+    4ee38f6ebdd0a243: !<reference> ae4d88ca-20e7-4bfa-82cf-b6b20a9bdf55
+    657c264db4d38ac9: !<reference> 501cdabe-f493-4d8d-b1fd-ee7c3d18bba5
+    714262dc5a7e69f3: !<reference> c3f29c03-207c-413a-98f9-bafcb70a1936
+    719e1d5ae192071b: !<reference> 4cd50b36-8326-43f5-895e-583ad9fcb84d
+    762de1d3de7643a8: !<reference> 96bd1fc0-be1c-41ac-bbd5-1f3331688503
+    7da4f4eb63b657e3: !<reference> 06d2f7f5-fe80-4e16-82a7-f695c953608e
+    803d737089e9143e: !<reference> 4d7f2669-d327-43a6-9fc5-ed8f870943fa
+    83485541ab956698: !<reference> 2c7931f7-ab37-4961-b032-837dcf37a154
+    851b11b430305dda: !<reference> a035a758-3de3-449c-af6a-1856211c46a1
+    88ab437fd121cc69: !<reference> 2e810601-54b7-4eaa-b5d1-52a09a82247c
+    8b1faacbddd3a39f: !<reference> 6e75da0f-0a55-4bd8-ade0-288d46e32512
+    90969d766d174522: !<reference> 3d41d62f-43ed-409e-82eb-0df863d720c2
+    9b8302c8384f224a: !<reference> 7ac25e9c-cbc8-4aff-ab37-37dbb3227c74
+    Materials/Beach_DeepOcean: !<reference> 897e4ec0-95eb-49ef-b0d7-5dfe56d15cfc
+    Materials/Beach_DeepOcean|Beach_DeepOcean|GraphPassInfo: !<reference> 259d9cc8-f19b-402e-a798-5c9e2bf960e6
+    Materials/Beach_Foam: !<reference> 3b2fa240-60c2-4eaa-800a-861cf28a6df7
+    Materials/Beach_Foam|Beach_Foam|GraphPassInfo: !<reference> 055eb7a3-b520-49b1-9507-1e8b02c7d260
+    Materials/Beach_Sand: !<reference> 99aa1530-0c04-41bd-a720-209f1633f8a6
+    Materials/Beach_Sand|Beach_Sand|GraphPassInfo: !<reference> e17ef4fa-d37b-4e5a-a20f-b59ae3f0fc29
+    Materials/Beach_Sky: !<reference> 8902fb5c-aecd-4518-908f-528d6a82df83
+    Materials/Beach_Sky|Beach_Sky|GraphPassInfo: !<reference> d27830be-244a-49ad-b228-f46227a9317d
+    Materials/Beach_Turquoise: !<reference> 0a1c6a66-0bb9-4ff7-a7fb-85b752a5f503
+    Materials/Beach_Turquoise|Beach_Turquoise|GraphPassInfo: !<reference> 5104ed88-3218-4199-ab05-46f66b44f0ff
+    Materials/Miraval_Beam: !<reference> adf53395-6e72-442c-b9f9-3b9f943effb1
+    Materials/Miraval_Beam|Miraval_Beam|GraphPassInfo: !<reference> 79d6d6f5-3fbc-49d0-8001-658f91e8d1cd
+    Materials/Miraval_Plaster: !<reference> 1c2dc71a-71b8-453b-add8-8c950ce486c0
+    Materials/Miraval_Plaster|Miraval_Plaster|GraphPassInfo: !<reference> 1004e52b-03dc-4621-b2d1-3d70069ac542
+    Materials/Miraval_Rug: !<reference> a059b76f-6417-4b54-9196-26a8e681377a
+    Materials/Miraval_Rug|Miraval_Rug|GraphPassInfo: !<reference> eb7d5101-df82-466e-a9c9-7e72ae172e36
+    Materials/Miraval_Stone: !<reference> 34489699-4fb9-423b-a52d-329f9ad19e51
+    Materials/Miraval_Stone|Miraval_Stone|GraphPassInfo: !<reference> ad6677c3-e253-40bb-8f5b-b226a8e07472
+    Materials/Miraval_Terra: !<reference> 8ddbf52f-ce7c-4eb1-b9ae-b6db827c1bb4
+    Materials/Miraval_Terra|Miraval_Terra|GraphPassInfo: !<reference> d211428b-6bf4-478e-b38d-33832d759292
+    Materials/Miraval_Wood: !<reference> 2ba3ad86-a6bf-49e0-bc3c-bec150e90551
+    Materials/Miraval_Wood|Miraval_Wood|GraphPassInfo: !<reference> 045d8d11-8a02-44f4-9370-412ce6a0882b
+    Materials/Palm_Frond: !<reference> 73dd15a8-67cf-4cf2-b6ac-eb2b685a5e6e
+    Materials/Palm_Frond|Palm_Frond|GraphPassInfo: !<reference> ff3f927b-d7ae-45c0-b959-dbee32891269
+    Materials/Palm_Trunk: !<reference> 5acf8b81-41df-4614-ba01-dab63c31e099
+    Materials/Palm_Trunk|Palm_Trunk|GraphPassInfo: !<reference> 34fccf7f-53f2-448c-a8a6-1a11b6343f92
+    Materials/Studio_Brass: !<reference> d10c3441-5679-4f87-90ab-865b226b563a
+    Materials/Studio_Brass|Studio_Brass|GraphPassInfo: !<reference> 98740680-317d-404e-b2e4-fbd2e0cfffbd
+    Materials/Studio_Console: !<reference> 6ca0d4e1-dce2-42de-8374-7e39d365da90
+    Materials/Studio_Console|Studio_Console|GraphPassInfo: !<reference> 4e17b62b-1aec-49bb-a20c-3a7693c41c84
+    Materials/Studio_Cream: !<reference> c7736831-11fd-4086-99c7-e1d2563b8995
+    Materials/Studio_Cream|Studio_Cream|GraphPassInfo: !<reference> 41273cc6-c841-4cdf-822f-8ae0eb05c7bd
+    Materials/Studio_Grille: !<reference> 900b5bec-76fb-4fd1-a73c-cf7dd640a6e9
+    Materials/Studio_Grille|Studio_Grille|GraphPassInfo: !<reference> d759af6d-e939-4920-9b79-a002cca4a87f
+    Materials/Studio_GuitarSun: !<reference> 9229b426-36a9-4910-b898-6f4e9aad2e28
+    Materials/Studio_GuitarSun|Studio_GuitarSun|GraphPassInfo: !<reference> 358c49b9-bcfe-4429-a2df-aff649c50fd4
+    Materials/Studio_LampGlow: !<reference> b3e4ed81-f72b-4358-8183-8494530e6c1a
+    Materials/Studio_LampGlow|Studio_LampGlow|GraphPassInfo: !<reference> 77e389d6-5057-4418-acef-29bc0283e3ab
+    Materials/Studio_Slate: !<reference> 8bd84360-b8ef-41d9-b146-9fb5d1b727c2
+    Materials/Studio_Slate|Studio_Slate|GraphPassInfo: !<reference> ecb9955a-7725-4503-b5cb-936c08fef31a
+    Materials/Studio_Tweed: !<reference> 9ad1b32a-caaf-48db-84e2-136bbc17d0e5
+    Materials/Studio_Tweed|Studio_Tweed|GraphPassInfo: !<reference> 9a2eed15-6da8-46c8-b288-4f18e3df4960
+    Materials/Studio_VUGlow: !<reference> 6ab20d3a-b6e4-4265-8a99-25acc669d71d
+    Materials/Studio_VUGlow|Studio_VUGlow|GraphPassInfo: !<reference> ca96ac19-d808-435d-97d3-279bdf1e68f2
+    Materials/Studio_WhiteCone: !<reference> 9224d0f1-6cf2-4b0c-a726-668e3a968677
+    Materials/Studio_WhiteCone|Studio_WhiteCone|GraphPassInfo: !<reference> 2c4877f9-26e7-4216-95c9-691863531463
+    Meshes/BeachStudioV3: !<reference> 7280f81b-b090-46ac-93af-66a599d5fe51
+    Meshes/BeachStudioV31: !<reference> 5cdcd44d-2d30-431d-8931-2503be347a64
+    Meshes/BeachStudioV310: !<reference> e6d6bf15-ef87-475e-a98e-209317e4afec
+    Meshes/BeachStudioV311: !<reference> bd9cf7a9-87ee-4080-9421-df311e38e844
+    Meshes/BeachStudioV312: !<reference> bafb4827-af1c-4e54-a62a-d17bb6da9f5d
+    Meshes/BeachStudioV313: !<reference> 295adc59-7027-4df9-a903-5359687117a7
+    Meshes/BeachStudioV314: !<reference> 394ba0a4-fb0c-4170-a83e-046a600ce788
+    Meshes/BeachStudioV315: !<reference> 6f577858-1a2c-438a-86ed-2fc85270566e
+    Meshes/BeachStudioV316: !<reference> 04d57938-8d38-4d4a-8ee5-9e5ef3d41e23
+    Meshes/BeachStudioV317: !<reference> 8cd00d4c-7267-44aa-a05c-3f8b684f7a4c
+    Meshes/BeachStudioV318: !<reference> 8b89a066-bb22-417a-b119-cf76f389db8d
+    Meshes/BeachStudioV319: !<reference> 3daae2b5-0d33-4871-a768-f21d8936102a
+    Meshes/BeachStudioV32: !<reference> b748ffc4-c42b-4359-89c7-d8f7baa6920b
+    Meshes/BeachStudioV320: !<reference> d7fed75b-92a4-42d7-b3b7-f060f1a9c561
+    Meshes/BeachStudioV321: !<reference> c0a1753d-2769-4874-9283-079becb59053
+    Meshes/BeachStudioV322: !<reference> 58a23ccf-0f2f-4df3-be51-e4f3f9abc59b
+    Meshes/BeachStudioV33: !<reference> ec976dd7-a075-44d3-9bed-2ce00ab1e572
+    Meshes/BeachStudioV34: !<reference> 5bd8b7f8-249d-400e-a7f4-edab15353b12
+    Meshes/BeachStudioV35: !<reference> 74f34aa0-96a9-4d7a-bd8d-d9e6ab9e3460
+    Meshes/BeachStudioV36: !<reference> 4210d149-836c-4e8b-b564-6af3ef57d83e
+    Meshes/BeachStudioV37: !<reference> 0161e8d0-2f19-47ca-8ce0-2f8ac999d944
+    Meshes/BeachStudioV38: !<reference> aa851f21-30d6-4b98-8f9a-e4aa3e4b792c
+    Meshes/BeachStudioV39: !<reference> 100b9ee0-48c5-44a4-ac00-25e43c72092a
+    Scene: !<reference> 20d43f21-f115-4a9b-9c2a-c9228c377775
+    Textures/texture: !<reference> 5c11c385-5bef-4778-bbcb-4fa5f3fdb311
+    Textures/texture1: !<reference> 24238b73-2224-4208-b595-6b6352b33de2
+    Textures/texture2: !<reference> d2602e71-bf5e-44a7-a14b-2ab63cd089f2
+    a6adbea9a2ced57b: !<reference> 967ff702-882a-4afc-967c-d2ba186eaa5c
+    a7b21922279da7c4: !<reference> 2ff06a45-b533-4009-94d0-f6478aa0cb9c
+    c80bd1b72cafc594: !<reference> 2876cb9b-0f7b-44d0-8218-b34464f0c962
+    cd34b1841f97c001: !<reference> 4aca9236-0b4d-4497-a976-4609e4ed9be8
+    cf883788873ef694: !<reference> a83e4260-e2de-43f3-b4e5-49fc88ecfa98
+    dcab7f463f48ae26: !<reference> e3136273-5009-448f-ada4-1090142f58d9
+    de06adf972a0eb71: !<reference> 244cb2f1-d766-4f83-85a1-049bd60d508d
+    e1030e9697725385: !<reference> 6da4cd27-df16-44bc-9264-7cdb448bc5db
+    f7eb7dd93736fccb: !<reference> 8457cb42-bb0a-44c1-abbf-befbd0dbfa2d
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 20d43f21-f115-4a9b-9c2a-c9228c377775
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 16fdd613-095c-4256-ab43-266152bfb97a
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      png: Performance Compression
+    Overrides:
+      {}
+- !<RenderMeshVisual/06d2f7f5-fe80-4e16-7d58-096a36ac9f71>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d10c3441-5679-4f87-90ab-865b226b563a
+  Mesh: !<reference> e6d6bf15-ef87-475e-a98e-209317e4afec
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<ObjectPrefabAssetData/16fdd613-095c-4256-ab43-266152bfb97a>
+  Prototype: !<ObjectOwner/f9a921c7-2b37-46fb-9b28-31863b48f177>
+    PackagePath: ""
+    objects:
+      - !<own> beb501ef-cee1-4b02-7938-a644689a6110
+- !<RenderMeshVisual/244cb2f1-d766-4f83-7a5e-fb6429f2af72>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c7736831-11fd-4086-99c7-e1d2563b8995
+  Mesh: !<reference> bd9cf7a9-87ee-4080-9421-df311e38e844
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/2876cb9b-0f7b-44d0-7de7-4cbb9b0f369d>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 34489699-4fb9-423b-a52d-329f9ad19e51
+  Mesh: !<reference> 7280f81b-b090-46ac-93af-66a599d5fe51
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/2c7931f7-ab37-4961-4fcd-7c8230c85eab>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 3b2fa240-60c2-4eaa-800a-861cf28a6df7
+  Mesh: !<reference> 8cd00d4c-7267-44aa-a05c-3f8b684f7a4c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/2e810601-54b7-4eaa-4a2e-ad5f657ddb83>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 501cdabe-f493-4d8d-4e02-1183c2e7445a
+  Components:
+    []
+- !<RenderMeshVisual/2ff06a45-b533-4009-6b2f-09b8755f3463>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8902fb5c-aecd-4518-908f-528d6a82df83
+  Mesh: !<reference> d7fed75b-92a4-42d7-b3b7-f060f1a9c561
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/3d41d62f-43ed-409e-7d14-f2079c28df3d>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2ba3ad86-a6bf-49e0-bc3c-bec150e90551
+  Mesh: !<reference> ec976dd7-a075-44d3-9bed-2ce00ab1e572
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/3edc441c-96c0-4450-5c10-5e9e3c93340a>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 900b5bec-76fb-4fd1-a73c-cf7dd640a6e9
+  Mesh: !<reference> 295adc59-7027-4df9-a903-5359687117a7
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/4aca9236-0b4d-4497-5689-b9f61b126417>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 897e4ec0-95eb-49ef-b0d7-5dfe56d15cfc
+  Mesh: !<reference> 3daae2b5-0d33-4871-a768-f21d8936102a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/4cd50b36-8326-43f5-76a1-a7c5260347b2>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8ddbf52f-ce7c-4eb1-b9ae-b6db827c1bb4
+  Mesh: !<reference> 5bd8b7f8-249d-400e-a7f4-edab15353b12
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/4d7f2669-d327-43a6-603a-127078f6bc05>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2876cb9b-0f7b-44d0-7de7-4cbb9b0f369d
+    - !<own> ae4d88ca-20e7-4bfa-7d30-494df56420aa
+    - !<own> d73e3d9e-45d0-4555-6ca5-47302fc1dd50
+    - !<own> 3d41d62f-43ed-409e-7d14-f2079c28df3d
+    - !<own> 4cd50b36-8326-43f5-76a1-a7c5260347b2
+    - !<own> e3136273-5009-448f-525b-ef6febd0a726
+    - !<own> 81b66263-f0ea-4ea3-5d93-9f825a3b59ba
+    - !<own> a83e4260-e2de-43f3-4b1a-b60377130567
+    - !<own> 7ac25e9c-cbc8-4aff-54c8-c8244cdd838b
+    - !<own> 6e75da0f-0a55-4bd8-521f-d772b91cdaed
+    - !<own> 06d2f7f5-fe80-4e16-7d58-096a36ac9f71
+    - !<own> 244cb2f1-d766-4f83-7a5e-fb6429f2af72
+    - !<own> 8457cb42-bb0a-44c1-5440-41042f2405d2
+    - !<own> 3edc441c-96c0-4450-5c10-5e9e3c93340a
+    - !<own> 967ff702-882a-4afc-6983-2d45e79155a3
+    - !<own> 96bd1fc0-be1c-41ac-442a-e0ccce977afc
+    - !<own> 6da4cd27-df16-44bc-6d9b-8324bb743a24
+    - !<own> 2c7931f7-ab37-4961-4fcd-7c8230c85eab
+    - !<own> ccd5c854-163c-4716-5a11-ecbad28ddf6a
+    - !<own> 4aca9236-0b4d-4497-5689-b9f61b126417
+    - !<own> 2ff06a45-b533-4009-6b2f-09b8755f3463
+    - !<own> c3f29c03-207c-413a-6706-450348f5e6c9
+    - !<own> a035a758-3de3-449c-5095-e7a9dee3b95e
+- !<SceneObject/501cdabe-f493-4d8d-4e02-1183c2e7445a>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 4d7f2669-d327-43a6-603a-127078f6bc05
+  Components:
+    []
+- !<RenderMeshVisual/6da4cd27-df16-44bc-6d9b-8324bb743a24>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 99aa1530-0c04-41bd-a720-209f1633f8a6
+  Mesh: !<reference> 04d57938-8d38-4d4a-8ee5-9e5ef3d41e23
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/6e75da0f-0a55-4bd8-521f-d772b91cdaed>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b3e4ed81-f72b-4358-8183-8494530e6c1a
+  Mesh: !<reference> 100b9ee0-48c5-44a4-ac00-25e43c72092a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/7ac25e9c-cbc8-4aff-54c8-c8244cdd838b>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6ab20d3a-b6e4-4265-8a99-25acc669d71d
+  Mesh: !<reference> aa851f21-30d6-4b98-8f9a-e4aa3e4b792c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/81b66263-f0ea-4ea3-5d93-9f825a3b59ba>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6ca0d4e1-dce2-42de-8374-7e39d365da90
+  Mesh: !<reference> 4210d149-836c-4e8b-b564-6af3ef57d83e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/8457cb42-bb0a-44c1-5440-41042f2405d2>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9ad1b32a-caaf-48db-84e2-136bbc17d0e5
+  Mesh: !<reference> bafb4827-af1c-4e54-a62a-d17bb6da9f5d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/967ff702-882a-4afc-6983-2d45e79155a3>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9229b426-36a9-4910-b898-6f4e9aad2e28
+  Mesh: !<reference> 394ba0a4-fb0c-4170-a83e-046a600ce788
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/96bd1fc0-be1c-41ac-442a-e0ccce977afc>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9224d0f1-6cf2-4b0c-a726-668e3a968677
+  Mesh: !<reference> 6f577858-1a2c-438a-86ed-2fc85270566e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a035a758-3de3-449c-5095-e7a9dee3b95e>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 73dd15a8-67cf-4cf2-b6ac-eb2b685a5e6e
+  Mesh: !<reference> 58a23ccf-0f2f-4df3-be51-e4f3f9abc59b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a83e4260-e2de-43f3-4b1a-b60377130567>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8bd84360-b8ef-41d9-b146-9fb5d1b727c2
+  Mesh: !<reference> 0161e8d0-2f19-47ca-8ce0-2f8ac999d944
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/ae4d88ca-20e7-4bfa-7d30-494df56420aa>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1c2dc71a-71b8-453b-add8-8c950ce486c0
+  Mesh: !<reference> 5cdcd44d-2d30-431d-8931-2503be347a64
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/beb501ef-cee1-4b02-7938-a644689a6110>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 2e810601-54b7-4eaa-4a2e-ad5f657ddb83
+  Components:
+    []
+- !<RenderMeshVisual/c3f29c03-207c-413a-6706-450348f5e6c9>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5acf8b81-41df-4614-ba01-dab63c31e099
+  Mesh: !<reference> c0a1753d-2769-4874-9283-079becb59053
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/ccd5c854-163c-4716-5a11-ecbad28ddf6a>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 0a1c6a66-0bb9-4ff7-a7fb-85b752a5f503
+  Mesh: !<reference> 8b89a066-bb22-417a-b119-cf76f389db8d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d73e3d9e-45d0-4555-6ca5-47302fc1dd50>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> adf53395-6e72-442c-b9f9-3b9f943effb1
+  Mesh: !<reference> b748ffc4-c42b-4359-89c7-d8f7baa6920b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/e3136273-5009-448f-525b-ef6febd0a726>
+  PrefabRemaps:
+    []
+  Name: BeachStudioV3
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a059b76f-6417-4b54-9196-26a8e681377a
+  Mesh: !<reference> 74f34aa0-96a9-4d7a-bd8d-d9e6ab9e3460
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

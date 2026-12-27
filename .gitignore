@@ -1,0 +1,78 @@
+# Include only the files needed for Signal Chain Lab.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/SignalChainLab/
+!/bridge/
+!/devpost/
+!/LIVE-SETUP.md
+!/build_scl_rack.py
+!/demo-shot-list.md
+!/SignalChainLab-icon.png
+!/.agents/
+!/.claude/
+!/skills-lock.json
+
+# Lens Studio generated files and local settings.
+/SignalChainLab/Cache/
+/SignalChainLab/Workspaces/
+/SignalChainLab/Support/
+/SignalChainLab/PluginsUserPreferences/
+/SignalChainLab/BackUp/
+/SignalChainLab/.vscode/
+/SignalChainLab/jsconfig.json
+/SignalChainLab/tsconfig.json
+/SignalChainLab/.icon_tmp/
+/SignalChainLab/tempAssetGen/
+/SignalChainLab/.virtual-scene.json
+/SignalChainLab/.clad/steps/
+/SignalChainLab/.claude/skills/plan-lens
+*.lock
+.mcp.json
+/SignalChainLab/.cursor/mcp.json
+/SignalChainLab/.codex/config.toml
+.claude/settings.local.json
+ls-live-instance.json
+ls-live-instance.json.tmp
+leaf_plugin_settings.json
+
+# Bitmoji 3D.lsc is a project package, not a temporary file.
+*.lsc
+!/SignalChainLab/Packages/Bitmoji 3D.lsc
+
+# Local backups, recordings, and scratch files.
+*.tar.gz
+backup-*/
+/BlackPreview/
+/staged_glbs/
+/staging/
+/previews/
+/recordings/
+/MusicStudio*.glb
+*.log
+/studio-*
+/live-now.png
+*.bak
+agent/
+
+# Python and OS files.
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+
+# Credentials.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json

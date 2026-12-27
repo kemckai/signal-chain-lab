@@ -1,0 +1,203 @@
+- !<AssetImportMetadata/0e232b7b-8b6d-406a-994a-b923faf11d5d>
+  ImportedAssetIds:
+    .hidden/PB_Chrome: !<reference> 8eb8be34-1277-4ef9-8782-348560e741c5
+    26ba073d67b9d0dd: !<reference> 6f9e54d9-b044-4c55-a4b2-8c39910d2b69
+    28cfaeb0a892a0b2: !<reference> e445a75b-ca21-4b0f-ac38-bff7bdfec5b8
+    5e818ad6ac649ca4: !<reference> 8158c6a3-255a-45bb-ae97-28819ec5aabd
+    657c264db4d38ac9: !<reference> a958cd7e-a9f2-4628-bcb8-3671dd5de872
+    88ab437fd121cc69: !<reference> 47b88d48-0f40-4672-b8f9-4b8d5912414f
+    Materials/PB_Chrome: !<reference> c1154721-9d89-475b-855d-d781929e0e1e
+    Materials/PB_Chrome|PB_Chrome|GraphPassInfo: !<reference> 907248a3-b3a8-48b6-b9e5-e0fa8263348b
+    Materials/PB_Gunmetal: !<reference> a4819581-54af-4775-a5ab-65659158703a
+    Materials/PB_Gunmetal|PB_Gunmetal|GraphPassInfo: !<reference> e4129dfb-761b-45d8-90be-f7deb18f51fd
+    Materials/PB_Rail: !<reference> 08bc211d-22c6-488c-990a-eb529ef3775a
+    Materials/PB_Rail|PB_Rail|GraphPassInfo: !<reference> 73aa3ad7-56da-4ca9-afa1-7c9bb8e43ae7
+    Materials/PB_Velcro: !<reference> aba4e64d-4304-443a-9aec-9e899d06bd67
+    Materials/PB_Velcro|PB_Velcro|GraphPassInfo: !<reference> 3ee6474d-8c1c-4236-9e06-02bad73d667a
+    Meshes/Pedalboard: !<reference> f89eb641-8386-4792-83d8-03fd03293739
+    Meshes/Pedalboard1: !<reference> 641e0cd7-e0c0-4194-9a4d-42750efdba1c
+    Meshes/Pedalboard2: !<reference> 9ac7f6d2-459d-4c4d-b41d-c339b3c5bb1a
+    Meshes/Pedalboard3: !<reference> a1f50131-4768-46cc-bf8f-2e433f8301bb
+    Scene: !<reference> 5e32469d-e89b-48af-862a-2d748b285933
+    da0eb023b14c3ab7: !<reference> 97bacc3b-96d2-491b-a10c-ee17cb73bad2
+    dd8bd0cd4c71594d: !<reference> b32a4e9f-56e6-498e-97cb-77f5c5a0d628
+    e6592646ace7b649: !<reference> 99bab1b6-6eba-4183-8c2d-fa9ae79c6779
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 5e32469d-e89b-48af-862a-2d748b285933
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 3ca286c5-a33f-4d30-900a-6952aca31401
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/3ca286c5-a33f-4d30-900a-6952aca31401>
+  Prototype: !<ObjectOwner/0f928aa9-8fd2-4c19-a418-e9505f39df48>
+    PackagePath: ""
+    objects:
+      - !<own> 6f9e54d9-b044-4c55-5b4d-73c66ef2d496
+- !<SceneObject/47b88d48-0f40-4672-4706-b472a6edbeb0>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a958cd7e-a9f2-4628-4347-c98e22a2178d
+  Components:
+    []
+- !<SceneObject/6f9e54d9-b044-4c55-5b4d-73c66ef2d496>
+  PrefabRemaps:
+    []
+  Name: PedalboardClean
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 47b88d48-0f40-4672-4706-b472a6edbeb0
+  Components:
+    []
+- !<SceneObject/8158c6a3-255a-45bb-5168-d77e613a5542>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e445a75b-ca21-4b0f-53c7-400842013a47
+    - !<own> 99bab1b6-6eba-4183-73d2-056518639886
+    - !<own> 97bacc3b-96d2-491b-5ef3-11e8348c452d
+    - !<own> b32a4e9f-56e6-498e-6834-880a3a5f29d7
+- !<RenderMeshVisual/97bacc3b-96d2-491b-5ef3-11e8348c452d>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> aba4e64d-4304-443a-9aec-9e899d06bd67
+  Mesh: !<reference> 9ac7f6d2-459d-4c4d-b41d-c339b3c5bb1a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/99bab1b6-6eba-4183-73d2-056518639886>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 08bc211d-22c6-488c-990a-eb529ef3775a
+  Mesh: !<reference> 641e0cd7-e0c0-4194-9a4d-42750efdba1c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/a958cd7e-a9f2-4628-4347-c98e22a2178d>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8158c6a3-255a-45bb-5168-d77e613a5542
+  Components:
+    []
+- !<RenderMeshVisual/b32a4e9f-56e6-498e-6834-880a3a5f29d7>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c1154721-9d89-475b-855d-d781929e0e1e
+  Mesh: !<reference> a1f50131-4768-46cc-bf8f-2e433f8301bb
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/e445a75b-ca21-4b0f-53c7-400842013a47>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a4819581-54af-4775-a5ab-65659158703a
+  Mesh: !<reference> f89eb641-8386-4792-83d8-03fd03293739
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

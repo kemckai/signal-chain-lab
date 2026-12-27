@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/9a111c42-5dea-43a0-94dd-918ecc2e4e1d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a763ec92-48a3-41ba-871a-61c4b9acb266
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a763ec92-48a3-41ba-871a-61c4b9acb266
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 74cf2af1-4771-48c4-acdf-8c4259f0af7c
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/74cf2af1-4771-48c4-acdf-8c4259f0af7c>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 71de9dd0-526d-4bdd-8ee3-ba9c115c3e9c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    dragLiftCm: false
+    fuzzWarPedal: false
+    momentaryDelayPedal: false
+    slot1: false
+    slot2: false
+    slot3: false
+    wahPedal: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - wahPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      fuzzWarPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      momentaryDelayPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      slot1: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      slot2: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      slot3: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dragLiftCm: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject wahPedal
+    - // @input SceneObject fuzzWarPedal
+    - // @input SceneObject momentaryDelayPedal
+    - // @input SceneObject slot1
+    - // @input SceneObject slot2
+    - // @input SceneObject slot3
+    - // @input float dragLiftCm = 2.4

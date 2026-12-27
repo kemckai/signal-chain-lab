@@ -1,0 +1,98 @@
+- !<AssetImportMetadata/22106114-4fcf-429d-b6ad-e025c5ebb8f6>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c659c9ec-32ce-49fa-b1b5-4bc08885bee6
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c659c9ec-32ce-49fa-b1b5-4bc08885bee6
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> da4ee387-340c-46f6-b595-62264a680188
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/da4ee387-340c-46f6-b595-62264a680188>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ee33cdc2-60ac-42bd-9b0f-ecf7cc8c6d0d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioController: false
+    boardDistanceCm: false
+    boardHeightYCm: false
+    boardTiltDeg: false
+    bridgeClient: false
+    cableController: false
+    camera: false
+    controlBarLiftCm: false
+    debugColliders: false
+    fuzzWarPedal: false
+    interactions: false
+    labUi: false
+    momentaryDelayPedal: false
+    pedalControlBar: false
+    pedalVisuals: false
+    pedalboard: false
+    unitRoot: false
+    wahPedal: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      labUi: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      audioController: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      interactions: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      cableController: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      pedalVisuals: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      bridgeClient: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      unitRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pedalboard: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pedalControlBar: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      wahPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      fuzzWarPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      momentaryDelayPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      boardDistanceCm: !<float> 75.000000
+      boardHeightYCm: !<float> -22.000000
+      boardTiltDeg: !<float> 15.000000
+      controlBarLiftCm: !<float> 14.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - // @input AssignableType_1 labUi
+    - // @input AssignableType_2 audioController
+    - // @input AssignableType_3 interactions
+    - // @input AssignableType_4 cableController
+    - // @input AssignableType_5 pedalVisuals
+    - // @input AssignableType_6 bridgeClient
+    - // @input SceneObject unitRoot
+    - // @input SceneObject pedalboard
+    - // @input SceneObject pedalControlBar
+    - // @input SceneObject wahPedal
+    - // @input SceneObject fuzzWarPedal
+    - // @input SceneObject momentaryDelayPedal
+    - // @input Component.Camera camera
+    - // @input float boardDistanceCm = 75
+    - // @input float boardHeightYCm = -22
+    - // @input float boardTiltDeg = 15
+    - // @input float controlBarLiftCm = 14

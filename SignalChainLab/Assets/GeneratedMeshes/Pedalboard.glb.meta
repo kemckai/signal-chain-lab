@@ -1,0 +1,141 @@
+- !<AssetImportMetadata/019c7d99-7b3a-4e01-a855-a0a6c8e4003e>
+  ImportedAssetIds:
+    .hidden/Voxel_black: !<reference> 85eeb320-844b-4b77-bc42-97f03f9a754e
+    26ba073d67b9d0dd: !<reference> 0a2e4c42-df4d-4728-9b66-390e18784946
+    657c264db4d38ac9: !<reference> f03fad60-0069-440c-9d07-4036c698352c
+    811baf2f0138e877: !<reference> 4f39d045-9175-4439-8523-b8d576f447b0
+    88ab437fd121cc69: !<reference> fe22c322-bcc7-4449-8c6d-e73b26120902
+    8ae7f863ef042aa0: !<reference> 60e46931-8070-4376-985e-29fbdffc2c9f
+    949b3131064fc7cc: !<reference> d0402b9f-e892-48c1-8b02-cc1c7725c8f0
+    Materials/Voxel_black: !<reference> a4dc113c-aadd-40bf-8d6a-ccaf59a8c208
+    Materials/Voxel_black|Voxel_black|GraphPassInfo: !<reference> 592c925f-6ba0-4b2a-9fb0-8c8e9fdeebbe
+    Materials/Voxel_gray: !<reference> 205ce804-0d94-45dd-a1a3-b0781ed01265
+    Materials/Voxel_gray|Voxel_gray|GraphPassInfo: !<reference> f5d74f12-d24b-46d4-8911-ea8387f12d0a
+    Materials/Voxel_iron: !<reference> 08ffec70-c99d-407a-9989-a4890e5eb49a
+    Materials/Voxel_iron|Voxel_iron|GraphPassInfo: !<reference> 58c404c7-f161-43f1-9cbf-648d938e3ede
+    Materials/Voxel_light_gray: !<reference> c50581a1-dda8-451c-9f80-ae2bada04a7e
+    Materials/Voxel_light_gray|Voxel_light_gray|GraphPassInfo: !<reference> 5ac3b108-5518-4fa8-91c5-da5e7276cb6f
+    Meshes/Pedalboard: !<reference> 19b9092a-f8ea-4bfb-abc1-07676e91427a
+    Meshes/Pedalboard1: !<reference> c27b2125-2860-497b-89bc-081617e00cda
+    Meshes/Pedalboard2: !<reference> acf5d15e-6da9-4a5f-addd-bbba8c8d4350
+    Meshes/Pedalboard3: !<reference> 9594c0ae-1de4-4f59-adb0-c43424c7bb40
+    Scene: !<reference> ac357024-33c9-4427-ad5d-5bb6cd535f9f
+    c3f4a8f0606cd2dd: !<reference> ec4488f6-36da-4b86-9c47-93af3d457e79
+    cf49b0897817ff45: !<reference> 8488e056-764f-415d-8e35-952a2333e3d4
+    d65d8b5284d06c5a: !<reference> b4a0dc74-22d2-4394-8fdc-650421f0a390
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> ac357024-33c9-4427-ad5d-5bb6cd535f9f
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 0314f151-f981-4673-8630-c796c3f3c518
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/0314f151-f981-4673-8630-c796c3f3c518>
+  Prototype: !<ObjectOwner/2d1fb3e4-63ff-44ee-858b-4587abda31c2>
+    PackagePath: ""
+    objects:
+      - !<own> 0a2e4c42-df4d-4728-6499-c6f1e787b6b9
+- !<SceneObject/0a2e4c42-df4d-4728-6499-c6f1e787b6b9>
+  PrefabRemaps:
+    []
+  Name: Pedalboard
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> fe22c322-bcc7-4449-7392-18c4d9edf6fd
+  Components:
+    []
+- !<SceneObject/87fda5b4-a649-44fb-7c5c-b82c1bbcee62>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e8c6f40e-5093-436f-4a14-4f537a849432
+- !<SceneObject/c1de4c85-d016-4b6b-5847-c71cb2a39250>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 87fda5b4-a649-44fb-7c5c-b82c1bbcee62
+  Components:
+    []
+- !<RenderMeshVisual/e8c6f40e-5093-436f-4a14-4f537a849432>
+  PrefabRemaps:
+    []
+  Name: ""
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> 93cb8030-abe1-4979-a7dd-666da2f141e4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/fe22c322-bcc7-4449-7392-18c4d9edf6fd>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c1de4c85-d016-4b6b-5847-c71cb2a39250
+  Components:
+    []

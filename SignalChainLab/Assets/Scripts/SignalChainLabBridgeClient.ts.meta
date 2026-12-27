@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/a16f463e-e45a-41f4-b3d9-727b174cd5cc>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> ec6a2001-f351-49ec-a6ce-47f0669238cb
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> ec6a2001-f351-49ec-a6ce-47f0669238cb
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 314865a8-df15-463f-be69-50cf0f5d5af0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/314865a8-df15-463f-be69-50cf0f5d5af0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: a44c1f62-d3bb-43b6-aced-7754a7b11f27
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    bridgeUrl: false
+    internetModule: false
+    reconnectIntervalSec: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - internetModule: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
+      bridgeUrl: "ws://127.0.0.1:8765"
+      reconnectIntervalSec: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.InternetModule internetModule
+    - '// @input string bridgeUrl = "ws://127.0.0.1:8765"'
+    - // @input float reconnectIntervalSec = 2

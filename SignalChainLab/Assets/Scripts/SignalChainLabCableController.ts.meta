@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/51b5d412-6446-4503-a946-c6388c62be68>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a95d507c-0427-4cc4-90d9-47f2f6143f7a
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a95d507c-0427-4cc4-90d9-47f2f6143f7a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8a2ab728-abb2-4a9f-9f16-18e74b2419ff
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8a2ab728-abb2-4a9f-9f16-18e74b2419ff>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 55d80132-3b6a-4df6-8035-6a6bdd933cec
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    amp: false
+    cableRoot: false
+    cableThicknessCm: false
+    camera: false
+    fuzzWarPedal: false
+    guitarInput: false
+    lineMaterial: false
+    momentaryDelayPedal: false
+    pulseSpeed: false
+    wahPedal: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cableRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      guitarInput: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      amp: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      wahPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      fuzzWarPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      momentaryDelayPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      lineMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      cableThicknessCm: 0.350000
+      pulseSpeed: 0.450000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject cableRoot
+    - // @input SceneObject guitarInput
+    - // @input SceneObject amp
+    - // @input SceneObject wahPedal
+    - // @input SceneObject fuzzWarPedal
+    - // @input SceneObject momentaryDelayPedal
+    - // @input Component.Camera camera
+    - // @input Asset.Material lineMaterial
+    - // @input float cableThicknessCm = 1.4
+    - // @input float pulseSpeed = 0.55

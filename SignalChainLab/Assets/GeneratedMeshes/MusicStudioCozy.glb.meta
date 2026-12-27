@@ -1,0 +1,928 @@
+- !<AssetImportMetadata/9c3ace77-8ed5-446c-8b81-8ffdf710b182>
+  ImportedAssetIds:
+    .hidden/Studio_amber: !<reference> 010f6366-bbff-43d7-ae5f-047ac51e7ad9
+    003cb6ac7ba9f99f: !<reference> fe8b8c5b-f387-4100-8470-797c9efeff82
+    0cfdb049fa66b123: !<reference> f167fafe-c038-4f75-831f-e766eedb4d5a
+    11a79139b01b9a3e: !<reference> da61bf77-ce92-47df-ac67-1d91e97b7f09
+    12e5d6c15cc42950: !<reference> a98da1a4-d59a-447c-9216-9a9cd51de113
+    17c47d0bd7be1fd5: !<reference> 5378acc5-7596-482a-8fec-f9a26f52c813
+    1b1bea8ca4500e94: !<reference> e2d32a00-770c-4ac6-a3cf-bf0b760d0afe
+    21755c4fb0ebb4bb: !<reference> d2acd950-9346-47d3-85d7-d2dcdb2c5e3b
+    21c6e14eb9e26b52: !<reference> a3633054-2f69-4b4f-beba-39c3cec1ee00
+    22e8fc5b0e469e2b: !<reference> bd1bb373-354c-4752-80a1-0e1c1a45fb05
+    26ba073d67b9d0dd: !<reference> cf3deec3-00f3-4b39-8dab-9816b816665d
+    2efef6b5204573c6: !<reference> 16d63b3a-4e4f-4e19-a20a-40e59f01875f
+    30e4313a767b5bd4: !<reference> f7e1c0de-6eb2-4843-bf2b-30ded7d8081a
+    3bbd55bda0e2a09f: !<reference> b1d543da-d564-4830-9a11-a562bafaf49a
+    40031a6f5b687ab9: !<reference> 9268175b-a8a1-437e-a868-f4d56b761925
+    49852defe3c1f252: !<reference> de2270cc-7c64-4fcd-814c-ee442bc35699
+    4ac0bd80b7989aca: !<reference> d52230a6-7966-480a-8eaf-890f9df27881
+    53c1a55108706a6b: !<reference> c6dcadb0-765c-479f-a80b-702a7d934884
+    5c951132fc28e9b8: !<reference> b80891ea-26b4-483d-b2f9-47f6822da1b3
+    62eb59b55a8ef3d9: !<reference> b543cfb6-12e1-41f7-a855-3a9c34d80a88
+    756b802e49b9e994: !<reference> edc2d973-e6b1-43a2-94f0-8be8694b9611
+    88ab437fd121cc69: !<reference> 4eed27d7-310a-4503-a574-f7ee42591f6a
+    8c2c6f3cf8d060fd: !<reference> bb37430b-9f08-4ae7-8b93-d860e35f8446
+    93de53c000d1defd: !<reference> 8a21b920-a662-470b-a598-6429303d0cd8
+    9604d866d732a7d0: !<reference> 23984638-fee4-4855-ac19-60e5844710ad
+    96406507863a942a: !<reference> cb49f1c4-4933-4cff-82d4-815d4f6de66c
+    971101e10856cb10: !<reference> 779cf206-ae11-40e0-a9bf-06675aeb9ef4
+    9b048bfd06d9d34d: !<reference> f5dbfb26-835f-4152-b46b-faadf3698832
+    Materials/Studio_amber: !<reference> 44faff87-8c7b-4f13-845b-be880e2cd8cb
+    Materials/Studio_amber|Studio_amber|GraphPassInfo: !<reference> 32d62864-879d-4b83-94ae-4c1b13f0979a
+    Materials/Studio_black: !<reference> 71e8e72d-cd07-4499-8f54-0945010037bb
+    Materials/Studio_black|Studio_black|GraphPassInfo: !<reference> 9928bbb9-c3d9-4dc0-a061-403cc3b46580
+    Materials/Studio_cone: !<reference> b79fb9d7-2cb9-4c15-89a9-3dd535f30809
+    Materials/Studio_cone|Studio_cone|GraphPassInfo: !<reference> e3eaf6f4-8eb5-47e4-8c75-bfcbc4145af1
+    Materials/Studio_cream: !<reference> 44a53047-a6e5-4ec2-bf54-52c9f144c4a5
+    Materials/Studio_cream|Studio_cream|GraphPassInfo: !<reference> 7c294f01-e299-4c94-85e8-3b501ffbc069
+    Materials/Studio_floor1: !<reference> 021e79bd-f166-4bc1-af23-3789b5f04526
+    Materials/Studio_floor1|Studio_floor1|GraphPassInfo: !<reference> 045427e9-a24e-4ba9-872a-8ade3690d18f
+    Materials/Studio_floor2: !<reference> bf3cae4a-4428-4b7b-85e4-ac38fb62fa9e
+    Materials/Studio_floor2|Studio_floor2|GraphPassInfo: !<reference> cef81051-18d2-4c70-8187-b371daec5845
+    Materials/Studio_floor3: !<reference> d899cbf4-b4a6-4edc-abbf-b34fa8e7dc53
+    Materials/Studio_floor3|Studio_floor3|GraphPassInfo: !<reference> 63c9086c-1f15-43f0-b06d-34b00878130a
+    Materials/Studio_foam: !<reference> 94a0db0e-fd97-4460-97eb-a05ce4f7e8f5
+    Materials/Studio_foam2: !<reference> 7cb9849f-8ff4-40a1-b014-a95d4cb6c775
+    Materials/Studio_foam2|Studio_foam2|GraphPassInfo: !<reference> 7b776a3f-88c5-4d92-a896-ddd6efb11acb
+    Materials/Studio_foam|Studio_foam|GraphPassInfo: !<reference> dc643a9f-5eb1-4d2c-94e5-b84cd9f03c5f
+    Materials/Studio_grille: !<reference> c4ef594b-1997-4331-adf6-4aa773e68b60
+    Materials/Studio_grille2: !<reference> 54dfcb75-d1b6-4093-ba4f-6b932de3a24c
+    Materials/Studio_grille2|Studio_grille2|GraphPassInfo: !<reference> b6ebb67c-fd02-4f74-a869-21c612d2d684
+    Materials/Studio_grille|Studio_grille|GraphPassInfo: !<reference> cac4607d-4b55-40c0-b963-62323e0d90cc
+    Materials/Studio_guitar: !<reference> b9dfd666-aedf-4561-a81b-0e1cf1c92b95
+    Materials/Studio_guitar2: !<reference> 724cf53d-9df1-421e-b0c3-73ca3892efb3
+    Materials/Studio_guitar2|Studio_guitar2|GraphPassInfo: !<reference> b4a4bff5-4e56-48a3-8740-0ebb0e85caf8
+    Materials/Studio_guitar|Studio_guitar|GraphPassInfo: !<reference> 20e87679-3a3b-4a55-9595-c56c5673bee0
+    Materials/Studio_leaf: !<reference> a3a32e96-f95b-40b9-94a4-7b50b2939e1b
+    Materials/Studio_leaf2: !<reference> 4302bab0-0d50-4e9f-830a-f077a373668e
+    Materials/Studio_leaf2|Studio_leaf2|GraphPassInfo: !<reference> db20ca70-ae38-4da0-9c4e-8c0da444215d
+    Materials/Studio_leaf|Studio_leaf|GraphPassInfo: !<reference> 4cc33bc7-c508-46d1-926f-cc7b7e2360c2
+    Materials/Studio_metal: !<reference> 2e4f4242-b99e-4b7d-8b9c-3300e3a84450
+    Materials/Studio_metal|Studio_metal|GraphPassInfo: !<reference> 66d7e37c-a181-484e-9c6c-4da3cf69ba45
+    Materials/Studio_oak: !<reference> 598c6f18-aa63-4885-b47e-f27977715052
+    Materials/Studio_oak|Studio_oak|GraphPassInfo: !<reference> 875c3f5e-a7d0-46ed-9efd-0eed6e900025
+    Materials/Studio_red: !<reference> 63f5d1ec-8b1e-4917-821e-5e03d61cf76a
+    Materials/Studio_red|Studio_red|GraphPassInfo: !<reference> 0753eb47-88da-421e-8ae8-28736dd57e8b
+    Materials/Studio_rubber: !<reference> 24373e58-7516-4c2f-b7ec-0acfbfd203cc
+    Materials/Studio_rubber|Studio_rubber|GraphPassInfo: !<reference> c30d0b40-e9a1-4740-814b-3137697d97f3
+    Materials/Studio_rug: !<reference> 5a826787-6578-4cba-aa92-267047e929b2
+    Materials/Studio_rug2: !<reference> 787fc0a2-2db8-41dd-ba59-f2e8ea378a0d
+    Materials/Studio_rug2|Studio_rug2|GraphPassInfo: !<reference> 02e3eb8f-e513-4afa-943e-e808ad946c3a
+    Materials/Studio_rug3: !<reference> 7d3deaa7-4644-4b92-9767-56dd8a959955
+    Materials/Studio_rug3|Studio_rug3|GraphPassInfo: !<reference> 3e57bcde-a571-4a0a-bec5-d046bc65e4a0
+    Materials/Studio_rug|Studio_rug|GraphPassInfo: !<reference> c3c242cd-ab87-46b7-afff-bb7207648020
+    Materials/Studio_screen: !<reference> 9575ab93-af1f-465a-974e-afa89d769ed8
+    Materials/Studio_screen|Studio_screen|GraphPassInfo: !<reference> e3ae883d-121e-4f9f-9c74-2ae0af47f588
+    Materials/Studio_side: !<reference> 8532a7da-3dda-4a3d-a516-8afa11fd6eeb
+    Materials/Studio_side|Studio_side|GraphPassInfo: !<reference> e1e7ab80-ada6-4bd7-b137-172bfaa0d13a
+    Materials/Studio_teal: !<reference> 09dc4cdd-6286-4b2b-98a8-3b82ce1a5372
+    Materials/Studio_teal2: !<reference> 3e5a5c54-c629-40ac-ba5f-add04ffd30dd
+    Materials/Studio_teal2|Studio_teal2|GraphPassInfo: !<reference> 45028c9d-0ea0-4ce0-811c-6eab53e39e87
+    Materials/Studio_teal|Studio_teal|GraphPassInfo: !<reference> dc4c2332-afed-453e-bbe1-4c1d6256f5d0
+    Materials/Studio_track1: !<reference> cb70afb7-5694-461f-9da3-d365e259dbdb
+    Materials/Studio_track1|Studio_track1|GraphPassInfo: !<reference> f62afa12-9827-4e18-8fc9-102e6b22d5d3
+    Materials/Studio_track2: !<reference> 9136aced-8b4e-4819-bd2f-6bcfed91849b
+    Materials/Studio_track2|Studio_track2|GraphPassInfo: !<reference> a2220b03-79d3-41bd-8aca-f9dcacc29127
+    Materials/Studio_track3: !<reference> d57a974f-c2ed-4624-9ea4-69c83082aa2b
+    Materials/Studio_track3|Studio_track3|GraphPassInfo: !<reference> 6c0d080c-8bb2-434d-8927-74a8c3185131
+    Materials/Studio_wall: !<reference> aae077f6-03d7-4446-85ba-9f55b0005829
+    Materials/Studio_wall|Studio_wall|GraphPassInfo: !<reference> dd9ee42b-e340-40ae-9277-b7199d7849cb
+    Materials/Studio_walnut: !<reference> bb41724c-009c-4b20-8a7d-811f926cb805
+    Materials/Studio_walnut|Studio_walnut|GraphPassInfo: !<reference> 848fcedd-af51-49f7-9b27-1c17e927e964
+    Materials/Studio_warm: !<reference> b90da1bd-2468-47aa-8fc6-4dcd0e05e73e
+    Materials/Studio_warm|Studio_warm|GraphPassInfo: !<reference> d4c1d69a-3236-4f89-94de-6c5a0189b142
+    Materials/Studio_wood: !<reference> d6652024-acef-421d-9f7c-427a5fd7963d
+    Materials/Studio_wood|Studio_wood|GraphPassInfo: !<reference> 8dfdde6d-68ea-4db9-822c-c0fe66fc853a
+    Meshes/MusicStudio: !<reference> 35d58a8e-5815-493a-9f0a-e4434bc03d88
+    Meshes/MusicStudio1: !<reference> 4a86403c-c96e-4662-aad3-e2b713f4ddcb
+    Meshes/MusicStudio10: !<reference> c07eff39-7bf6-4bc7-a3b8-5976c6104a18
+    Meshes/MusicStudio11: !<reference> 9a52ddce-b02a-4374-80c3-1c6aae3ca52c
+    Meshes/MusicStudio12: !<reference> c0dc8005-bc0e-437c-b8be-514bf9b4893f
+    Meshes/MusicStudio13: !<reference> a954236b-5d8c-41d9-b568-7d0b850e2038
+    Meshes/MusicStudio14: !<reference> 68baa167-6a59-473d-bfe6-b6f4ab72c9ba
+    Meshes/MusicStudio15: !<reference> 9cba0172-44d8-4851-b653-82a5a3d6830b
+    Meshes/MusicStudio16: !<reference> 42d33d64-6c0f-4dc6-a9fc-b4a61681f299
+    Meshes/MusicStudio17: !<reference> 54b6af62-bb45-40eb-ab65-59bd9d623926
+    Meshes/MusicStudio18: !<reference> de7ebef9-4bab-4864-8209-5a611e772ea8
+    Meshes/MusicStudio19: !<reference> affa2d79-b17d-450b-aedc-dd6e3be17908
+    Meshes/MusicStudio2: !<reference> 351b3547-8aa5-4bf2-af4c-0b0f3326e5cf
+    Meshes/MusicStudio20: !<reference> 5239d5de-3a4d-4955-add4-fcd0d237591a
+    Meshes/MusicStudio21: !<reference> 2eb4d176-dd67-4058-8732-4a4fa6a9b164
+    Meshes/MusicStudio22: !<reference> 294024a8-8252-4cf0-9ffa-4da4569c74f3
+    Meshes/MusicStudio23: !<reference> 63cb34fc-8ff8-4f54-bc5c-091bfaa27bbd
+    Meshes/MusicStudio24: !<reference> 5271fda0-ce65-4e0a-a5ed-7fc912745ee6
+    Meshes/MusicStudio25: !<reference> 316fdae8-090f-4879-b36f-e09f37422458
+    Meshes/MusicStudio26: !<reference> 20480e68-d9bb-4f72-8b06-b286cf21a7b6
+    Meshes/MusicStudio27: !<reference> 040b333e-4c02-4666-a340-77847dcf2b9a
+    Meshes/MusicStudio28: !<reference> 0fcae0e4-081e-4a5d-8aeb-7b027deba6d1
+    Meshes/MusicStudio29: !<reference> 5cdafca2-f102-44b4-aa89-106ddca6fd59
+    Meshes/MusicStudio3: !<reference> 5f591951-4cc1-4bb1-8a48-78cb63f4d084
+    Meshes/MusicStudio30: !<reference> 8e9487d0-4b4a-4c6e-9ce8-2d6fc501fb59
+    Meshes/MusicStudio31: !<reference> ea4e2866-a4c9-4b76-bfba-16a6b4c2955e
+    Meshes/MusicStudio32: !<reference> 4d144f3f-7282-4b9d-8770-37652b42cc56
+    Meshes/MusicStudio4: !<reference> 9c23dcb7-bafa-432d-a119-8c90a646c6a0
+    Meshes/MusicStudio5: !<reference> 369f8313-30a5-4cdf-9490-aecb06e9769b
+    Meshes/MusicStudio6: !<reference> 66075649-aa93-4e19-8d66-375c03790ad6
+    Meshes/MusicStudio7: !<reference> fbc72512-fd5c-4bdd-86a4-2c52a63c1556
+    Meshes/MusicStudio8: !<reference> 26802e98-2b9f-4ed4-99ea-8a0e6202f3f4
+    Meshes/MusicStudio9: !<reference> 53d8911a-f6f7-4a97-a02c-af66367586ad
+    Scene: !<reference> 078098d8-1b5e-402e-a3b3-6d48b9efa088
+    b53ed7d96cd73d56: !<reference> 8480d503-0c6a-420e-90fb-b2d0c0b3f209
+    b68c5e0183e67993: !<reference> c574a500-ff41-4c28-9434-853725cb4348
+    b90c10d1c7002a85: !<reference> d90ee0b6-0454-47e2-b19c-fa1ead2c02fb
+    c6b417efd0bb2e77: !<reference> 593a889a-3c2e-4e73-b5ff-b6f03f0fa57c
+    cfcd545c5d87d2f1: !<reference> c26bfe2f-5b23-4538-9d6c-5d93a8596d4b
+    d77f460f2f993bf3: !<reference> 02beb3af-6cda-4ed5-8d1f-7b52f78c86b3
+    dd5f896d89ba8412: !<reference> c62a21a2-2fa1-4b8d-85db-094524029ca1
+    e81c62811abf6ea4: !<reference> d0774161-75d1-4e85-b7fa-1b439287df51
+    ec910801e9f9deb7: !<reference> 93634692-1fde-472d-8670-3ea00b4f1502
+    fec03d414fdff0fc: !<reference> 10321a53-5983-4674-95fe-956e9bb21e6c
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 078098d8-1b5e-402e-a3b3-6d48b9efa088
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 2404aa60-beb9-4987-b4ee-1cf494e1a952
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<RenderMeshVisual/02beb3af-6cda-4ed5-72e0-84ad0873794c>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 787fc0a2-2db8-41dd-ba59-f2e8ea378a0d
+  Mesh: !<reference> 5239d5de-3a4d-4955-add4-fcd0d237591a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/10321a53-5983-4674-6a01-6a91644de193>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 71e8e72d-cd07-4499-8f54-0945010037bb
+  Mesh: !<reference> c0dc8005-bc0e-437c-b8be-514bf9b4893f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/16d63b3a-4e4f-4e19-5df5-bf1a60fe78a0>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 44faff87-8c7b-4f13-845b-be880e2cd8cb
+  Mesh: !<reference> 20480e68-d9bb-4f72-8b06-b286cf21a7b6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/23984638-fee4-4855-53e6-9f1a7bb8ef52>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c4ef594b-1997-4331-adf6-4aa773e68b60
+  Mesh: !<reference> 54b6af62-bb45-40eb-ab65-59bd9d623926
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<ObjectPrefabAssetData/2404aa60-beb9-4987-b4ee-1cf494e1a952>
+  Prototype: !<ObjectOwner/9c4bcc0f-6361-494a-a572-9249d414c366>
+    PackagePath: ""
+    objects:
+      - !<own> cf3deec3-00f3-4b39-7254-67e947e999a2
+- !<SceneObject/4eed27d7-310a-4503-5a8b-0811bda6e095>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> bb37430b-9f08-4ae7-746c-279f1ca07bb9
+  Components:
+    []
+- !<RenderMeshVisual/5378acc5-7596-482a-7013-065d90ad37ec>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 724cf53d-9df1-421e-b0c3-73ca3892efb3
+  Mesh: !<reference> 8e9487d0-4b4a-4c6e-9ce8-2d6fc501fb59
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/593a889a-3c2e-4e73-4a00-490fc0f05a83>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> aae077f6-03d7-4446-85ba-9f55b0005829
+  Mesh: !<reference> 35d58a8e-5815-493a-9f0a-e4434bc03d88
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/779cf206-ae11-40e0-5640-f998a514610b>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 54dfcb75-d1b6-4093-ba4f-6b932de3a24c
+  Mesh: !<reference> de7ebef9-4bab-4864-8209-5a611e772ea8
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/8480d503-0c6a-420e-6f04-4d2f3f4c0df6>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 8532a7da-3dda-4a3d-a516-8afa11fd6eeb
+  Mesh: !<reference> 4a86403c-c96e-4662-aad3-e2b713f4ddcb
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/8a21b920-a662-470b-5a67-9bd6cfc2f327>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d6652024-acef-421d-9f7c-427a5fd7963d
+  Mesh: !<reference> 5f591951-4cc1-4bb1-8a48-78cb63f4d084
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/9268175b-a8a1-437e-5797-0b2a9489e6da>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 3e5a5c54-c629-40ac-ba5f-add04ffd30dd
+  Mesh: !<reference> 9a52ddce-b02a-4374-80c3-1c6aae3ca52c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/93634692-1fde-472d-798f-c15ff4b0eafd>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9575ab93-af1f-465a-974e-afa89d769ed8
+  Mesh: !<reference> 294024a8-8252-4cf0-9ffa-4da4569c74f3
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a3633054-2f69-4b4f-4145-c63c313e11ff>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b9dfd666-aedf-4561-a81b-0e1cf1c92b95
+  Mesh: !<reference> 5cdafca2-f102-44b4-aa89-106ddca6fd59
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a98da1a4-d59a-447c-6de9-65632ae21eec>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 5a826787-6578-4cba-aa92-267047e929b2
+  Mesh: !<reference> affa2d79-b17d-450b-aedc-dd6e3be17908
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/b1d543da-d564-4830-65ee-5a9d45050b65>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 7cb9849f-8ff4-40a1-b014-a95d4cb6c775
+  Mesh: !<reference> 53d8911a-f6f7-4a97-a02c-af66367586ad
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/b543cfb6-12e1-41f7-57aa-c563cb27f577>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> bb41724c-009c-4b20-8a7d-811f926cb805
+  Mesh: !<reference> 351b3547-8aa5-4bf2-af4c-0b0f3326e5cf
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/b80891ea-26b4-483d-4d06-b8097dd25e4c>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b90da1bd-2468-47aa-8fc6-4dcd0e05e73e
+  Mesh: !<reference> 040b333e-4c02-4666-a340-77847dcf2b9a
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/bb37430b-9f08-4ae7-746c-279f1ca07bb9>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> edc2d973-e6b1-43a2-6b0f-741796b469ee
+  Components:
+    []
+- !<RenderMeshVisual/bd1bb373-354c-4752-7f5e-f1e3e5ba04fa>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a3a32e96-f95b-40b9-94a4-7b50b2939e1b
+  Mesh: !<reference> ea4e2866-a4c9-4b76-bfba-16a6b4c2955e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/c26bfe2f-5b23-4538-6293-a26c57a692b4>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 021e79bd-f166-4bc1-af23-3789b5f04526
+  Mesh: !<reference> 369f8313-30a5-4cdf-9490-aecb06e9769b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/c574a500-ff41-4c28-6bcb-7ac8da34bcb7>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 44a53047-a6e5-4ec2-bf54-52c9f144c4a5
+  Mesh: !<reference> 42d33d64-6c0f-4dc6-a9fc-b4a61681f299
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/c62a21a2-2fa1-4b8d-7a24-f6badbfd635e>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9136aced-8b4e-4819-bd2f-6bcfed91849b
+  Mesh: !<reference> 5271fda0-ce65-4e0a-a5ed-7fc912745ee6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/c6dcadb0-765c-479f-57f4-8fd5826cb77b>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 24373e58-7516-4c2f-b7ec-0acfbfd203cc
+  Mesh: !<reference> a954236b-5d8c-41d9-b568-7d0b850e2038
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/cb49f1c4-4933-4cff-7d2b-7ea2b0921993>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d899cbf4-b4a6-4edc-abbf-b34fa8e7dc53
+  Mesh: !<reference> fbc72512-fd5c-4bdd-86a4-2c52a63c1556
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/cf3deec3-00f3-4b39-7254-67e947e999a2>
+  PrefabRemaps:
+    []
+  Name: MusicStudioCozy
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 4eed27d7-310a-4503-5a8b-0811bda6e095
+  Components:
+    []
+- !<RenderMeshVisual/d0774161-75d1-4e85-4805-e4bc6d7820ae>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 09dc4cdd-6286-4b2b-98a8-3b82ce1a5372
+  Mesh: !<reference> c07eff39-7bf6-4bc7-a3b8-5976c6104a18
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d2acd950-9346-47d3-7a28-2d2324d3a1c4>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 63f5d1ec-8b1e-4917-821e-5e03d61cf76a
+  Mesh: !<reference> 0fcae0e4-081e-4a5d-8aeb-7b027deba6d1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d52230a6-7966-480a-7150-76f0620d877e>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2e4f4242-b99e-4b7d-8b9c-3300e3a84450
+  Mesh: !<reference> 9cba0172-44d8-4851-b653-82a5a3d6830b
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d90ee0b6-0454-47e2-4e63-05e152d3fd04>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 598c6f18-aa63-4885-b47e-f27977715052
+  Mesh: !<reference> 9c23dcb7-bafa-432d-a119-8c90a646c6a0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/da61bf77-ce92-47df-5398-e26e168480f6>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 4302bab0-0d50-4e9f-830a-f077a373668e
+  Mesh: !<reference> 4d144f3f-7282-4b9d-8770-37652b42cc56
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/de2270cc-7c64-4fcd-7eb3-11bbd43ca966>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 94a0db0e-fd97-4460-97eb-a05ce4f7e8f5
+  Mesh: !<reference> 26802e98-2b9f-4ed4-99ea-8a0e6202f3f4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/e2d32a00-770c-4ac6-5c30-40f489f2f501>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 7d3deaa7-4644-4b92-9767-56dd8a959955
+  Mesh: !<reference> 2eb4d176-dd67-4058-8732-4a4fa6a9b164
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/edc2d973-e6b1-43a2-6b0f-741796b469ee>
+  PrefabRemaps:
+    []
+  Name: MusicStudioGeometry
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 593a889a-3c2e-4e73-4a00-490fc0f05a83
+    - !<own> 8480d503-0c6a-420e-6f04-4d2f3f4c0df6
+    - !<own> b543cfb6-12e1-41f7-57aa-c563cb27f577
+    - !<own> 8a21b920-a662-470b-5a67-9bd6cfc2f327
+    - !<own> d90ee0b6-0454-47e2-4e63-05e152d3fd04
+    - !<own> c26bfe2f-5b23-4538-6293-a26c57a692b4
+    - !<own> f167fafe-c038-4f75-7ce0-18991124b2a5
+    - !<own> cb49f1c4-4933-4cff-7d2b-7ea2b0921993
+    - !<own> de2270cc-7c64-4fcd-7eb3-11bbd43ca966
+    - !<own> b1d543da-d564-4830-65ee-5a9d45050b65
+    - !<own> d0774161-75d1-4e85-4805-e4bc6d7820ae
+    - !<own> 9268175b-a8a1-437e-5797-0b2a9489e6da
+    - !<own> 10321a53-5983-4674-6a01-6a91644de193
+    - !<own> c6dcadb0-765c-479f-57f4-8fd5826cb77b
+    - !<own> f5dbfb26-835f-4152-4b94-05520c9677cd
+    - !<own> d52230a6-7966-480a-7150-76f0620d877e
+    - !<own> c574a500-ff41-4c28-6bcb-7ac8da34bcb7
+    - !<own> 23984638-fee4-4855-53e6-9f1a7bb8ef52
+    - !<own> 779cf206-ae11-40e0-5640-f998a514610b
+    - !<own> a98da1a4-d59a-447c-6de9-65632ae21eec
+    - !<own> 02beb3af-6cda-4ed5-72e0-84ad0873794c
+    - !<own> e2d32a00-770c-4ac6-5c30-40f489f2f501
+    - !<own> 93634692-1fde-472d-798f-c15ff4b0eafd
+    - !<own> fe8b8c5b-f387-4100-7b8f-86836101007d
+    - !<own> c62a21a2-2fa1-4b8d-7a24-f6badbfd635e
+    - !<own> f7e1c0de-6eb2-4843-40d4-cf212827f7e5
+    - !<own> 16d63b3a-4e4f-4e19-5df5-bf1a60fe78a0
+    - !<own> b80891ea-26b4-483d-4d06-b8097dd25e4c
+    - !<own> d2acd950-9346-47d3-7a28-2d2324d3a1c4
+    - !<own> a3633054-2f69-4b4f-4145-c63c313e11ff
+    - !<own> 5378acc5-7596-482a-7013-065d90ad37ec
+    - !<own> bd1bb373-354c-4752-7f5e-f1e3e5ba04fa
+    - !<own> da61bf77-ce92-47df-5398-e26e168480f6
+- !<RenderMeshVisual/f167fafe-c038-4f75-7ce0-18991124b2a5>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> bf3cae4a-4428-4b7b-85e4-ac38fb62fa9e
+  Mesh: !<reference> 66075649-aa93-4e19-8d66-375c03790ad6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/f5dbfb26-835f-4152-4b94-05520c9677cd>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b79fb9d7-2cb9-4c15-89a9-3dd535f30809
+  Mesh: !<reference> 68baa167-6a59-473d-bfe6-b6f4ab72c9ba
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/f7e1c0de-6eb2-4843-40d4-cf212827f7e5>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d57a974f-c2ed-4624-9ea4-69c83082aa2b
+  Mesh: !<reference> 316fdae8-090f-4879-b36f-e09f37422458
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/fe8b8c5b-f387-4100-7b8f-86836101007d>
+  PrefabRemaps:
+    []
+  Name: MusicStudio
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> cb70afb7-5694-461f-9da3-d365e259dbdb
+  Mesh: !<reference> 63cb34fc-8ff8-4f54-bc5c-091bfaa27bbd
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

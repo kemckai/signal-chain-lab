@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/08a1dce8-26b0-4252-9d96-c8d94e969e28>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 95073b99-7205-4b56-b75d-fc3d137d9c54
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 95073b99-7205-4b56-b75d-fc3d137d9c54
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b3a99c47-4d14-4041-b26f-46628443510b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b3a99c47-4d14-4041-b26f-46628443510b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 8d294018-cbd7-4b59-8796-a5fc167c86f6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fuzzWarPedal: false
+    momentaryDelayPedal: false
+    pedalboard: false
+    wahPedal: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - wahPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      fuzzWarPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      momentaryDelayPedal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pedalboard: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject wahPedal
+    - // @input SceneObject fuzzWarPedal
+    - // @input SceneObject momentaryDelayPedal
+    - // @input SceneObject pedalboard
