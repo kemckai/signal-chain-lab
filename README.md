@@ -110,7 +110,3 @@ Live mode uses unencrypted local WebSocket connections through Snap's experiment
 ## License
 
 Original code and content by Keith McKay are released under the [MIT License](LICENSE). Third-party packages and template assets from Snap and others remain under their respective licenses. Pedal names and trademarks belong to their respective owners.
-
-## Ableton rack
-
-`ableton/SCL Pedalboard.adg` is the Audio Effect Rack the lens controls in Live mode. Drag it onto an audio track in Ableton Live 12, set the track's input to your guitar and monitoring to **In**, then start the bridge. It has 10 macros (Chain Order, Wah On, Wah Pos, Wah Intensity, Fuzz On, Fuzz Intensity, Delay On, Delay Time, Delay Feedback, Delay Mix) and 6 chains, one for each pedal order. `build_scl_rack.py` regenerates it from Live's Core Library. See [LIVE-SETUP.md](LIVE-SETUP.md) for the full setup.
