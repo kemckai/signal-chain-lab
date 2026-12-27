@@ -52,7 +52,7 @@ class BridgeConfig:
     osc_host: str = "127.0.0.1"
     osc_port: int = 11000
     osc_reply_port: int = 11001
-    rack_name: str = "SCL Pedalboard"
+    rack_name: str = "K-rack"
     track_index: int | None = None
     device_index: int | None = None
     midi_port: str = "SCL Bridge"

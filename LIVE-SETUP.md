@@ -30,14 +30,14 @@ Play your real guitar through your audio interface and Ableton Live with near-ze
 
 ---
 
-## 3. Build the `SCL Pedalboard` Rack in Ableton (One-Time, ~5 Minutes)
+## 3. Build the `K-rack` Rack in Ableton (One-Time, ~5 Minutes)
 
-**Quick option:** Drag the ready-made [ableton/SCL Pedalboard.adg](ableton/SCL%20Pedalboard.adg) onto your guitar track and skip to section 4. The steps below build the same rack manually.
+**Quick option:** Drag the ready-made [ableton/K-rack.adg](ableton/SCL%20Pedalboard.adg) onto your guitar track and skip to section 4. The steps below build the same rack manually.
 
 Because Ableton can't reorder audio devices mid-note, we use one **Audio Effect Rack** with 6 chains (one for each pedal order) and switch between them instantaneously with the **Chain Selector**.
 
 ### Step A — Create the Rack & Base Chain
-1. Drop an **Audio Effect Rack** onto your guitar track and rename it **`SCL Pedalboard`** (`Cmd+R`).
+1. Drop an **Audio Effect Rack** onto your guitar track and rename it **`K-rack`** (`Cmd+R`).
 2. Click the **Show/Hide Macro Controls** button (top-left of rack) and click **`+`** until you have **10 Macros**.
 3. Open the **Chain List** and click **Chain** (so you can see the Chain Selector ruler `0-127`).
 4. Inside **Chain 1**, build your three pedals in order **`Wah -> Fuzz -> Delay`** with these tones tuned to your real board:
@@ -88,7 +88,7 @@ Click **`Map`** on the rack, rename Macros 1-10 to these **exact names** (case-i
 | 9 | **`Delay Feedback`** | `Delay` -> **Feedback** | **`15%`** | **`82%`** |
 | 10 | **`Delay Mix`** | `Delay` -> **Dry/Wet** | **`0%`** | **`60%`** |
 
-Click **`Map`** again to exit Map Mode, then click the **Save** icon on the `SCL Pedalboard` rack title bar so you can drop it into any future Live Set in one click!
+Click **`Map`** again to exit Map Mode, then click the **Save** icon on the `K-rack` rack title bar so you can drop it into any future Live Set in one click!
 
 ---
 
@@ -102,9 +102,9 @@ Double-click:
 Terminal will open and print:
 - **Local (Lens Studio):** `ws://127.0.0.1:8765`
 - **LAN (Real Specs):** `ws://<MAC_LAN_IP>:8765` *(updates automatically if your Wi-Fi IP changes)*
-- `Connected to Ableton rack 'SCL Pedalboard' (track=..., device=...): mapped 10/10 parameters`
+- `Connected to Ableton rack 'K-rack' (track=..., device=...): mapped 10/10 parameters`
 
-Live's bottom status bar will also flash: `SCL Bridge linked to SCL Pedalboard (10/10 params)`.
+Live's bottom status bar will also flash: `SCL Bridge linked to K-rack (10/10 params)`.
 
 ---
 

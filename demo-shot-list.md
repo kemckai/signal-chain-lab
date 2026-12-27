@@ -12,7 +12,7 @@
 2. Make sure **Preview 1** is set to **SPECS 27** and **Interactive Preview** mode (and enlarge the Preview 1 panel so it fills most of your screen for crisp 1080p capture).
 3. If recording the Live Mode section with Ableton:
    - Double-click `~/Documents/SignalChainLab/bridge/start-bridge.command` (verify the **Bridge** dot in the lens turns green and says **Live**).
-   - Arm your guitar track in Ableton Live 12 with the `SCL Pedalboard` rack loaded.
+   - Arm your guitar track in Ableton Live 12 with the `K-rack` rack loaded.
 4. Press **`Cmd + Shift + 5`** on macOS.
 5. Choose **Record Selected Portion** and drag the frame tightly around the **Preview 1** viewport (exclude Lens Studio chrome/toolbars).
 6. Click **Options** → set **Microphone** to your studio interface/mic (or record clean audio directly in Ableton and sync in your editor for pro sound).
@@ -40,7 +40,7 @@
 - **Voiceover:** *"Grab a pedal and drop it into a new slot—patch cables re-route smoothly, the board snaps with a bounce, and the sound ribbon shows you what's happening to your tone: jagged spikes for Fuzz War, sweeping waves for Cry Baby, and trailing echo ribbons for Quickstep."*
 
 ### 1:08 – 1:35 | Shot 5 — Live Mode with Real Guitar + Ableton Bridge
-- **Visual:** Picture-in-picture or split-screen: Keith playing his real guitar live in the studio on one side, Lens Studio Preview + Ableton Live 12 (`SCL Pedalboard`) on the other. Tap **Demo → Live** in the lens transport bar (recorded loops mute, green **Live** bridge badge glowing). While strumming live, stomp Fuzz War on/off and sweep the Cry Baby slider in AR—show Ableton's macros responding in real time with zero-lag studio guitar tone.
+- **Visual:** Picture-in-picture or split-screen: Keith playing his real guitar live in the studio on one side, Lens Studio Preview + Ableton Live 12 (`K-rack`) on the other. Tap **Demo → Live** in the lens transport bar (recorded loops mute, green **Live** bridge badge glowing). While strumming live, stomp Fuzz War on/off and sweep the Cry Baby slider in AR—show Ableton's macros responding in real time with zero-lag studio guitar tone.
 - **Voiceover:** *"And because glasses can't take a quarter-inch guitar cable, Live mode turns the AR board into a real-time wireless controller for Ableton Live over WebSockets—zero-lag studio sound, controlled right in your room."*
 
 ### 1:35 – 1:50 | Shot 6 — Design Process & Closing

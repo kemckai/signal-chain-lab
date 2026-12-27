@@ -13,7 +13,7 @@ HELLO_JSON: str = json.dumps(HELLO_PAYLOAD)
 PEDALS: tuple[str, str, str] = ("wah", "fuzz", "delay")
 PEDAL_SET: frozenset[str] = frozenset(PEDALS)
 
-# Fixed 6-chain permutation order for the "SCL Pedalboard" Audio Effect Rack.
+# Fixed 6-chain permutation order for the "K-rack" Audio Effect Rack.
 # Index 0 matches Keith's real pedalboard: Wah -> Fuzz -> Delay.
 CHAIN_PERMUTATIONS: tuple[tuple[str, str, str], ...] = (
     ("wah", "fuzz", "delay"),  # 0

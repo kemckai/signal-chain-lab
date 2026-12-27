@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--osc-host", default="127.0.0.1", help="AbletonOSC host (default: 127.0.0.1)")
     p.add_argument("--osc-port", type=int, default=11000, help="AbletonOSC listen port (default: 11000)")
     p.add_argument("--osc-reply-port", type=int, default=11001, help="AbletonOSC reply port (default: 11001)")
-    p.add_argument("--rack-name", default="SCL Pedalboard", help="Ableton rack name to auto-discover")
+    p.add_argument("--rack-name", default="K-rack", help="Ableton rack name to auto-discover")
     p.add_argument("--track-index", type=int, default=None, help="Optional manual Live track index (0-based)")
     p.add_argument("--device-index", type=int, default=None, help="Optional manual Live device index (0-based)")
     p.add_argument("--midi-port", default="SCL Bridge", help="Virtual CoreMIDI port name")

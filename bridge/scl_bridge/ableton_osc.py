@@ -16,6 +16,9 @@ from .protocol import PARAM_MACRO_NAMES, ParamKey
 log = logging.getLogger("scl_bridge.osc")
 
 
+LEGACY_RACK_NAMES = ["scl pedalboard", "krack"]
+
+
 @dataclass(frozen=True)
 class OscParamMapping:
     index: int
@@ -25,7 +28,7 @@ class OscParamMapping:
 
 
 class AbletonOSCBackend:
-    """Drives the 'SCL Pedalboard' Audio Effect Rack in Ableton Live via AbletonOSC."""
+    """Drives the 'K-rack' Audio Effect Rack in Ableton Live via AbletonOSC."""
 
     def __init__(
         self,
@@ -34,7 +37,7 @@ class AbletonOSCBackend:
         osc_port: int = 11000,
         reply_host: str = "127.0.0.1",
         reply_port: int = 11001,
-        rack_name: str = "SCL Pedalboard",
+        rack_name: str = "K-rack",
         track_index: int | None = None,
         device_index: int | None = None,
         retry_interval_s: float = 4.0,
@@ -266,21 +269,29 @@ class AbletonOSCBackend:
         if not resp:
             return None
         num_tracks = int(resp[0])
-        needle = self._rack_name.strip().lower()
+        needles = [self._rack_name.strip().lower()]
+        # Also find racks saved under the old name.
+        for legacy in LEGACY_RACK_NAMES:
+            if legacy not in needles:
+                needles.append(legacy)
 
+        track_devices = []
         for t_idx in range(num_tracks):
             try:
                 dev_resp = await self._query("/live/track/get/devices/name", t_idx)
             except asyncio.TimeoutError:
                 continue
-            dev_names = [str(n) for n in dev_resp[1:]]
+            track_devices.append((t_idx, [str(n) for n in dev_resp[1:]]))
+        for needle in needles:
             # Exact match first, then substring match.
-            for d_idx, d_name in enumerate(dev_names):
-                if d_name.strip().lower() == needle:
-                    return (t_idx, d_idx, d_name)
-            for d_idx, d_name in enumerate(dev_names):
-                if needle in d_name.strip().lower():
-                    return (t_idx, d_idx, d_name)
+            for t_idx, dev_names in track_devices:
+                for d_idx, d_name in enumerate(dev_names):
+                    if d_name.strip().lower() == needle:
+                        return (t_idx, d_idx, d_name)
+            for t_idx, dev_names in track_devices:
+                for d_idx, d_name in enumerate(dev_names):
+                    if needle in d_name.strip().lower():
+                        return (t_idx, d_idx, d_name)
         return None
 
     async def _discovery_loop(self) -> None:

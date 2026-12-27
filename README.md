@@ -23,7 +23,7 @@ Demo mode works without any extra software. Press **Play** to hear synchronized 
 
 ### Live mode
 
-Live mode turns the AR pedalboard into a controller for a real guitar rig. Your guitar connects to an audio interface and runs through Ableton Live, so the audio stays on your computer. The lens sends pedal order, on/off states, and knob changes over WebSocket to a local Python bridge, which forwards them to the **SCL Pedalboard** Audio Effect Rack through **AbletonOSC**. Use the **Demo / Live** switch on the transport bar to change modes.
+Live mode turns the AR pedalboard into a controller for a real guitar rig. Your guitar connects to an audio interface and runs through Ableton Live, so the audio stays on your computer. The lens sends pedal order, on/off states, and knob changes over WebSocket to a local Python bridge, which forwards them to the **K-rack** Audio Effect Rack through **AbletonOSC**. Use the **Demo / Live** switch on the transport bar to change modes.
 
 ## Open in Lens Studio
 
@@ -42,7 +42,7 @@ To use the lens on SPECS glasses, send it to your device from Lens Studio. The l
 
 ## Ableton rack
 
-Download [ableton/SCL Pedalboard.adg](ableton/SCL%20Pedalboard.adg) and drag it onto an audio track in Ableton Live 12. Set the track's **Audio From** to your guitar input and set **Monitor** to **In**. The rack contains all six pedal orders, using Ableton's Auto Filter for the wah, Pedal for the fuzz, and Delay for the delay.
+Download [ableton/K-rack.adg](ableton/SCL%20Pedalboard.adg) and drag it onto an audio track in Ableton Live 12. Set the track's **Audio From** to your guitar input and set **Monitor** to **In**. The rack contains all six pedal orders, using Ableton's Auto Filter for the wah, Pedal for the fuzz, and Delay for the delay.
 
 | # | Macro | Controls |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ python3 -m venv .venv
 
 On macOS, after installing the dependencies, you can also double-click `bridge/start-bridge.command`.
 
-Follow **[LIVE-SETUP.md](LIVE-SETUP.md)** to configure your audio interface, AbletonOSC, and the **SCL Pedalboard** rack. In Lens Studio Preview, leave `bridgeUrl` at `ws://127.0.0.1:8765`. On SPECS glasses, set it to the LAN address printed by the bridge, and keep the glasses and computer on the same Wi-Fi network.
+Follow **[LIVE-SETUP.md](LIVE-SETUP.md)** to configure your audio interface, AbletonOSC, and the **K-rack** rack. In Lens Studio Preview, leave `bridgeUrl` at `ws://127.0.0.1:8765`. On SPECS glasses, set it to the LAN address printed by the bridge, and keep the glasses and computer on the same Wi-Fi network.
 
 See the [bridge README](bridge/README.md) for the message protocol and the virtual MIDI fallback. Run the bridge tests with:
 
@@ -95,7 +95,7 @@ signal-chain-lab/
 │   ├── Packages/            Spectacles Interaction Kit, UI Kit, and other dependencies
 │   └── Plugins/             LEAF testing plugin
 ├── bridge/                  Python WebSocket-to-Ableton bridge and its tests
-├── ableton/                 Ready-to-use SCL Pedalboard rack and its generator script
+├── ableton/                 Ready-to-use K-rack rack and its generator script
 ├── devpost/                 Contest design brief
 ├── .agents/, .claude/       Planning skill used for the project
 ├── LIVE-SETUP.md            Step-by-step Ableton Live setup

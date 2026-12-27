@@ -2,7 +2,7 @@
 
 Low-latency WebSocket -> Ableton Live bridge for Keith McKay's **Signal Chain Lab** Snap SPECS AR lens.
 
-Your guitar runs straight into your audio interface and Ableton Live (near-zero audio latency). The AR pedalboard in Lens Studio / SPECS sends stomp, reorder, and knob state over WebSocket (`0.0.0.0:8765`), and this bridge drives the **SCL Pedalboard** Audio Effect Rack in real time.
+Your guitar runs straight into your audio interface and Ableton Live (near-zero audio latency). The AR pedalboard in Lens Studio / SPECS sends stomp, reorder, and knob state over WebSocket (`0.0.0.0:8765`), and this bridge drives the **K-rack** Audio Effect Rack in real time.
 
 ## Quick Start
 
@@ -21,7 +21,7 @@ On startup, the bridge prints both URLs:
 
 | Mode | Flag | How it talks to Ableton Live |
 | :--- | :--- | :--- |
-| **AbletonOSC (recommended)** | `--mode osc` (default) | Sends OSC to UDP `127.0.0.1:11000`, listens for replies on `11001`. Auto-discovers the `SCL Pedalboard` rack on any track and maps macros by name. Reconnects automatically when Live restarts or the rack is loaded. |
+| **AbletonOSC (recommended)** | `--mode osc` (default) | Sends OSC to UDP `127.0.0.1:11000`, listens for replies on `11001`. Auto-discovers the `K-rack` rack on any track and maps macros by name. Reconnects automatically when Live restarts or the rack is loaded. |
 | **Virtual CoreMIDI (fallback)** | `--mode midi` | Opens a virtual macOS MIDI output named `SCL Bridge` and sends MIDI CCs 20-29 on Channel 1 for manual MIDI mapping. |
 | **Both simultaneously** | `--mode both` | Emits OSC and Virtual MIDI together. |
 

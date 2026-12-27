@@ -180,7 +180,7 @@ class MockAbletonOSC:
         if track_id == 0:
             self.reply_client.send_message(addr, [0, "EQ Eight"])
         else:
-            self.reply_client.send_message(addr, [1, "Utility", "SCL Pedalboard"])
+            self.reply_client.send_message(addr, [1, "Utility", "K-rack"])
 
     def _on_param_names(self, addr: str, track_id: int, device_id: int) -> None:
         self.reply_client.send_message(addr, [track_id, device_id, *self.PARAM_NAMES])
@@ -210,7 +210,7 @@ def test_end_to_end_websocket_to_osc_and_midi() -> None:
             osc_host="127.0.0.1",
             osc_port=19100,
             osc_reply_port=19101,
-            rack_name="SCL Pedalboard",
+            rack_name="K-rack",
             midi_port="SCL Bridge Test Port",
             smooth_ms=15.0,
             tick_hz=100.0,
@@ -228,7 +228,7 @@ def test_end_to_end_websocket_to_osc_and_midi() -> None:
 
             assert server.osc_backend is not None
             assert server.osc_backend.connected is True
-            assert server.osc_backend.discovered_target == (1, 1, "SCL Pedalboard")
+            assert server.osc_backend.discovered_target == (1, 1, "K-rack")
             assert len(server.osc_backend.mapped_params) == 10
             assert mock_osc.status_messages
 

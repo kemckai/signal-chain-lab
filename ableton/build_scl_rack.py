@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the native Ableton Live 12.4 'SCL Pedalboard.adg' Audio Effect Rack."""
+"""Generate the native Ableton Live 12.4 'K-rack.adg' Audio Effect Rack."""
 
 import copy
 import gzip
@@ -13,7 +13,7 @@ PEDAL_ADV = CORE + "/Devices/Audio Effects/Pedal/Broken Pedal.adv"
 DELAY_ADV = CORE + "/Devices/Audio Effects/Delay/Ambient Spaces/Disharmonics.adv"
 
 OUT_DIR = os.path.expanduser("~/Music/Ableton/User Library/Presets/Audio Effects/Audio Effect Rack")
-OUT_PATH = os.path.join(OUT_DIR, "SCL Pedalboard.adg")
+OUT_PATH = os.path.join(OUT_DIR, "K-rack.adg")
 
 MACRO_NAMES = [
     "Chain Order",
@@ -237,7 +237,7 @@ def main():
     strip_all_key_midi(grp)
 
     # Configure Rack name, UI visibility, and 10 Macros
-    set_value(grp, "UserName", "SCL Pedalboard")
+    set_value(grp, "UserName", "K-rack")
     set_value(grp, "ShouldShowPresetName", "true")
     set_value(grp, "Annotation", "Signal Chain Lab 6-order pedalboard rack (Cry Baby Wah, Fuzz War, Quickstep Delay)")
     set_value(grp, "IsExpanded", "true")
