@@ -40,6 +40,25 @@ Live mode turns the AR pedalboard into a controller for a real guitar rig. Your 
 
 To use the lens on SPECS glasses, send it to your device from Lens Studio. The lens shows only the pedalboard, so it appears in your own surroundings.
 
+## Ableton rack
+
+Download [ableton/SCL Pedalboard.adg](ableton/SCL%20Pedalboard.adg) and drag it onto an audio track in Ableton Live 12. Set the track's **Audio From** to your guitar input and set **Monitor** to **In**. The rack contains all six pedal orders, using Ableton's Auto Filter for the wah, Pedal for the fuzz, and Delay for the delay.
+
+| # | Macro | Controls |
+| --- | --- | --- |
+| 1 | **Chain Order** | Selects one of the six pedal orders |
+| 2 | **Wah On** | Turns the Cry Baby wah on or off |
+| 3 | **Wah Pos** | Sets the wah filter frequency |
+| 4 | **Wah Intensity** | Sets the wah resonance |
+| 5 | **Fuzz On** | Turns the Fuzz War on or off |
+| 6 | **Fuzz Intensity** | Sets the fuzz gain |
+| 7 | **Delay On** | Turns the Quickstep delay on or off |
+| 8 | **Delay Time** | Sets the time between echoes |
+| 9 | **Delay Feedback** | Sets how many echoes repeat |
+| 10 | **Delay Mix** | Sets the balance between dry and delayed sound |
+
+Keep the rack and macro names unchanged so the bridge can find them. See [LIVE-SETUP.md](LIVE-SETUP.md) for the full audio and AbletonOSC setup. On macOS, [ableton/build_scl_rack.py](ableton/build_scl_rack.py) can regenerate the rack from Ableton's factory presets and save it to your User Library.
+
 ## Run the Ableton bridge
 
 Requires Python 3.11 or later, Ableton Live 12, and [AbletonOSC](https://github.com/ideoforms/AbletonOSC). The bridge was built and tested on macOS.
@@ -76,10 +95,10 @@ signal-chain-lab/
 │   ├── Packages/            Spectacles Interaction Kit, UI Kit, and other dependencies
 │   └── Plugins/             LEAF testing plugin
 ├── bridge/                  Python WebSocket-to-Ableton bridge and its tests
+├── ableton/                 Ready-to-use SCL Pedalboard rack and its generator script
 ├── devpost/                 Contest design brief
 ├── .agents/, .claude/       Planning skill used for the project
 ├── LIVE-SETUP.md            Step-by-step Ableton Live setup
-├── build_scl_rack.py        Generates the SCL Pedalboard rack for Ableton Live on macOS
 ├── demo-shot-list.md        Shot list for the demo video
 └── SignalChainLab-icon.png  Project icon
 ```
@@ -91,3 +110,7 @@ Live mode uses unencrypted local WebSocket connections through Snap's experiment
 ## License
 
 Original code and content by Keith McKay are released under the [MIT License](LICENSE). Third-party packages and template assets from Snap and others remain under their respective licenses. Pedal names and trademarks belong to their respective owners.
+
+## Ableton rack
+
+`ableton/SCL Pedalboard.adg` is the Audio Effect Rack the lens controls in Live mode. Drag it onto an audio track in Ableton Live 12, set the track's input to your guitar and monitoring to **In**, then start the bridge. It has 10 macros (Chain Order, Wah On, Wah Pos, Wah Intensity, Fuzz On, Fuzz Intensity, Delay On, Delay Time, Delay Feedback, Delay Mix) and 6 chains, one for each pedal order. `build_scl_rack.py` regenerates it from Live's Core Library. See [LIVE-SETUP.md](LIVE-SETUP.md) for the full setup.

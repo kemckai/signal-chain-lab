@@ -32,6 +32,8 @@ Play your real guitar through your audio interface and Ableton Live with near-ze
 
 ## 3. Build the `SCL Pedalboard` Rack in Ableton (One-Time, ~5 Minutes)
 
+**Quick option:** Drag the ready-made [ableton/SCL Pedalboard.adg](ableton/SCL%20Pedalboard.adg) onto your guitar track and skip to section 4. The steps below build the same rack manually.
+
 Because Ableton can't reorder audio devices mid-note, we use one **Audio Effect Rack** with 6 chains (one for each pedal order) and switch between them instantaneously with the **Chain Selector**.
 
 ### Step A — Create the Rack & Base Chain
