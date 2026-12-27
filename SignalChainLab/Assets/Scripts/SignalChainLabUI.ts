@@ -17,6 +17,7 @@ import {System3} from "UIKit.lspkg/Scripts/Themes/System-3.0/System3"
 import {ThemeService} from "UIKit.lspkg/Scripts/Themes/ThemeService"
 import {createChildSceneObjectWithParentLayer} from "UIKit.lspkg/Scripts/Utility/SceneUtilities"
 import {PEDAL_PANEL_THEME, PedalId} from "./SignalChainLabAssetManifest"
+import {SignalChainLabVisualization as Vis, VISUAL_VIEWS, VISUAL_COLORS} from "./SignalChainLabVisualization"
 import {
   CHAIN_SIZE,
   DEFAULT_BAR_SIZE,
@@ -273,13 +274,24 @@ export class SignalChainLabUI extends BaseScriptComponent {
   }
 
   private onLateUpdate(): void {
+    if (this.visualizationRevision !== Vis.revision) {
+      this.refreshVisualizationLabels()
+    }
     this.compactLiveFrames()
     if (this.built && !this.cachedBarVisible) {
       this.applyBarVisibility()
     }
   }
 
+  private lastCompactTime: number = -1
+
   private compactLiveFrames(): void {
+    // Frame chrome rarely changes; avoid traversing every UI subtree twice per frame.
+    const now = getTime()
+    if (this.lastCompactTime >= 0 && now >= this.lastCompactTime && now - this.lastCompactTime < 0.25) {
+      return
+    }
+    this.lastCompactTime = now
     if (this.chainFrame) {
       compactFrameChrome(this.chainFrame, CHAIN_SIZE)
     }
@@ -311,9 +323,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
   }
 
   private resolvedBarSize(): vec2 {
-    if (this.controlBarSizeCm && this.controlBarSizeCm.x > 1 && this.controlBarSizeCm.y > 1) {
-      return new vec2(Math.max(25, this.controlBarSizeCm.x), Math.max(16.5, this.controlBarSizeCm.y))
-    }
+    // Wide, compact layout keeps every control above the pedals and within view.
     return DEFAULT_BAR_SIZE
   }
 
@@ -329,9 +339,9 @@ export class SignalChainLabUI extends BaseScriptComponent {
     addVisiblePlate(contentRoot, new vec2(CHAIN_SIZE.x + 0.8, CHAIN_SIZE.y + 0.4), "ChainPlate", PLATE_COLOR, 1.1)
     addAccentStrip(
       contentRoot,
-      new vec2(CHAIN_SIZE.x - 1.2, 0.22),
-      new vec3(0, -CHAIN_SIZE.y * 0.5 + 0.1, 0.08),
-      new vec4(0.22, 0.86, 1.0, 0.85),
+      new vec2(CHAIN_SIZE.x - 3.0, 0.10),
+      new vec3(0, -CHAIN_SIZE.y * 0.5 + 0.45, 0.12),
+      new vec4(0.48, 0.31, 0.18, 0.85),
       "ChainAccentLine",
       0.1
     )
@@ -339,7 +349,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
     liftLocalZ(labelObject, LABEL_LIFT_Z)
     const content = labelObject.createComponent(ElementContent.getTypeName()) as ElementContent
     content.text = this.cachedChainText
-    content.textSize = 40
+    content.textSize = 32
     content.sizeOverride = new vec2(CHAIN_SIZE.x - 1, CHAIN_SIZE.y)
     content.wrapText = true
     content.useTextColorOverride = true
@@ -352,12 +362,25 @@ export class SignalChainLabUI extends BaseScriptComponent {
     const contentRoot = contentRootOf(frame)
     addVisiblePlate(contentRoot, new vec2(PLAY_SIZE.x + 0.6, PLAY_SIZE.y + 0.4), "TransportPlate", PLATE_COLOR, 1.0)
 
-    const row = createChildSceneObjectWithParentLayer("TransportRow", contentRoot)
-    liftLocalZ(row, LABEL_LIFT_Z)
+    const stack = createChildSceneObjectWithParentLayer("TransportStack", contentRoot)
+    liftLocalZ(stack, LABEL_LIFT_Z)
+    const stackFlex = stack.createComponent(FlexLayout.getTypeName()) as FlexLayout
+    stackFlex.direction = FlexDirection.Column
+    stackFlex.width = PLAY_SIZE.x
+    stackFlex.height = PLAY_SIZE.y
+    stackFlex.justifyContent = FlexJustify.Center
+    stackFlex.alignItems = FlexAlign.Center
+    stackFlex.rowGap = 0.45
+
+    const row = createChildSceneObjectWithParentLayer("TransportRow", stack)
+    const rowItem = row.createComponent(FlexItem.getTypeName()) as FlexItem
+    rowItem.overrideWidth = PLAY_SIZE.x
+    rowItem.overrideHeight = 4.4
+    rowItem.flexShrink = 0
     const flex = row.createComponent(FlexLayout.getTypeName()) as FlexLayout
     flex.direction = FlexDirection.Row
     flex.width = PLAY_SIZE.x
-    flex.height = PLAY_SIZE.y
+    flex.height = 4.4
     flex.justifyContent = FlexJustify.SpaceBetween
     flex.alignItems = FlexAlign.Center
     flex.columnGap = 0.6
@@ -432,10 +455,65 @@ export class SignalChainLabUI extends BaseScriptComponent {
     label.textColorOverride = new vec4(0.7, 0.74, 0.8, 1.0)
     this.bridgeLabel = label
 
+    const views = createChildSceneObjectWithParentLayer("VisualizationRow", stack)
+    const viewsItem = views.createComponent(FlexItem.getTypeName()) as FlexItem
+    viewsItem.overrideWidth = PLAY_SIZE.x
+    viewsItem.overrideHeight = 3.2
+    viewsItem.flexShrink = 0
+    const viewsFlex = views.createComponent(FlexLayout.getTypeName()) as FlexLayout
+    viewsFlex.direction = FlexDirection.Row
+    viewsFlex.width = PLAY_SIZE.x
+    viewsFlex.height = 3.2
+    viewsFlex.justifyContent = FlexJustify.Center
+    viewsFlex.alignItems = FlexAlign.Center
+    viewsFlex.columnGap = 0.6
+
+    const buttonWidth = (PLAY_SIZE.x - 1.6) / 2
+    const viewButton = this.makeBarButton(views, "VisualizationView", "View: " + VISUAL_VIEWS[Vis.view],
+      buttonWidth, 3.2, "Secondary", null, () => {
+        Vis.cycleView()
+        this.refreshVisualizationLabels()
+      })
+    const colorButton = this.makeBarButton(views, "VisualizationColor", "Rings: " + VISUAL_COLORS[Vis.color],
+      buttonWidth, 3.2, "Secondary", null, () => {
+        Vis.cycleColor()
+        this.refreshVisualizationLabels()
+      })
+    this.viewContent = viewButton.getSceneObject().getComponent(ElementContent.getTypeName()) as ElementContent
+    this.colorContent = colorButton.getSceneObject().getComponent(ElementContent.getTypeName()) as ElementContent
+    if (!this.viewContent) {
+      this.viewContent = this.findElementContent(viewButton.getSceneObject())
+    }
+    if (!this.colorContent) {
+      this.colorContent = this.findElementContent(colorButton.getSceneObject())
+    }
+
     flex.refreshChildren()
+    viewsFlex.refreshChildren()
+    stackFlex.refreshChildren()
+    this.refreshVisualizationLabels()
     this.applyPlaying()
     this.applyLiveMode()
     this.applyBridgeStatus()
+  }
+
+  private viewContent: ElementContent | null = null
+  private colorContent: ElementContent | null = null
+  private visualizationRevision: number = -1
+
+  private findElementContent(obj: SceneObject): ElementContent | null {
+    const found = obj.getComponentsInDescendants(ElementContent.getTypeName()) as ElementContent[]
+    return found && found.length > 0 ? found[0] : null
+  }
+
+  private refreshVisualizationLabels(): void {
+    if (this.viewContent) {
+      this.viewContent.text = "View: " + VISUAL_VIEWS[Vis.view]
+    }
+    if (this.colorContent) {
+      this.colorContent.text = "Rings: " + VISUAL_COLORS[Vis.color]
+    }
+    this.visualizationRevision = Vis.revision
   }
 
   private buildControlBar(frame: Frame, barSize: vec2): void {
@@ -480,17 +558,39 @@ export class SignalChainLabUI extends BaseScriptComponent {
     col.height = barSize.y
     col.justifyContent = FlexJustify.SpaceBetween
     col.alignItems = FlexAlign.Stretch
-    col.rowGap = 0.42
-    col.paddingTop = 0.65
-    col.paddingBottom = 0.45
-    col.paddingLeft = 0.5
-    col.paddingRight = 0.5
+    col.rowGap = 0.35
+    col.paddingTop = 1.0
+    col.paddingBottom = 0.55
+    col.paddingLeft = 0.6
+    col.paddingRight = 0.6
 
-    this.pedalLabel = this.addStandaloneLabel(column, this.cachedPedalName, 34, new vec2(barSize.x - 1, 2.2), 2.2)
-    this.buildActiveToggle(column, barSize.x - 1)
-    this.buildIntensityBlock(column, barSize.x - 1)
-    this.buildMoveRow(column, barSize.x - 1)
-    this.buildDoneButton(column, barSize.x - 1)
+    const inner = barSize.x - 1.2
+    const header = createChildSceneObjectWithParentLayer("BarHeader", column)
+    const headerItem = header.createComponent(FlexItem.getTypeName()) as FlexItem
+    headerItem.overrideWidth = inner
+    headerItem.overrideHeight = 3.0
+    headerItem.flexShrink = 0
+    const headerFlex = header.createComponent(FlexLayout.getTypeName()) as FlexLayout
+    headerFlex.direction = FlexDirection.Row
+    headerFlex.width = inner
+    headerFlex.height = 3.0
+    headerFlex.justifyContent = FlexJustify.SpaceBetween
+    headerFlex.alignItems = FlexAlign.Center
+    headerFlex.columnGap = 0.6
+
+    const titleWidth = inner * 0.34
+    const activeWidth = inner * 0.36
+    const doneWidth = inner - titleWidth - activeWidth - 1.2
+    this.pedalLabel = this.addStandaloneLabel(header, this.cachedPedalName, 34, new vec2(titleWidth, 2.6), 2.6)
+    const titleItem = this.pedalLabel.getSceneObject().getComponent(FlexItem.getTypeName()) as FlexItem
+    if (titleItem) {
+      titleItem.overrideWidth = titleWidth
+    }
+    this.buildActiveToggle(header, activeWidth)
+    this.buildDoneButton(header, doneWidth)
+    this.buildIntensityBlock(column, inner)
+    this.buildMoveRow(column, inner)
+    headerFlex.refreshChildren()
     col.refreshChildren()
     this.applyPedalTheme()
   }
@@ -518,11 +618,12 @@ export class SignalChainLabUI extends BaseScriptComponent {
   private buildActiveToggle(parent: SceneObject, width: number): void {
     const object = createChildSceneObjectWithParentLayer("ActiveBypass", parent)
     const item = object.createComponent(FlexItem.getTypeName()) as FlexItem
-    item.overrideHeight = 3.2
+    item.overrideHeight = 2.8
+    item.overrideWidth = width
     item.flexShrink = 0
     const button = object.createComponent(Button.getTypeName()) as Button
     button.setVariant({theme: "System3", shape: "Rectangle", style: "Primary"})
-    button.size = new vec3(width, 3.2, 1)
+    button.size = new vec3(width, 2.8, 1)
     button.setIsToggleable(true)
     button.initialize()
     button.isOn = this.cachedActive
@@ -552,33 +653,33 @@ export class SignalChainLabUI extends BaseScriptComponent {
   private buildIntensityBlock(parent: SceneObject, width: number): void {
     const block = createChildSceneObjectWithParentLayer("IntensityBlock", parent)
     const blockItem = block.createComponent(FlexItem.getTypeName()) as FlexItem
-    blockItem.overrideHeight = 4.4
+    blockItem.overrideHeight = 3.6
     blockItem.flexShrink = 0
     const blockCol = block.createComponent(FlexLayout.getTypeName()) as FlexLayout
     blockCol.direction = FlexDirection.Column
     blockCol.width = width
-    blockCol.height = 4.4
+    blockCol.height = 3.6
     blockCol.justifyContent = FlexJustify.Start
     blockCol.alignItems = FlexAlign.Stretch
     blockCol.rowGap = 0.25
 
     const labelRow = createChildSceneObjectWithParentLayer("IntensityLabels", block)
     const labelItem = labelRow.createComponent(FlexItem.getTypeName()) as FlexItem
-    labelItem.overrideHeight = 1.8
+    labelItem.overrideHeight = 1.4
     labelItem.flexShrink = 0
     const labelFlex = labelRow.createComponent(FlexLayout.getTypeName()) as FlexLayout
     labelFlex.direction = FlexDirection.Row
     labelFlex.width = width
-    labelFlex.height = 1.8
+    labelFlex.height = 1.4
     labelFlex.justifyContent = FlexJustify.SpaceBetween
     labelFlex.alignItems = FlexAlign.Center
 
-    this.intensityLabel = this.addRowLabel(labelRow, "Intensity", 28, new vec2(width * 0.65, 1.8), this.tuneIcon)
-    this.intensityValue = this.addRowLabel(labelRow, this.formatPercent(this.cachedIntensity), 30, new vec2(width * 0.30, 1.8), null)
+    this.intensityLabel = this.addRowLabel(labelRow, "Intensity", 28, new vec2(width * 0.65, 1.4), this.tuneIcon)
+    this.intensityValue = this.addRowLabel(labelRow, this.formatPercent(this.cachedIntensity), 30, new vec2(width * 0.30, 1.4), null)
 
     const sliderObject = createChildSceneObjectWithParentLayer("IntensitySlider", block)
     const sliderItem = sliderObject.createComponent(FlexItem.getTypeName()) as FlexItem
-    sliderItem.overrideHeight = 2.2
+    sliderItem.overrideHeight = 1.9
     sliderItem.flexShrink = 0
     const slider = sliderObject.createComponent(Slider.getTypeName()) as Slider
     slider.setThemeOverride("System3")
@@ -626,12 +727,12 @@ export class SignalChainLabUI extends BaseScriptComponent {
   private buildMoveRow(parent: SceneObject, width: number): void {
     const row = createChildSceneObjectWithParentLayer("MoveRow", parent)
     const item = row.createComponent(FlexItem.getTypeName()) as FlexItem
-    item.overrideHeight = 3.0
+    item.overrideHeight = 2.8
     item.flexShrink = 0
     const flex = row.createComponent(FlexLayout.getTypeName()) as FlexLayout
     flex.direction = FlexDirection.Row
     flex.width = width
-    flex.height = 3.0
+    flex.height = 2.8
     flex.justifyContent = FlexJustify.SpaceBetween
     flex.alignItems = FlexAlign.Stretch
     flex.columnGap = 0.6
@@ -642,7 +743,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
       "MoveLeft",
       "Move Left",
       half,
-      3.0,
+      2.8,
       "Secondary",
       this.chevronLeftIcon,
       () => this.moveLeftEvent.invoke()
@@ -652,7 +753,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
       "MoveRight",
       "Move Right",
       half,
-      3.0,
+      2.8,
       "Secondary",
       this.chevronRightIcon,
       () => this.moveRightEvent.invoke()
@@ -662,7 +763,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
 
   /** Clear, high-contrast Done button (Secondary style instead of Ghost so dismissal is obvious). */
   private buildDoneButton(parent: SceneObject, width: number): void {
-    this.makeBarButton(parent, "Done", "Done", width, 3.0, "Secondary", this.doneIcon, () => this.doneEvent.invoke())
+    this.makeBarButton(parent, "Done", "Done", width, 2.8, "Secondary", this.doneIcon, () => this.doneEvent.invoke())
   }
 
   private makeBarButton(

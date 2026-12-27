@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/e34d4402-36df-4c08-8ca4-56a5bc413569>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5d9f2e29-9e05-4827-a378-55e8ebf70ac1
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5d9f2e29-9e05-4827-a378-55e8ebf70ac1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 34df24d5-94f3-4e43-9966-d62dcf90d9ea
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/34df24d5-94f3-4e43-9966-d62dcf90d9ea>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 929c18c5-5733-4a16-affd-20a5b4be3875
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    paddedRoom: false
+    ringsColor: false
+    showRoom: false
+    spotlightIntensity: false
+    wallLightIntensity: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - showRoom: true
+      paddedRoom: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      ringsColor: White
+      spotlightIntensity: 2.400000
+      wallLightIntensity: 1.500000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool showRoom = true
+    - // @input SceneObject paddedRoom
+    - '// @input string ringsColor = "White"'
+    - // @input float spotlightIntensity = 2.8
+    - // @input float wallLightIntensity = 0.85

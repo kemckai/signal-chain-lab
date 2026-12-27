@@ -24,6 +24,17 @@ export interface ChainSnapshot {
 }
 
 export class SignalChainLabState {
+    private visualView: number = 0;
+    private visualColor: number = 0;
+
+    setVisualization(view: number, color: number): void {
+        this.visualView = view;
+        this.visualColor = color;
+    }
+
+    getVisualView(): number { return this.visualView; }
+    getVisualColor(): number { return this.visualColor; }
+
     private order: PedalId[] = DEFAULT_SLOT_ORDER.slice();
     private selected: PedalId | null = null;
     private playing: boolean = false;

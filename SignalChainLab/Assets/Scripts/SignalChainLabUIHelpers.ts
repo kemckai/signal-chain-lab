@@ -9,9 +9,9 @@ import {createChildSceneObjectWithParentLayer} from "UIKit.lspkg/Scripts/Utility
 
 export const CONTENT_LIFT_Z = 0.3
 export const LABEL_LIFT_Z = 0.15
-export const CHAIN_SIZE = new vec2(52, 5.2)
-export const PLAY_SIZE = new vec2(26, 5.8)
-export const DEFAULT_BAR_SIZE = new vec2(25, 16.5)
+export const CHAIN_SIZE = new vec2(38, 4.0)
+export const PLAY_SIZE = new vec2(30, 8.8)
+export const DEFAULT_BAR_SIZE = new vec2(38, 11.6)
 export const DEFAULT_CHAIN_TEXT = "Guitar → Wah → Fuzz War → Delay → Amp"
 export const PLATE_COLOR = new vec4(0.08, 0.09, 0.12, 0.92)
 export const FRAME_MARGIN = 0.4

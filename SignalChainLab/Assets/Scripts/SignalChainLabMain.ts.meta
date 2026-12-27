@@ -95,4 +95,4 @@
     - // @input float boardDistanceCm = 75
     - // @input float boardHeightYCm = -22
     - // @input float boardTiltDeg = 15
-    - // @input float controlBarLiftCm = 14
+    - // @input float controlBarLiftCm = 20.8

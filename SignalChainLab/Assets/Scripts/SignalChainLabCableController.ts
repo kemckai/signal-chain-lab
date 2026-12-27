@@ -23,6 +23,7 @@ import {
     PedalId,
 } from "./SignalChainLabAssetManifest";
 import { ChainSnapshot } from "./SignalChainLabState";
+import { SignalChainLabBridgeClient } from "./SignalChainLabBridgeClient";
 
 const CABLE_COUNT = 4;
 const WAVE_SAMPLES = 44;
@@ -86,9 +87,16 @@ export class SignalChainLabCableController extends BaseScriptComponent {
     private playing: boolean = false;
     private liveMode: boolean = false;
     private snapshot: ChainSnapshot | null = null;
+    static instance: SignalChainLabCableController | null = null;
+    private liveMix: number = 0;
+    private liveLevel: number = 0;
+    private livePeaks: number[] = new Array(64).fill(0);
+    private lastTravel: number = 0;
+    private lastActive: boolean = false;
     private built: boolean = false;
 
     onAwake(): void {
+        SignalChainLabCableController.instance = this;
         if (
             !this.cableRoot ||
             !this.guitarInput ||
@@ -144,7 +152,20 @@ export class SignalChainLabCableController extends BaseScriptComponent {
             this.updateTargetEndpoints(this.snapshot, false);
         }
         const moved = this.stepSmoothAnchors(dt);
-        if (moved || this.playing || this.liveMode) {
+        const audio = this.liveMode ? SignalChainLabBridgeClient.getFreshAudio() : null;
+        const previousMix = this.liveMix;
+        this.liveMix += ((audio ? 1 : 0) - this.liveMix) * (1 - Math.exp(-dt * 12));
+        if (!audio && this.liveMix < 0.002) {
+            this.liveMix = 0;
+        }
+        if (audio) {
+            const alpha = 1 - Math.exp(-dt * 22);
+            this.liveLevel += (audio.level - this.liveLevel) * alpha;
+            for (let i = 0; i < 64; i++) {
+                this.livePeaks[i] += (audio.peaks[i] - this.livePeaks[i]) * alpha;
+            }
+        }
+        if (moved || this.playing || this.liveMode || previousMix > 0) {
             this.rebuildWaveforms();
         }
     }
@@ -337,6 +358,8 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         const activeEnergy = this.playing || this.liveMode;
         const time = getTime();
         const travel = activeEnergy ? (time * this.pulseSpeed) % 1 : (time * 0.12) % 1;
+        this.lastTravel = travel;
+        this.lastActive = activeEnergy;
 
         // Tint primary ribbon to match the dominant active effect in the chain
         if (this.waveMat && this.snapshot) {
@@ -389,13 +412,30 @@ export class SignalChainLabCableController extends BaseScriptComponent {
                     continue;
                 }
                 const disp = this.waveDisplacement(c, t, travel, isEcho, activeEnergy);
-                const side = this.sideVector(tangent);
-                const up = vec3.up().uniformScale(disp.y + liftCm);
-                const lat = side.uniformScale(disp.z);
-                const center = point.add(up).add(lat);
-                const hw = halfWidthCm * (0.75 + 0.35 * Math.min(1.5, Math.abs(disp.y)));
-                const left = this.toLocal(hostObj, center.add(side.uniformScale(hw)));
-                const right = this.toLocal(hostObj, center.sub(side.uniformScale(hw)));
+                if (!this.liveMode) {
+                    const u0 = (c + t) / CABLE_COUNT;
+                    const amp = activeEnergy ? 1.0 : 0.3;
+                    disp.y = 0.6 + amp * (0.9 * Math.sin(u0 * Math.PI * 8 - getTime() * 5.0)
+                        + 0.35 * Math.sin(u0 * Math.PI * 14 - getTime() * 3.1));
+                }
+            if (this.liveMix > 0) {
+                const idx = Math.min(63, Math.floor(((c + t) / CABLE_COUNT) * 64));
+                const real = this.livePeaks[idx] * (1.4 + 1.6 * this.liveLevel) * (isEcho ? 0.65 : 1);
+                disp.y = disp.y * (1 - this.liveMix) + real * this.liveMix;
+                disp.z *= 1 - this.liveMix;
+            }
+                // One continuous, camera-facing ribbon across the front of the board,
+                // clear of the pedal bodies.
+                const u = (c + t) / CABLE_COUNT;
+                const envelope = Math.sin(Math.PI * u);
+                const wave = Math.max(-1.0, Math.min(1.0, (disp.y - 0.6) * 0.38));
+                const x = -20.0 + 40.0 * u;
+                const y = -17.0 + (isEcho ? 0.45 : 0) + wave * 0.65 * envelope;
+                const z = -56.5;
+                const center = new vec3(x, y, z);
+                const hw = (isEcho ? 0.10 : 0.16) * (0.35 + 0.65 * envelope);
+                const left = this.toLocal(hostObj, center.add(new vec3(0, hw, 0)));
+                const right = this.toLocal(hostObj, center.sub(new vec3(0, hw, 0)));
 
                 verts.push(left.x, left.y, left.z, 0, 1, 0, 0, t);
                 verts.push(right.x, right.y, right.z, 0, 1, 0, 1, t);
@@ -412,6 +452,24 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         builder.appendVerticesInterleaved(verts);
         builder.appendIndices(indices);
         builder.updateMesh();
+    }
+
+    /** Sample the same signal that drives WaveformRibbon. */
+    sampleWallSignal(u: number, echo: boolean): number {
+        const scaled = Math.max(0, Math.min(0.99999, u)) * CABLE_COUNT;
+        const c = Math.floor(scaled);
+        const t = scaled - c;
+        const travel = echo ? (this.lastTravel - 0.18 + 1) % 1 : this.lastTravel;
+        const d = this.waveDisplacement(c, t, travel, echo, this.lastActive);
+        return d.y * Math.sin(u * Math.PI * 10 - this.lastTravel * Math.PI * 2);
+    }
+
+    getVisualizationSnapshot(): ChainSnapshot | null {
+        return this.snapshot;
+    }
+
+    isVisualizationActive(): boolean {
+        return this.playing || this.liveMode;
     }
 
     private waveDisplacement(
@@ -508,15 +566,25 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         mat.mainPass.blendMode = BlendMode.Add;
         mat.mainPass.depthWrite = false;
         mat.mainPass.twoSided = true;
-        mat.mainPass.baseColor = color;
+        mat.mainPass.baseColor = new vec4(0.30, 0.20, 0.13, 0.7);
     }
 
     private tint(mat: Material, color: vec4): void {
         if (mat && mat.mainPass) {
-            mat.mainPass.blendMode = BlendMode.Add;
+            // Dark, warm patch cables keep the board readable under the moody light.
+            mat.mainPass.blendMode = BlendMode.Normal;
             mat.mainPass.depthWrite = false;
             mat.mainPass.twoSided = true;
-            mat.mainPass.baseColor = color;
+            if (mat === this.waveMat) {
+                mat.mainPass.blendMode = BlendMode.Add;
+                mat.mainPass.baseColor = new vec4(0.62, 0.43, 0.25, 0.85);
+            } else {
+                mat.mainPass.baseColor = new vec4(
+                    0.10 + color.x * 0.10,
+                    0.075 + color.y * 0.07,
+                    0.065 + color.z * 0.05,
+                    1.0);
+            }
         }
     }
 

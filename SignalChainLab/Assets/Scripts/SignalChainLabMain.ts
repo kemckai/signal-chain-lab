@@ -10,8 +10,8 @@ import { SignalChainLabCableController } from "./SignalChainLabCableController";
 import { SignalChainLabPedalVisuals } from "./SignalChainLabPedalVisuals";
 import { SignalChainLabBridgeClient } from "./SignalChainLabBridgeClient";
 import { SignalChainLabState } from "./SignalChainLabState";
+import { SignalChainLabVisualization } from "./SignalChainLabVisualization";
 import {
-    PEDAL_AABB,
     PEDAL_CONTROL_LABEL,
     PedalId,
 } from "./SignalChainLabAssetManifest";
@@ -72,7 +72,7 @@ export class SignalChainLabMain extends BaseScriptComponent {
     boardTiltDeg: number = 15;
 
     @input
-    controlBarLiftCm: number = 14;
+    controlBarLiftCm: number = 20.8;
 
     private state: SignalChainLabState = new SignalChainLabState();
     private started: boolean = false;
@@ -103,6 +103,9 @@ export class SignalChainLabMain extends BaseScriptComponent {
     }
 
     private onStart(): void {
+        SignalChainLabVisualization.onChange = (view: number, color: number) => {
+            this.state.setVisualization(view, color);
+        };
         this.resolveOptionalControllers();
         this.applyBoardPose();
         this.audioController.prepare();
@@ -342,14 +345,15 @@ export class SignalChainLabMain extends BaseScriptComponent {
             return;
         }
         const pedal = this.pedalObject(selected);
-        const aabb = PEDAL_AABB[selected];
         const pedalPos = pedal.getTransform().getWorldPosition();
-        const lift = aabb.y + this.controlBarLiftCm;
-        const maxBarY = pedalPos.y + 9;
-        const barY = Math.min(pedalPos.y + lift, maxBarY);
-        const barPos = new vec3(pedalPos.x, barY, pedalPos.z + 2);
+        // Use the tallest pedal as a common reference so the panel stays steady
+        // when switching between pedals or reordering them.
+        const barY = this.boardHeightYCm + this.controlBarLiftCm - 1.1;
+        // Center and scale the wide panel so every pedal's controls stay inside the view.
+        const barPos = new vec3(0, barY, pedalPos.z + 2);
         const barT = this.pedalControlBar.getTransform();
         barT.setWorldPosition(barPos);
+        barT.setLocalScale(new vec3(0.8, 0.8, 0.8));
         const camPos = this.camera.getSceneObject().getTransform().getWorldPosition();
         const toCam = camPos.sub(barPos);
         if (toCam.length > 0.001) {

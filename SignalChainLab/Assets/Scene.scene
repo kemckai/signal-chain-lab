@@ -13,6 +13,7 @@
     - !<own> a90bef3c-6e22-4bb9-bcd6-3ec60b4bbc8b
     - !<own> c6e8def4-192e-4c98-ae62-9f8548f8d1e4
     - !<own> 2db1bf89-f232-4d6d-b38d-982568342b4e
+    - !<own> 6c2ef29e-62a8-4e82-b21d-016c27a068fd
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -33,7 +34,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 2.920973, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1094,6 +1095,21 @@
     []
   Components:
     - !<own> 5b13245a-9a7f-4e3b-a34d-f22396a4e98e
+- !<SceneObject/2a5b91a2-9b61-4f08-ad93-c5a5e6d36b6d>
+  PrefabRemaps:
+    []
+  Name: DomeLamp
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c09b3145-33b8-4357-915b-d7162f102d4d
 - !<SceneObject/2dae2a27-8ce6-466a-8bff-622195c1b3a8>
   PrefabRemaps:
     []
@@ -1159,6 +1175,21 @@
     - !<own> 98db5fa3-9663-47fd-9182-1f31a6c883b1
   Components:
     []
+- !<SceneObject/2e8e43a9-10e1-428e-afb2-1321167f3e89>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 92618aff-d51a-4528-86e6-d578b7da3653
+  Components:
+    []
 - !<SceneObject/30c1c9d4-431f-454a-be33-c065c4d9fee2>
   PrefabRemaps:
     []
@@ -1197,6 +1228,26 @@
     - !<own> 9361e829-bbe4-4d06-a608-d40d6bc48a62
   Components:
     []
+- !<RenderMeshVisual/31ec8a47-7655-4997-a5cc-f294d82a8b1a>
+  PrefabRemaps:
+    []
+  Name: DomeTrim
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> ef999711-5419-4fae-8179-15f4434fd5e5
+  Mesh: !<reference> 9ced21f8-a194-4ad6-b41f-32771ee1b7ac
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/335c5f8b-2917-49e8-8af5-220696e9bc09>
   PrefabRemaps:
     []
@@ -1460,6 +1511,21 @@
     - !<own> 9bf1d0df-9a28-4a6b-827f-2babba89887a
   Components:
     []
+- !<SceneObject/391d91e4-e690-48ba-94fa-6189c0a284f3>
+  PrefabRemaps:
+    []
+  Name: DomeDisplayBack
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 47c7039d-53c3-427f-bb41-baeda32bd2b3
 - !<SceneObject/3a794764-c758-4d72-9d89-bf3ed978113f>
   PrefabRemaps:
     []
@@ -1645,6 +1711,26 @@
     []
   Components:
     - !<own> 1f969daa-5809-4500-b314-98d91ccba131
+- !<RenderMeshVisual/423a06d1-a6d7-40b7-8330-b7a6c6f21e5d>
+  PrefabRemaps:
+    []
+  Name: DomeDarkFloor
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 0c94e01d-c4ed-4af1-9166-e3b2a375dd95
+  Mesh: !<reference> f8b165c9-6516-47b5-adff-63e17906910d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/42c7f43d-fda4-470a-abf3-989002a1b2da>
   PrefabRemaps:
     []
@@ -1745,6 +1831,26 @@
     - !<own> 8fe2a532-9bf3-4cde-b598-04ce5470718d
   Components:
     []
+- !<RenderMeshVisual/47c7039d-53c3-427f-bb41-baeda32bd2b3>
+  PrefabRemaps:
+    []
+  Name: DomeDisplayBack
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 400da56b-850a-451f-b7f5-39b81039f453
+  Mesh: !<reference> 435480c1-1b69-441f-ae2e-242625929bc5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/48cff5e7-b7cc-48b7-94bf-a139178932de>
   PrefabRemaps:
     []
@@ -1847,6 +1953,36 @@
     []
   Components:
     []
+- !<SceneObject/49d8a88c-a861-4582-81e5-60adec2d3124>
+  PrefabRemaps:
+    []
+  Name: DomeDisplayScreen
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> cbe2aca3-5bcb-4ea4-afbd-fd8d1c53f877
+- !<SceneObject/4b3d71af-9419-41a5-83bb-f70fedca598c>
+  PrefabRemaps:
+    []
+  Name: DomeButtons
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a3ecb414-0226-49dc-b9ab-b3c77b954302
 - !<RenderMeshVisual/4b40dbbb-2159-468b-971d-4e24dc8ee95a>
   PrefabRemaps:
     []
@@ -2159,6 +2295,26 @@
     - !<own> 46b79537-a269-46f1-9483-500d7a4170d6
   Components:
     []
+- !<RenderMeshVisual/5444ab48-7e3c-47c6-b9fb-2ee13cb19641>
+  PrefabRemaps:
+    []
+  Name: DomeBronze
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 32a7e651-b572-4730-a5ad-5e75fdcb3a40
+  Mesh: !<reference> 15e5e2e8-8f26-4e68-bfb4-96808b53ece6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/54ad5123-849b-4215-9dfd-6beb5889ab27>
   PrefabRemaps:
     []
@@ -2429,6 +2585,41 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/5f9ab311-590f-45f2-bb00-7bc36fd076dd>
+  PrefabRemaps:
+    - 2a5b91a2-9b61-4f08-ad93-c5a5e6d36b6d: 095a34fe-184b-4d49-669f-f137b0fe7ba9
+    - 2e8e43a9-10e1-428e-afb2-1321167f3e89: 8dc5a48d-afa9-4b69-5aff-3dac5fcace75
+    - 31ec8a47-7655-4997-a5cc-f294d82a8b1a: f4427e0a-ab5f-47ad-63d1-3a1e23c720d5
+    - 391d91e4-e690-48ba-94fa-6189c0a284f3: 9e4b2c31-a4bb-4783-7453-ff48445fb4f6
+    - 423a06d1-a6d7-40b7-8330-b7a6c6f21e5d: c26f80e7-2d7a-4982-5d59-1efc7f87eec5
+    - 47c7039d-53c3-427f-bb41-baeda32bd2b3: 089976ce-eccd-431e-6b71-b1ae89d77742
+    - 49d8a88c-a861-4582-81e5-60adec2d3124: ff4d1dcf-ddd0-4d1d-6cdb-73fcbb2a3c9a
+    - 4b3d71af-9419-41a5-83bb-f70fedca598c: f7b96a74-6a1a-4c9b-5a83-35fb1e699482
+    - 5444ab48-7e3c-47c6-b9fb-2ee13cb19641: 00cc9c40-8489-4fb0-5447-edf0aa7f297e
+    - 5f9ab311-590f-45f2-bb00-7bc36fd076dd: 2fd91b78-1662-4f60-46b5-3c9803040853
+    - 601bb41f-3ed6-4fad-b1b8-b9eb82dd004e: bd484695-5b56-4bb2-62c6-0c08aca07f44
+    - 627da90f-95a5-424d-ab24-2ac5ae789b24: 82c56561-070d-4236-4352-7bce575d37cb
+    - 8bab6e69-dc90-44ec-ad9b-03606315bdc6: 3f3377a3-0b97-46e3-4058-d8dacd065735
+    - 8e4f399b-6421-467f-8d9a-19b54affd88c: 7888b3f9-45ba-45a6-5ed7-cd33c13f442d
+    - 8e5f8e36-05e0-434a-b56e-3f91449bdc58: 07efebe4-6148-4a95-5561-43e2fb79c57e
+    - 92618aff-d51a-4528-86e6-d578b7da3653: 8287bdca-c932-4dfd-7647-8ed1a398eedf
+    - 95e3bf16-0d57-415b-bf0b-4a1f5b6851ec: e51ce09e-3a34-4a3c-5f71-682fdec33322
+    - a3ecb414-0226-49dc-b9ab-b3c77b954302: febd1757-27a9-412d-6cf1-f91b53553a5e
+    - c09b3145-33b8-4357-915b-d7162f102d4d: 660845d3-6cf9-498f-5cc7-659cf4c5039a
+    - cbe2aca3-5bcb-4ea4-afbd-fd8d1c53f877: b0bc584d-c636-47b5-6283-5c045975d470
+    - d23d8ae7-41b5-4bba-b60a-893e4cc3f2cc: 584f1b0a-4fdd-4c88-5ae0-cb3bc6388610
+  Name: DomeGeometry
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 2e8e43a9-10e1-428e-afb2-1321167f3e89
+  Components:
+    []
 - !<SceneObject/5fda447e-c297-4266-bd06-9eb818fe84c9>
   PrefabRemaps:
     []
@@ -2444,6 +2635,36 @@
     - !<own> c81e78a9-4426-4048-94ef-7e443eb44293
   Components:
     []
+- !<SceneObject/601bb41f-3ed6-4fad-b1b8-b9eb82dd004e>
+  PrefabRemaps:
+    []
+  Name: DomeTrim
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 31ec8a47-7655-4997-a5cc-f294d82a8b1a
+- !<SceneObject/627da90f-95a5-424d-ab24-2ac5ae789b24>
+  PrefabRemaps:
+    []
+  Name: DomeRug
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8bab6e69-dc90-44ec-ad9b-03606315bdc6
 - !<ScriptComponent/62967490-d66e-4479-8829-e5c9da5b5b57>
   PrefabRemaps:
     []
@@ -2528,7 +2749,7 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 2.000000, z: -73.000000}
+    Position: {x: 0.000000, y: -1.200000, z: -73.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -2673,6 +2894,21 @@
     - !<own> 0e778a10-bd57-4a2a-b20a-b6f4326e8058
   Components:
     []
+- !<SceneObject/6c2ef29e-62a8-4e82-b21d-016c27a068fd>
+  PrefabRemaps:
+    []
+  Name: PaddedRoom
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -75.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5f9ab311-590f-45f2-bb00-7bc36fd076dd
+  Components:
+    []
 - !<SceneObject/6dbaab8f-d98a-4f36-b836-1d7c8a0cca87>
   PrefabRemaps:
     []
@@ -2710,7 +2946,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -20.500000, z: -56.000000}
+    Position: {x: 0.000000, y: -22.000000, z: -56.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -3443,6 +3679,26 @@
     []
   Components:
     - !<own> e96fa241-3fac-465c-ad2e-b71442b16bde
+- !<RenderMeshVisual/8bab6e69-dc90-44ec-ad9b-03606315bdc6>
+  PrefabRemaps:
+    []
+  Name: DomeRug
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 33fbac41-6169-4761-a56a-b510d0185bc9
+  Mesh: !<reference> 7a91b5de-9b76-4a62-9356-67e75e819ea0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/8c3be019-7b67-4fb9-8158-1262f117b8e1>
   PrefabRemaps:
     []
@@ -3500,6 +3756,36 @@
     - !<own> 57530990-2be7-485c-9a79-0afcf0b64c16
   Components:
     []
+- !<SceneObject/8e4f399b-6421-467f-8d9a-19b54affd88c>
+  PrefabRemaps:
+    []
+  Name: DomeRedPadding
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 95e3bf16-0d57-415b-bf0b-4a1f5b6851ec
+- !<SceneObject/8e5f8e36-05e0-434a-b56e-3f91449bdc58>
+  PrefabRemaps:
+    []
+  Name: DomeBronze
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5444ab48-7e3c-47c6-b9fb-2ee13cb19641
 - !<RenderMeshVisual/8ebb0853-e15d-48ce-ae98-5c684bc5a02a>
   PrefabRemaps:
     []
@@ -3606,6 +3892,29 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/92618aff-d51a-4528-86e6-d578b7da3653>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8e4f399b-6421-467f-8d9a-19b54affd88c
+    - !<own> 4b3d71af-9419-41a5-83bb-f70fedca598c
+    - !<own> d23d8ae7-41b5-4bba-b60a-893e4cc3f2cc
+    - !<own> 627da90f-95a5-424d-ab24-2ac5ae789b24
+    - !<own> 8e5f8e36-05e0-434a-b56e-3f91449bdc58
+    - !<own> 601bb41f-3ed6-4fad-b1b8-b9eb82dd004e
+    - !<own> 391d91e4-e690-48ba-94fa-6189c0a284f3
+    - !<own> 49d8a88c-a861-4582-81e5-60adec2d3124
+    - !<own> 2a5b91a2-9b61-4f08-ad93-c5a5e6d36b6d
+  Components:
+    []
 - !<SceneObject/93593b7c-672c-4c89-8d97-877137063245>
   PrefabRemaps:
     - 388d029c-34f9-43ed-9626-329204fba73e: c8c789a8-bb31-45ec-7f2c-27e40ed1ee78
@@ -3676,6 +3985,26 @@
     - !<own> e9454e66-5d09-4a8a-bcd7-dea762326a48
   Components:
     []
+- !<RenderMeshVisual/95e3bf16-0d57-415b-bf0b-4a1f5b6851ec>
+  PrefabRemaps:
+    []
+  Name: DomeRedPadding
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b041e48f-ad1d-4ef0-b045-a759aa76c9a2
+  Mesh: !<reference> b1d11487-8ac6-4e16-a727-ec03ec6a4eb5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<SceneObject/970a898d-809e-4482-8be2-02f36f1ac890>
   PrefabRemaps:
     []
@@ -3869,6 +4198,26 @@
   Materials:
     - !<reference> 2432dd8f-373e-41d1-8c09-96646f94f171
   Mesh: !<reference> 44b561a3-edff-4616-8317-814ef1484579
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a3ecb414-0226-49dc-b9ab-b3c77b954302>
+  PrefabRemaps:
+    []
+  Name: DomeButtons
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> decd7ab9-5a4a-406b-8b78-bbfad4f039ca
+  Mesh: !<reference> a434dcfa-adb0-456b-bb4b-3cb33a137f36
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
   BlendNormals: false
@@ -4190,7 +4539,7 @@
     - !<own> 970a898d-809e-4482-8be2-02f36f1ac890
     - !<own> 40282c38-07c2-43d6-b41c-b05b1955ebe5
   Components:
-    []
+    - !<own> ec3d186c-98de-4313-ba70-39acc99a1750
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []
@@ -4452,7 +4801,6 @@
     boardDistanceCm: true
     boardHeightYCm: true
     boardTiltDeg: true
-    controlBarLiftCm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -4474,7 +4822,7 @@
       boardDistanceCm: !<float> 75.000000
       boardHeightYCm: !<float> -22.000000
       boardTiltDeg: !<float> 15.000000
-      controlBarLiftCm: !<float> 14.000000
+      controlBarLiftCm: 20.799999
   ScriptTypes:
     "":
       {}
@@ -4692,6 +5040,26 @@
   ScriptTypes:
     "":
       {}
+- !<RenderMeshVisual/c09b3145-33b8-4357-915b-d7162f102d4d>
+  PrefabRemaps:
+    []
+  Name: DomeLamp
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6e52dfae-16c7-4588-8bbd-7f0743e0467c
+  Mesh: !<reference> e2fe24e5-0d15-483e-a2b6-bae232209dc9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/c15bfb64-af3e-4eae-8750-b283d937038b>
   PrefabRemaps:
     []
@@ -4719,8 +5087,8 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -8.000000, z: -90.000000}
-    Rotation: {x: 15.000000, y: 0.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 5.500000, z: -90.000000}
+    Rotation: {x: 4.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
@@ -4850,6 +5218,26 @@
     - !<own> 0a0e1d78-8246-4f5b-ab1a-fdc51837956d
   Components:
     []
+- !<RenderMeshVisual/cbe2aca3-5bcb-4ea4-afbd-fd8d1c53f877>
+  PrefabRemaps:
+    []
+  Name: DomeDisplayScreen
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> ce97f858-b743-4204-bbd1-a0f7d08554b1
+  Mesh: !<reference> 5da65cd0-2832-4d1f-acd0-ff5975001e12
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
 - !<RenderMeshVisual/cc1c8286-bda5-4932-b2d6-38bf658984b8>
   PrefabRemaps:
     []
@@ -5071,6 +5459,21 @@
     - !<own> bb9036be-541f-49e7-9554-c297d354da21
   Components:
     []
+- !<SceneObject/d23d8ae7-41b5-4bba-b60a-893e4cc3f2cc>
+  PrefabRemaps:
+    []
+  Name: DomeDarkFloor
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 423a06d1-a6d7-40b7-8330-b7a6c6f21e5d
 - !<SceneObject/d2a69d43-4a1b-46b3-8db3-db248963219b>
   PrefabRemaps:
     []
@@ -5578,6 +5981,27 @@
     - !<own> 0e4c70d2-e851-4865-9b84-f58188dec533
   Components:
     []
+- !<ScriptComponent/ec3d186c-98de-4313-ba70-39acc99a1750>
+  PrefabRemaps:
+    []
+  Name: PaddedRoomController
+  Enabled: true
+  ScriptAsset: !<reference> 5d9f2e29-9e05-4827-a378-55e8ebf70ac1
+  ScriptInputsDefault:
+    showRoom: true
+    ringsColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      showRoom: true
+      paddedRoom: !<reference.SceneObject> 6c2ef29e-62a8-4e82-b21d-016c27a068fd
+      ringsColor: White
+      spotlightIntensity: 2.800000
+      wallLightIntensity: 0.850000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []
