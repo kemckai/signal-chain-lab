@@ -11,8 +11,10 @@ from typing import Literal
 
 import websockets
 from websockets.asyncio.server import Server, ServerConnection
+from websockets.protocol import State
 
 from .ableton_osc import AbletonOSCBackend
+from .audio_features import AudioStreamer
 from .midi_out import MidiBackend
 from .protocol import (
     HELLO_JSON,
@@ -61,6 +63,9 @@ class BridgeConfig:
     tick_hz: float = 100.0
     retry_interval_s: float = 4.0
     verbose: bool = False
+    audio: Literal["meter", "off"] = "meter"
+    audio_device: str | None = None
+    audio_channel: int | None = None
 
 
 class SCLBridgeServer:
@@ -69,6 +74,9 @@ class SCLBridgeServer:
     def __init__(self, config: BridgeConfig) -> None:
         self.config = config
         self._clients: set[ServerConnection] = set()
+        self._audio_clients: set[ServerConnection] = set()
+        self._audio_sends: dict[ServerConnection, asyncio.Task[None]] = {}
+        self.audio_dropped = 0
         self._ws_server: Server | None = None
         self._messages_received = 0
         self._errors_count = 0
@@ -101,6 +109,30 @@ class SCLBridgeServer:
                 verbose=config.verbose,
             )
 
+        self.audio_streamer: AudioStreamer | None = None
+        self._audio_osc: AbletonOSCBackend | None = None
+        if config.audio != "off":
+            audio_osc = self.osc_backend
+            if audio_osc is None:
+                # MIDI-only control can still use AbletonOSC for meter readings.
+                self._audio_osc = AbletonOSCBackend(
+                    osc_host=config.osc_host,
+                    osc_port=config.osc_port,
+                    reply_port=config.osc_reply_port,
+                    rack_name=config.rack_name,
+                    track_index=config.track_index,
+                    device_index=config.device_index,
+                    retry_interval_s=config.retry_interval_s,
+                )
+                audio_osc = self._audio_osc
+            self.audio_streamer = AudioStreamer(
+                osc=audio_osc,
+                has_clients=lambda: bool(self._audio_clients),
+                broadcast=self._broadcast_audio,
+                device=config.audio_device,
+                channel=config.audio_channel,
+            )
+
     @property
     def bound_port(self) -> int:
         if self._ws_server is None or not self._ws_server.sockets:
@@ -126,6 +158,11 @@ class SCLBridgeServer:
             self.midi_backend.start()
         if self.osc_backend is not None:
             await self.osc_backend.start()
+        if self._audio_osc is not None:
+            try:
+                await self._audio_osc.start()
+            except OSError as exc:
+                log.warning("Audio meter connection unavailable: %s", exc)
         self.smoother.start()
 
         self._ws_server = await websockets.serve(
@@ -137,6 +174,9 @@ class SCLBridgeServer:
             max_size=65536,
         )
 
+        if self.audio_streamer is not None:
+            self.audio_streamer.start()
+
         lan_ip = detect_lan_ip()
         port = self.bound_port
         log.info("========================================================")
@@ -147,6 +187,15 @@ class SCLBridgeServer:
         log.info("========================================================")
 
     async def stop(self) -> None:
+        if self.audio_streamer is not None:
+            await self.audio_streamer.stop()
+        sends = list(self._audio_sends.values())
+        for task in sends:
+            task.cancel()
+        if sends:
+            await asyncio.gather(*sends, return_exceptions=True)
+        self._audio_sends.clear()
+        self._audio_clients.clear()
         if self._ws_server is not None:
             self._ws_server.close()
             await self._ws_server.wait_closed()
@@ -154,6 +203,8 @@ class SCLBridgeServer:
         await self.smoother.stop()
         if self.osc_backend is not None:
             await self.osc_backend.stop()
+        if self._audio_osc is not None:
+            await self._audio_osc.stop()
         if self.midi_backend is not None:
             self.midi_backend.stop()
         log.info(
@@ -164,12 +215,50 @@ class SCLBridgeServer:
             self.midi_backend.sent_count if self.midi_backend else 0,
         )
 
+    def _broadcast_audio(self, payload: str) -> None:
+        """Send the latest frame to each ready client, dropping frames for slow ones."""
+        for ws in tuple(self._audio_clients):
+            pending = self._audio_sends.get(ws)
+            if pending is not None and not pending.done():
+                self.audio_dropped += 1
+                continue
+            transport = getattr(ws, "transport", None)
+            if getattr(ws, "state", State.OPEN) != State.OPEN:
+                continue
+            if (
+                getattr(ws, "paused", False)
+                or getattr(ws, "send_in_progress", None) is not None
+                or (transport is not None and (
+                    transport.is_closing() or transport.get_write_buffer_size() > 16384
+                ))
+            ):
+                self.audio_dropped += 1
+                continue
+            task = asyncio.create_task(self._send_audio(ws, payload))
+            self._audio_sends[ws] = task
+
+            def finished(done: asyncio.Task[None], client: ServerConnection = ws) -> None:
+                if self._audio_sends.get(client) is done:
+                    self._audio_sends.pop(client, None)
+
+            task.add_done_callback(finished)
+
+    @staticmethod
+    async def _send_audio(ws: ServerConnection, payload: str) -> None:
+        try:
+            await ws.send(payload)
+        except websockets.exceptions.ConnectionClosed:
+            pass
+        except Exception as exc:
+            log.debug("Audio frame send failed: %s", exc)
+
     async def _handle_client(self, ws: ServerConnection) -> None:
         peer = ws.remote_address
         self._clients.add(ws)
         log.info("Lens client connected from %s (total=%d)", peer, len(self._clients))
         try:
             await ws.send(HELLO_JSON)
+            self._audio_clients.add(ws)
             async for raw in ws:
                 if isinstance(raw, bytes):
                     try:
@@ -207,4 +296,5 @@ class SCLBridgeServer:
             pass
         finally:
             self._clients.discard(ws)
+            self._audio_clients.discard(ws)
             log.info("Lens client disconnected from %s (total=%d)", peer, len(self._clients))

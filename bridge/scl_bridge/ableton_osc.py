@@ -60,6 +60,7 @@ class AbletonOSCBackend:
         self._client = SimpleUDPClient(osc_host, osc_port)
         self._transport: asyncio.DatagramTransport | None = None
         self._pending: dict[str, asyncio.Future[tuple[Any, ...]]] = {}
+        self.meter_listener: Any | None = None
 
         self._connected = False
         self._track_id: int | None = None
@@ -145,9 +146,20 @@ class AbletonOSCBackend:
         self.trigger_rediscover()
 
     def _handle_reply(self, address: str, *args: Any) -> None:
+        if self.meter_listener is not None and address in (
+            "/live/track/get/output_meter_left",
+            "/live/track/get/output_meter_right",
+            "/live/track/get/output_meter_level",
+        ):
+            self.meter_listener(address, args)
+            return
         fut = self._pending.get(address)
         if fut is not None and not fut.done():
             fut.set_result(args)
+
+    def send_meter_query(self, address: str, track_id: int) -> None:
+        """Send a read-only meter query without waiting for its reply."""
+        self._client.send_message(address, [track_id])
 
     async def _query(self, address: str, *args: Any) -> tuple[Any, ...]:
         loop = asyncio.get_running_loop()

@@ -38,6 +38,26 @@ def build_parser() -> argparse.ArgumentParser:
         default=20.0,
         help="Continuous parameter smoothing time constant in ms (0 disables smoothing; default: 20)",
     )
+    p.add_argument(
+        "--audio",
+        choices=("meter", "off"),
+        default="meter",
+        help="Sound visualizer: meter (default, Ableton track meters) or off",
+    )
+    p.add_argument(
+        "--audio-device",
+        default=None,
+        metavar="NAME_OR_INDEX",
+        help="Capture this audio input (loopback device or interface) instead of reading Ableton meters",
+    )
+    p.add_argument(
+        "--audio-channel",
+        type=int,
+        default=None,
+        metavar="N",
+        help="Capture only input channel N (1-based); default uses the first two channels",
+    )
+    p.add_argument("--list-audio-devices", action="store_true", help="List audio input devices and exit")
     p.add_argument("--verbose", "-v", action="store_true", help="Log every state update and OSC/MIDI packet")
     return p
 
@@ -59,7 +79,23 @@ async def run_bridge(config: BridgeConfig) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.list_audio_devices:
+        from scl_bridge.audio_features import list_audio_devices
+        try:
+            print(list_audio_devices())
+        except RuntimeError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        return 0
+    if args.audio == "off" and args.audio_device is not None:
+        parser.error("--audio off cannot be combined with --audio-device")
+    if args.audio_channel is not None:
+        if args.audio_device is None:
+            parser.error("--audio-channel requires --audio-device")
+        if args.audio_channel < 1:
+            parser.error("--audio-channel must be 1 or greater")
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -79,6 +115,9 @@ def main(argv: list[str] | None = None) -> int:
         midi_channel=args.midi_channel,
         smooth_ms=args.smooth_ms,
         verbose=args.verbose,
+        audio=args.audio,
+        audio_device=args.audio_device,
+        audio_channel=args.audio_channel,
     )
     try:
         asyncio.run(run_bridge(config))

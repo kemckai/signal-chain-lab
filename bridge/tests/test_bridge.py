@@ -167,6 +167,7 @@ class MockAbletonOSC:
         d.map("/live/device/set/parameter/value", self._on_set_param)
         d.map("/live/api/show_message", lambda addr, msg: self.status_messages.append(str(msg)))
 
+        self.dispatcher = d
         loop = asyncio.get_running_loop()
         server = AsyncIOOSCUDPServer(("127.0.0.1", self.listen_port), d, loop)
         self.transport, _ = await server.create_serve_endpoint()
@@ -267,7 +268,10 @@ def test_end_to_end_websocket_to_osc_and_midi() -> None:
 
                 await ws.send("{bad json")
                 await ws.send(json.dumps({"type": "ping"}))
-                pong = json.loads(await asyncio.wait_for(ws.recv(), timeout=2.0))
+                while True:
+                    pong = json.loads(await asyncio.wait_for(ws.recv(), timeout=2.0))
+                    if pong.get("type") != "audio":
+                        break
                 assert pong == {"type": "pong"}
 
             chain_sets = [v for t, d, p, v in mock_osc.received_sets if (t, d, p) == (1, 1, 1)]
