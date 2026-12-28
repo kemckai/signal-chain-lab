@@ -124,7 +124,7 @@ Or use **Signal Chain Lab VR → Build Windows EXE**.
 - `UNITY_EMAIL`
 - `UNITY_PASSWORD`
 
-Then run the **Signal Chain Lab VR Windows** workflow and download the `SignalChainLabVR-Windows` artifact.
+Then run the **Signal Chain Lab VR Windows** workflow and download the `SignalChainLabVR-Windows` artifact. Until those secrets exist, the workflow skips the Unity build instead of failing the pull request.
 
 This cloud VM has no Unity license, so a Windows player was not produced here.
 
