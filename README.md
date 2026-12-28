@@ -85,6 +85,10 @@ cd bridge
 
 The lens was built with **CLAD** together with the **Lens Studio MCP**, starting from the design brief in [devpost/design-brief.md](devpost/design-brief.md). Interaction tests use Snap's LEAF framework and are in `SignalChainLab/Assets/Scripts/Leaf/`.
 
+## HTC Vive VR version
+
+A separate Unity 6 project for the original HTC Vive lives in [`vr-vive/`](vr-vive/README.md). It does not change the Spectacles Lens. Plug a guitar or other instrument into the Vive PC sound card to play through the virtual pedals.
+
 ## Folder layout
 
 ```text

@@ -13,6 +13,29 @@
 !/.agents/
 !/.claude/
 !/skills-lock.json
+!/vr-vive/
+!/vr-vive/**
+!/.github/
+!/.github/**
+
+# Unity generated files for the Vive project.
+/vr-vive/SignalChainLabVR/Library/
+/vr-vive/SignalChainLabVR/Temp/
+/vr-vive/SignalChainLabVR/Obj/
+/vr-vive/SignalChainLabVR/Logs/
+/vr-vive/SignalChainLabVR/UserSettings/
+/vr-vive/SignalChainLabVR/Builds/
+/vr-vive/SignalChainLabVR/MemoryCaptures/
+/vr-vive/SignalChainLabVR/*.csproj
+/vr-vive/SignalChainLabVR/*.sln
+/vr-vive/SignalChainLabVR/*.user
+/vr-vive/SignalChainLabVR/*.pidb
+/vr-vive/SignalChainLabVR/*.booproj
+/vr-vive/SignalChainLabVR/*.svd
+/vr-vive/SignalChainLabVR/*.pdb
+/vr-vive/SignalChainLabVR/*.mdb
+/vr-vive/SignalChainLabVR/*.opendb
+/vr-vive/SignalChainLabVR/*.VC.db
 
 # Lens Studio generated files and local settings.
 /SignalChainLab/Cache/
@@ -29,6 +52,7 @@
 /SignalChainLab/.clad/steps/
 /SignalChainLab/.claude/skills/plan-lens
 *.lock
+!/vr-vive/SignalChainLabVR/Packages/packages-lock.json
 .mcp.json
 /SignalChainLab/.cursor/mcp.json
 /SignalChainLab/.codex/config.toml

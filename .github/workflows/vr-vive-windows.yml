@@ -1,0 +1,44 @@
+name: Signal Chain Lab VR Windows
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "vr-vive/**"
+      - ".github/workflows/vr-vive-windows.yml"
+
+jobs:
+  build:
+    name: StandaloneWindows64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: vr-vive/SignalChainLabVR/Library
+          key: Library-vr-vive-${{ hashFiles('vr-vive/SignalChainLabVR/Assets/**', 'vr-vive/SignalChainLabVR/Packages/**', 'vr-vive/SignalChainLabVR/ProjectSettings/**') }}
+          restore-keys: |
+            Library-vr-vive-
+
+      - name: Build Windows player
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: vr-vive/SignalChainLabVR
+          unityVersion: 6000.3.31f1
+          targetPlatform: StandaloneWindows64
+          buildMethod: SignalChainLabVR.Editor.WindowsPlayerBuild.BuildWindows
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: SignalChainLabVR-Windows
+          path: build
