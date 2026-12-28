@@ -77,6 +77,9 @@ class AudioAnalyzer:
                 hi = lo + 1
             self._band_starts.append(lo)
             self._band_stops.append(hi)
+        self._band_ranges: list[tuple[int, int]] = list(zip(self._band_starts, self._band_stops))
+        self._meter_x = np.linspace(0.0, 1.0, NUM_BANDS)
+        self._meter_base_shape = 1.0 - 0.65 * self._meter_x
 
     def _update_dynamics(self, level: float, peak: float, bands: np.ndarray, dt: float) -> dict[str, Any]:
         self.level += (level - self.level) * _coef(dt, 0.025 if level > self.level else 0.18)
@@ -144,10 +147,11 @@ class AudioAnalyzer:
         self._slot_remainder = wave[count * self._slot_size :].copy()
 
         spectrum = np.abs(np.fft.rfft(self._ring * self._window)) * (2.0 / self._window_gain)
-        values = spectrum.tolist()
-        band_amp = np.array([
-            max(values[lo:hi]) for lo, hi in zip(self._band_starts, self._band_stops)
-        ], dtype=np.float64)
+        band_amp = np.fromiter(
+            (float(spectrum[lo:hi].max()) for lo, hi in self._band_ranges),
+            dtype=np.float64,
+            count=NUM_BANDS,
+        )
 
         return self._update_dynamics(
             float(db_scale(rms)),
@@ -166,9 +170,7 @@ class AudioAnalyzer:
             self._meter_sign = -self._meter_sign
             self._meter_phase -= 1.0
 
-        x = np.linspace(0.0, 1.0, NUM_BANDS)
-        shape = 1.0 - 0.65 * x
-        shape *= 0.9 + 0.1 * np.sin(self._time * 9.0 + x * 12.0)
+        shape = self._meter_base_shape * (0.9 + 0.1 * np.sin(self._time * 9.0 + self._meter_x * 12.0))
         return self._update_dynamics(value, value, np.clip(value * shape, 0.0, 1.0), dt)
 
 

@@ -113,8 +113,8 @@ class SCLBridgeServer:
         self._audio_osc: AbletonOSCBackend | None = None
         if config.audio != "off":
             audio_osc = self.osc_backend
-            if audio_osc is None:
-                # MIDI-only control can still use AbletonOSC for meter readings.
+            if audio_osc is None and config.audio_device is None:
+                # MIDI-only control without a capture device can still use AbletonOSC for meters.
                 self._audio_osc = AbletonOSCBackend(
                     osc_host=config.osc_host,
                     osc_port=config.osc_port,
@@ -154,28 +154,32 @@ class SCLBridgeServer:
             self.midi_backend.emit(key, value)
 
     async def start(self) -> None:
-        if self.midi_backend is not None:
-            self.midi_backend.start()
-        if self.osc_backend is not None:
-            await self.osc_backend.start()
-        if self._audio_osc is not None:
-            try:
-                await self._audio_osc.start()
-            except OSError as exc:
-                log.warning("Audio meter connection unavailable: %s", exc)
-        self.smoother.start()
+        try:
+            if self.midi_backend is not None:
+                self.midi_backend.start()
+            if self.osc_backend is not None:
+                await self.osc_backend.start()
+            if self._audio_osc is not None:
+                try:
+                    await self._audio_osc.start()
+                except OSError as exc:
+                    log.warning("Audio meter connection unavailable: %s", exc)
+            self.smoother.start()
 
-        self._ws_server = await websockets.serve(
-            self._handle_client,
-            self.config.host,
-            self.config.port,
-            ping_interval=20,
-            ping_timeout=20,
-            max_size=65536,
-        )
+            self._ws_server = await websockets.serve(
+                self._handle_client,
+                self.config.host,
+                self.config.port,
+                ping_interval=20,
+                ping_timeout=20,
+                max_size=65536,
+            )
 
-        if self.audio_streamer is not None:
-            self.audio_streamer.start()
+            if self.audio_streamer is not None:
+                self.audio_streamer.start()
+        except Exception:
+            await self.stop()
+            raise
 
         lan_ip = detect_lan_ip()
         port = self.bound_port
@@ -297,4 +301,7 @@ class SCLBridgeServer:
         finally:
             self._clients.discard(ws)
             self._audio_clients.discard(ws)
+            pending = self._audio_sends.pop(ws, None)
+            if pending is not None and not pending.done():
+                pending.cancel()
             log.info("Lens client disconnected from %s (total=%d)", peer, len(self._clients))

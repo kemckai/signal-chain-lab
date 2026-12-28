@@ -72,6 +72,7 @@ class AbletonOSCBackend:
 
         self._discovery_task: asyncio.Task[None] | None = None
         self._rediscover_event = asyncio.Event()
+        self._discover_lock = asyncio.Lock()
         self._running = False
         self._logged_waiting = False
 
@@ -174,6 +175,10 @@ class AbletonOSCBackend:
 
     async def discover_once(self) -> bool:
         """Probe AbletonOSC, locate the target rack, and map its macro parameters."""
+        async with self._discover_lock:
+            return await self._discover_once_locked()
+
+    async def _discover_once_locked(self) -> bool:
         try:
             await self._query("/live/test")
         except asyncio.TimeoutError:
@@ -308,9 +313,11 @@ class AbletonOSCBackend:
 
     async def _discovery_loop(self) -> None:
         while self._running:
+            self._rediscover_event.clear()
             if not self._connected:
                 await self.discover_once()
-            self._rediscover_event.clear()
+            if self._rediscover_event.is_set():
+                continue
             try:
                 await asyncio.wait_for(
                     self._rediscover_event.wait(),

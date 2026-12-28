@@ -34,6 +34,7 @@ interface StompAnim {
     duration: number;
 }
 
+const PEDAL_IDS: readonly PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
 const STOMP_DURATION_SEC = 0.16;
 const STOMP_DIP_CM = 0.6;
 
@@ -61,6 +62,7 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
         FuzzWar: [],
         MomentaryDelay: [],
     };
+    private meshRoots: { [id: string]: SceneObject } = {};
     private wahMeshRoot: SceneObject | null = null;
     private wahSweepFill: SceneObject | null = null;
     private wahSweepMat: Material | null = null;
@@ -105,9 +107,8 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
         if (!this.initialized) {
             return;
         }
-        const ids: PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
-        for (let i = 0; i < ids.length; i++) {
-            const id = ids[i];
+        for (let i = 0; i < PEDAL_IDS.length; i++) {
+            const id = PEDAL_IDS[i];
             const runtime = snapshot.pedals[id];
             if (!runtime) {
                 continue;
@@ -144,9 +145,8 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
             return;
         }
         const now = getTime();
-        const ids: PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
-        for (let i = 0; i < ids.length; i++) {
-            const id = ids[i];
+        for (let i = 0; i < PEDAL_IDS.length; i++) {
+            const id = PEDAL_IDS[i];
             const rig = this.leds[id];
             if (rig && rig.haloObj && rig.active) {
                 const pulse = 1.0 + 0.14 * Math.sin(now * 4.5 + i * 1.4);
@@ -205,6 +205,14 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
                 return;
             }
             const name = rmv.mainMaterial.name;
+            if (
+                name.indexOf("PB_Gunmetal") < 0 &&
+                name.indexOf("PB_Rail") < 0 &&
+                name.indexOf("PB_Velcro") < 0 &&
+                name.indexOf("PB_Chrome") < 0
+            ) {
+                return;
+            }
             const mat = rmv.mainMaterial.clone();
             const pass = mat.mainPass as any;
             if (name.indexOf("PB_Gunmetal") >= 0) {
@@ -240,6 +248,7 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
         if (!meshRoot) {
             return;
         }
+        this.meshRoots[id] = meshRoot;
         if (id === "Wah") {
             this.wahMeshRoot = meshRoot;
         }
@@ -250,6 +259,19 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
                 return;
             }
             const name = rmv.mainMaterial.name;
+            if (
+                name !== ledMatName &&
+                name.indexOf("Crinkle") < 0 &&
+                name.indexOf("Rubber") < 0 &&
+                name.indexOf("Treadle") < 0 &&
+                name.indexOf("Chrome") < 0 &&
+                name.indexOf("FW_Aluminum") < 0 &&
+                name.indexOf("QS_Body") < 0 &&
+                name.indexOf("Faceplate") < 0 &&
+                name.indexOf("KnobBody") < 0
+            ) {
+                return;
+            }
             const mat = rmv.mainMaterial.clone();
             const pass = mat.mainPass as any;
 
@@ -519,6 +541,10 @@ export class SignalChainLabPedalVisuals extends BaseScriptComponent {
     }
 
     private activeMeshRoot(id: PedalId): SceneObject | null {
+        const cached = this.meshRoots[id];
+        if (cached && !isNull(cached)) {
+            return cached;
+        }
         if (id === "Wah") {
             return this.findEnabledChildByName(this.wahPedal, "CryBabyWahMesh");
         }

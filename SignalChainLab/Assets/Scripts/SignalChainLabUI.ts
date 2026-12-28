@@ -106,9 +106,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
   private playFrame: Frame | null = null
   private barFrame: Frame | null = null
   private chainContent: ElementContent | null = null
-  private playButton: Button | null = null
   private playContent: ElementContent | null = null
-  private modeButton: Button | null = null
   private modeContent: ElementContent | null = null
   private bridgeDot: RoundedRectangle | null = null
   private bridgeLabel: ElementContent | null = null
@@ -125,6 +123,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
   private intensitySlider: Slider | null = null
   private moveLeftButton: Button | null = null
   private moveRightButton: Button | null = null
+  private doneButton: Button | null = null
 
   private cachedChainText: string = DEFAULT_CHAIN_TEXT
   private cachedPlaying: boolean = false
@@ -157,10 +156,10 @@ export class SignalChainLabUI extends BaseScriptComponent {
   }
 
   pulseChainReadout(): void {
-    this.pulseUntil = getTime() + 0.4
-    if (this.chainReadoutRoot && !isNull(this.chainReadoutRoot)) {
+    if (this.pulseUntil <= 0 && this.chainReadoutRoot && !isNull(this.chainReadoutRoot)) {
       this.pulseBaseScale = this.chainReadoutRoot.getTransform().getLocalScale()
     }
+    this.pulseUntil = getTime() + 0.4
   }
 
   setPlaying(playing: boolean): void {
@@ -248,7 +247,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
 
   private onUpdate(): void {
     this.compactLiveFrames()
-    if (this.built && !this.cachedBarVisible) {
+    if (this.built && !this.cachedBarVisible && this.pedalControlBarRoot && !isNull(this.pedalControlBarRoot) && this.pedalControlBarRoot.enabled) {
       this.applyBarVisibility()
     }
     if (this.pulseUntil <= 0 || !this.chainReadoutRoot || isNull(this.chainReadoutRoot)) {
@@ -278,7 +277,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
       this.refreshVisualizationLabels()
     }
     this.compactLiveFrames()
-    if (this.built && !this.cachedBarVisible) {
+    if (this.built && !this.cachedBarVisible && this.pedalControlBarRoot && !isNull(this.pedalControlBarRoot) && this.pedalControlBarRoot.enabled) {
       this.applyBarVisibility()
     }
   }
@@ -408,7 +407,6 @@ export class SignalChainLabUI extends BaseScriptComponent {
       playContent.leadingIconSize = 1.6
     }
     playBtn.onTriggerUp.add(() => { this.playPauseEvent.invoke() })
-    this.playButton = playBtn
     this.playContent = playContent
 
     // 2. Demo / Live Mode Toggle
@@ -428,7 +426,6 @@ export class SignalChainLabUI extends BaseScriptComponent {
     modeContent.useTextColorOverride = true
     modeContent.textColorOverride = ContentWhite
     modeBtn.onTriggerUp.add(() => { this.toggleLiveModeEvent.invoke() })
-    this.modeButton = modeBtn
     this.modeContent = modeContent
 
     // 3. Compact Bridge Connection Indicator
@@ -763,7 +760,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
 
   /** Clear, high-contrast Done button (Secondary style instead of Ghost so dismissal is obvious). */
   private buildDoneButton(parent: SceneObject, width: number): void {
-    this.makeBarButton(parent, "Done", "Done", width, 2.8, "Secondary", this.doneIcon, () => this.doneEvent.invoke())
+    this.doneButton = this.makeBarButton(parent, "Done", "Done", width, 2.8, "Secondary", this.doneIcon, () => this.doneEvent.invoke())
   }
 
   private makeBarButton(
@@ -905,7 +902,7 @@ export class SignalChainLabUI extends BaseScriptComponent {
     if (this.intensityValue) {
       this.intensityValue.text = this.formatPercent(percent)
     }
-    if (this.intensitySlider) {
+    if (this.intensitySlider && !this.intensitySlider.isDragging) {
       this.syncing = true
       if (silent) {
         this.intensitySlider.resetToValue(percent / 100)
@@ -934,13 +931,12 @@ export class SignalChainLabUI extends BaseScriptComponent {
       return
     }
     if (this.barFrame) {
-      compactFrameChrome(this.barFrame, this.resolvedBarSize())
       if (visible) {
         this.barFrame.showVisual()
-        compactFrameChrome(this.barFrame, this.resolvedBarSize())
       } else {
         this.barFrame.hideVisual()
       }
+      compactFrameChrome(this.barFrame, this.resolvedBarSize())
     }
     this.pauseBarInput(!visible)
     if (this.pedalControlBarRoot === this.sceneObject) {
@@ -961,6 +957,9 @@ export class SignalChainLabUI extends BaseScriptComponent {
     }
     if (this.moveRightButton) {
       this.moveRightButton.inputPaused = paused
+    }
+    if (this.doneButton) {
+      this.doneButton.inputPaused = paused
     }
   }
 

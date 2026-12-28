@@ -289,3 +289,51 @@ def test_end_to_end_websocket_to_osc_and_midi() -> None:
             mock_osc.stop()
 
     asyncio.run(scenario())
+
+
+def test_concurrent_discover_once_is_serialized() -> None:
+    import socket
+    from scl_bridge.ableton_osc import AbletonOSCBackend
+
+    async def scenario() -> None:
+        def free_udp_port() -> int:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.bind(("127.0.0.1", 0))
+                return int(s.getsockname()[1])
+
+        osc_port = free_udp_port()
+        reply_port = free_udp_port()
+        fake = MockAbletonOSC(osc_port, reply_port)
+        await fake.start()
+
+        backend = AbletonOSCBackend(
+            osc_port=osc_port,
+            reply_port=reply_port,
+            retry_interval_s=60.0,
+            query_timeout_s=1.0,
+        )
+        await backend.start()
+        try:
+            results = await asyncio.gather(
+                backend.discover_once(),
+                backend.discover_once(),
+                backend.discover_once(),
+            )
+            assert results == [True, True, True]
+            assert backend.connected
+            assert backend.discovered_target == (1, 1, "K-rack")
+        finally:
+            await backend.stop()
+            fake.stop()
+
+    asyncio.run(scenario())
+
+
+def test_midi_mode_with_audio_device_skips_audio_osc() -> None:
+    server = SCLBridgeServer(
+        BridgeConfig(mode="midi", audio="meter", audio_device="Scarlett Solo")
+    )
+    assert server.osc_backend is None
+    assert server._audio_osc is None
+    assert server.audio_streamer is not None
+    assert server.audio_streamer.capture is not None

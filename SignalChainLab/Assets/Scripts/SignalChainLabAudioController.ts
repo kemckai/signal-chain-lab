@@ -62,10 +62,10 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
     private liveMode: boolean = false;
 
     private prepared: boolean = false;
+    private modesConfigured: boolean = false;
     private riffPlaying: boolean = false;
     private hasStarted: boolean = false;
     private mixInitialized: boolean = false;
-    private targetKey: string = "";
     private targets: Weights = { dry: 1 };
     private fadeFrom: Weights = {};
     private fadeTime: number = CROSSFADE_SECONDS;
@@ -81,7 +81,10 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
         if (!this.prepared) {
             this.buildGraph();
         }
-        this.configureModes();
+        if (!this.modesConfigured) {
+            this.configureModes();
+            this.modesConfigured = true;
+        }
         this.applyLayerVolumes();
     }
 
@@ -208,11 +211,9 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
             }
         }
 
-        const key = JSON.stringify(targets);
-        if (this.mixInitialized && key === this.targetKey) {
+        if (this.mixInitialized && this.weightsEqual(this.targets, targets)) {
             return;
         }
-        this.targetKey = key;
         this.targets = targets;
         this.fadeFrom = {};
         for (const layer of this.layers) {
@@ -227,10 +228,6 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
 
     playClick(): void {
         this.playSfx(this.clickSfx);
-    }
-
-    playBypass(): void {
-        this.playSfx(this.stompSfx || this.bypassSfx);
     }
 
     playStomp(): void {
@@ -259,8 +256,8 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
                 const to = this.targets[layer.key] || 0;
                 layer.weight = from + (to - from) * smooth;
             }
+            this.applyLayerVolumes();
         }
-        this.applyLayerVolumes();
 
         this.syncTimer += dt;
         if (this.syncTimer >= 0.5) {
@@ -308,6 +305,19 @@ export class SignalChainLabAudioController extends BaseScriptComponent {
         if (this.reorderSfx) {
             this.reorderSfx.volume = this.sfxVolume;
         }
+        if (this.stompSfx) {
+            this.stompSfx.volume = this.sfxVolume;
+        }
+    }
+
+    private weightsEqual(a: Weights, b: Weights): boolean {
+        for (const layer of this.layers) {
+            const k = layer.key;
+            if (Math.abs((a[k] || 0) - (b[k] || 0)) > 1e-4) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private finishCrossfade(): void {

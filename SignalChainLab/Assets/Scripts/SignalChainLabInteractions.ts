@@ -22,6 +22,7 @@ interface SnapAnim {
     duration: number;
 }
 
+const PEDAL_IDS: readonly PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
 const SNAP_DURATION_SEC = 0.24;
 
 @component
@@ -164,9 +165,8 @@ export class SignalChainLabInteractions extends BaseScriptComponent {
 
     private onUpdate(): void {
         const now = getTime();
-        const ids: PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
-        for (let i = 0; i < ids.length; i++) {
-            const id = ids[i];
+        for (let i = 0; i < PEDAL_IDS.length; i++) {
+            const id = PEDAL_IDS[i];
             const anim = this.snapAnims[id];
             if (!anim) {
                 continue;
@@ -408,9 +408,8 @@ export class SignalChainLabInteractions extends BaseScriptComponent {
     }
 
     private applySelectionLift(): void {
-        const ids: PedalId[] = ["Wah", "FuzzWar", "MomentaryDelay"];
-        for (let i = 0; i < ids.length; i++) {
-            const id = ids[i];
+        for (let i = 0; i < PEDAL_IDS.length; i++) {
+            const id = PEDAL_IDS[i];
             if (this.snapAnims[id]) {
                 continue;
             }

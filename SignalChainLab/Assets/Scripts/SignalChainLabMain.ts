@@ -138,8 +138,6 @@ export class SignalChainLabMain extends BaseScriptComponent {
         this.labUi.setPlaying(false);
         this.labUi.setLiveMode(false);
         this.pushPresentation(false, true);
-        this.cableController.setPlaying(false);
-        this.audioController.applyMix(this.state.snapshot());
     }
 
     private resolveOptionalControllers(): void {
@@ -234,7 +232,6 @@ export class SignalChainLabMain extends BaseScriptComponent {
         }
         this.state.selectPedal(id);
         this.interactions.setSelected(id);
-        this.labUi.setPedalTheme(id);
         this.labUi.showControlBar();
         this.syncControlBarUi();
         this.placeControlBar();

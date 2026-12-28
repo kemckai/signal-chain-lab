@@ -124,6 +124,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     private socket: WebSocket | null = null;
     private connected: boolean = false;
     private connecting: boolean = false;
+    private sentInitialOnSocket: boolean = false;
     private nextReconnectAt: number = 0;
     private lastSentAt: number = -10;
     private pendingSnapshot: ChainSnapshot | null = null;
@@ -134,6 +135,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     onAwake(): void {
         this.createEvent("OnStartEvent").bind(() => this.onStart());
         this.createEvent("UpdateEvent").bind(() => this.onUpdate());
+        this.createEvent("OnDestroyEvent").bind(() => this.onDestroy());
     }
 
     setStatusListener(listener: (connected: boolean) => void): void {
@@ -197,15 +199,39 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
         return null;
     }
 
+    private onDestroy(): void {
+        this.closeSocket();
+        this.setConnected(false);
+    }
+
+    private closeSocket(): void {
+        const ws = this.socket;
+        this.socket = null;
+        this.connecting = false;
+        this.sentInitialOnSocket = false;
+        if (!ws) {
+            return;
+        }
+        try {
+            ws.close();
+        } catch (_e) {
+            // ignore errors when closing an already-dead socket
+        }
+    }
+
     private connect(): void {
         if (!this.resolvedModule || !this.bridgeUrl) {
             return;
         }
+        this.closeSocket();
         this.connecting = true;
         try {
             const ws = this.resolvedModule.createWebSocket(this.bridgeUrl);
             this.socket = ws;
             ws.onopen = () => {
+                if (this.socket !== ws) {
+                    return;
+                }
                 this.connecting = false;
                 this.setConnected(true);
                 print("[SignalChainLabBridge] Connected to " + this.bridgeUrl);
@@ -213,9 +239,13 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
                     this.transmit(this.latestSnapshot);
                     this.lastSentAt = getTime();
                     this.pendingSnapshot = null;
+                    this.sentInitialOnSocket = true;
                 }
             };
             ws.onmessage = (event: WebSocketMessageEvent) => {
+                if (this.socket !== ws) {
+                    return;
+                }
                 const raw = typeof event.data === "string" ? event.data : "";
                 if (!raw) {
                     return;
@@ -229,10 +259,11 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
                     if (msg && msg.type === "hello" && msg.server === "scl-bridge") {
                         print("[SignalChainLabBridge] Handshake received from scl-bridge");
                         this.setConnected(true);
-                        if (this.latestSnapshot) {
+                        if (!this.sentInitialOnSocket && this.latestSnapshot) {
                             this.transmit(this.latestSnapshot);
                             this.lastSentAt = getTime();
                             this.pendingSnapshot = null;
+                            this.sentInitialOnSocket = true;
                         }
                     }
                 } catch (_e) {
@@ -240,19 +271,23 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
                 }
             };
             ws.onerror = () => {
-                this.connecting = false;
+                if (this.socket !== ws) {
+                    return;
+                }
+                this.closeSocket();
                 this.setConnected(false);
                 this.scheduleReconnect();
             };
             ws.onclose = () => {
-                this.connecting = false;
-                this.socket = null;
+                if (this.socket !== ws) {
+                    return;
+                }
+                this.closeSocket();
                 this.setConnected(false);
                 this.scheduleReconnect();
             };
         } catch (e) {
-            this.connecting = false;
-            this.socket = null;
+            this.closeSocket();
             this.setConnected(false);
             this.scheduleReconnect();
             print("[SignalChainLabBridge] Connect failed: " + e);
@@ -313,6 +348,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
             this.socket.send(JSON.stringify(payload));
         } catch (e) {
             print("[SignalChainLabBridge] Send error: " + e);
+            this.closeSocket();
             this.setConnected(false);
             this.scheduleReconnect();
         }

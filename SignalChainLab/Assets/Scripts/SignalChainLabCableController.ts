@@ -27,10 +27,6 @@ import { SignalChainLabBridgeClient } from "./SignalChainLabBridgeClient";
 
 const CABLE_COUNT = 4;
 const WAVE_SAMPLES = 44;
-const WAVE_LIFT_CM = 2.6;
-const WAVE_HALF_WIDTH_CM = 0.65;
-const ECHO_LIFT_CM = 4.1;
-const ECHO_HALF_WIDTH_CM = 0.42;
 const CABLE_RENDER_ORDER = 20;
 const REROUTE_SMOOTH_SPEED = 14.0;
 
@@ -197,7 +193,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
             this.endTargets.push(vec3.zero());
 
             const mat = base.clone();
-            this.prepareGlowPass(mat, DRY_CABLE_COLOR);
+            this.prepareGlowPass(mat);
             const line = BezierLine.createBezierLine(this.cableRoot, mat);
             line.camera = this.camera;
             line.width = this.cableThicknessCm;
@@ -338,7 +334,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         obj.getTransform().setLocalRotation(quat.quatIdentity());
         const rmv = obj.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
         const mat = base.clone();
-        this.prepareGlowPass(mat, color);
+        this.prepareGlowPass(mat);
         rmv.mainMaterial = mat;
         rmv.setRenderOrder(renderOrder);
         const builder = new MeshBuilder([
@@ -367,7 +363,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         }
 
         // Build primary glowing signal ribbon across all 4 segments
-        this.fillRibbonMesh(this.waveBuilder, this.waveObj, travel, WAVE_LIFT_CM, WAVE_HALF_WIDTH_CM, false, activeEnergy);
+        this.fillRibbonMesh(this.waveBuilder, this.waveObj, travel, false, activeEnergy, time);
 
         // Show trailing echo ribbon only when MomentaryDelay is active
         const delayActive = this.snapshot !== null && this.snapshot.pedals.MomentaryDelay.active;
@@ -380,7 +376,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
                 this.tint(this.echoMat, new vec4(c.x * 0.7, c.y * 0.7, c.z * 0.7, 0.75));
             }
             const echoTravel = (travel - 0.18 + 1) % 1;
-            this.fillRibbonMesh(this.echoBuilder, this.echoObj, echoTravel, ECHO_LIFT_CM, ECHO_HALF_WIDTH_CM, true, activeEnergy);
+            this.fillRibbonMesh(this.echoBuilder, this.echoObj, echoTravel, true, activeEnergy, time);
         }
     }
 
@@ -388,54 +384,51 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         builder: MeshBuilder,
         hostObj: SceneObject | null,
         travel: number,
-        liftCm: number,
-        halfWidthCm: number,
         isEcho: boolean,
-        activeEnergy: boolean
+        activeEnergy: boolean,
+        now: number
     ): void {
         const existing = builder.getVerticesCount();
         if (existing > 0) {
             builder.eraseIndices(0, builder.getIndicesCount());
             builder.eraseVertices(0, existing);
         }
+        const inv = hostObj ? hostObj.getTransform().getInvertedWorldTransform() : null;
         const verts: number[] = [];
         const indices: number[] = [];
         let vertIndex = 0;
+        const amp = activeEnergy ? 1.0 : 0.3;
+        const baseY = -17.0 + (isEcho ? 0.45 : 0);
+        const halfWidthBase = isEcho ? 0.10 : 0.16;
 
         for (let c = 0; c < CABLE_COUNT; c++) {
-            const line = this.lines[c];
             for (let s = 0; s <= WAVE_SAMPLES; s++) {
                 const t = s / WAVE_SAMPLES;
-                const point = line.getPointAtT(t);
-                const tangent = line.getTangentAtT(t);
-                if (!point || !tangent) {
-                    continue;
+                const u = (c + t) / CABLE_COUNT;
+                let dispY: number;
+                if (this.liveMode) {
+                    dispY = this.waveDisplacement(c, t, travel, isEcho, activeEnergy, now).y;
+                } else {
+                    dispY = 0.6 + amp * (0.9 * Math.sin(u * Math.PI * 8 - now * 5.0)
+                        + 0.35 * Math.sin(u * Math.PI * 14 - now * 3.1));
                 }
-                const disp = this.waveDisplacement(c, t, travel, isEcho, activeEnergy);
-                if (!this.liveMode) {
-                    const u0 = (c + t) / CABLE_COUNT;
-                    const amp = activeEnergy ? 1.0 : 0.3;
-                    disp.y = 0.6 + amp * (0.9 * Math.sin(u0 * Math.PI * 8 - getTime() * 5.0)
-                        + 0.35 * Math.sin(u0 * Math.PI * 14 - getTime() * 3.1));
+                if (this.liveMix > 0) {
+                    const idx = Math.min(63, Math.floor(u * 64));
+                    const real = this.livePeaks[idx] * (1.4 + 1.6 * this.liveLevel) * (isEcho ? 0.65 : 1);
+                    dispY = dispY * (1 - this.liveMix) + real * this.liveMix;
                 }
-            if (this.liveMix > 0) {
-                const idx = Math.min(63, Math.floor(((c + t) / CABLE_COUNT) * 64));
-                const real = this.livePeaks[idx] * (1.4 + 1.6 * this.liveLevel) * (isEcho ? 0.65 : 1);
-                disp.y = disp.y * (1 - this.liveMix) + real * this.liveMix;
-                disp.z *= 1 - this.liveMix;
-            }
                 // One continuous, camera-facing ribbon across the front of the board,
                 // clear of the pedal bodies.
-                const u = (c + t) / CABLE_COUNT;
                 const envelope = Math.sin(Math.PI * u);
-                const wave = Math.max(-1.0, Math.min(1.0, (disp.y - 0.6) * 0.38));
+                const wave = Math.max(-1.0, Math.min(1.0, (dispY - 0.6) * 0.38));
                 const x = -20.0 + 40.0 * u;
-                const y = -17.0 + (isEcho ? 0.45 : 0) + wave * 0.65 * envelope;
+                const y = baseY + wave * 0.65 * envelope;
                 const z = -56.5;
-                const center = new vec3(x, y, z);
-                const hw = (isEcho ? 0.10 : 0.16) * (0.35 + 0.65 * envelope);
-                const left = this.toLocal(hostObj, center.add(new vec3(0, hw, 0)));
-                const right = this.toLocal(hostObj, center.sub(new vec3(0, hw, 0)));
+                const hw = halfWidthBase * (0.35 + 0.65 * envelope);
+                const leftW = new vec3(x, y + hw, z);
+                const rightW = new vec3(x, y - hw, z);
+                const left = inv ? inv.multiplyPoint(leftW) : leftW;
+                const right = inv ? inv.multiplyPoint(rightW) : rightW;
 
                 verts.push(left.x, left.y, left.z, 0, 1, 0, 0, t);
                 verts.push(right.x, right.y, right.z, 0, 1, 0, 1, t);
@@ -477,9 +470,9 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         t: number,
         travel: number,
         isEcho: boolean,
-        activeEnergy: boolean
+        activeEnergy: boolean,
+        now: number = getTime()
     ): { y: number; z: number } {
-        const now = getTime();
         const phase = t + travel;
         const baseScale = activeEnergy ? 1.0 : 0.3;
         let y = baseScale * (0.45 + 0.35 * Math.sin(phase * Math.PI * 4 - now * 5.0));
@@ -536,21 +529,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         return DRY_CABLE_COLOR;
     }
 
-    private toLocal(hostObj: SceneObject | null, world: vec3): vec3 {
-        if (!hostObj) {
-            return world;
-        }
-        return hostObj.getTransform().getInvertedWorldTransform().multiplyPoint(world);
-    }
 
-    private sideVector(tangent: vec3): vec3 {
-        const n = tangent.normalize();
-        let side = n.cross(vec3.up());
-        if (side.length < 0.001) {
-            side = n.cross(vec3.right());
-        }
-        return side.normalize();
-    }
 
     private resolveMaterial(): Material | null {
         if (this.lineMaterial) {
@@ -559,7 +538,7 @@ export class SignalChainLabCableController extends BaseScriptComponent {
         return CABLE_LINE_MATERIAL;
     }
 
-    private prepareGlowPass(mat: Material, color: vec4): void {
+    private prepareGlowPass(mat: Material): void {
         if (!mat || !mat.mainPass) {
             return;
         }

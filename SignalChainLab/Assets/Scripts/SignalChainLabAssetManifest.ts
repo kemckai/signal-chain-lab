@@ -79,12 +79,6 @@ export const PEDAL_CONTROL_LABEL: { [id: string]: string } = {
     MomentaryDelay: "Momentary Delay",
 };
 
-export const PEDAL_SLIDER_LABEL: { [id: string]: string } = {
-    Wah: "Treadle Sweep",
-    FuzzWar: "Fuzz Gain",
-    MomentaryDelay: "Delay Intensity",
-};
-
 export const PEDAL_AABB: { [id: string]: vec3 } = {
     Wah: AABB_WAH,
     FuzzWar: AABB_FUZZ_WAR,

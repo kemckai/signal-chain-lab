@@ -21,6 +21,14 @@ const PANEL_SX = 0.86;
 const PANEL_SY = 1.18;
 const PANEL_ARC = R * Math.cos(PANEL_PHI);
 
+const PALETTES: readonly [number, number, number][] = [
+    [1.0, 0.97, 0.92],
+    [1.0, 0.30, 0.64],
+    [1.0, 0.055, 0.075],
+    [0.0, 0.0, 0.0],
+    [1.0, 0.80, 0.08],
+];
+
 const RING_SIN: number[] = [];
 const RING_COS: number[] = [];
 for (let i = 0; i <= RING_SEGMENTS; i++) {
@@ -44,7 +52,11 @@ class DynamicLayer {
     private vertex: number[] = [0, 0, 0, 0, 0, 1, 0, 0];
     curved: boolean = false;
     subdivideLines: boolean = false;
-    private lastPaint: string = "";
+    private lastR: number = -1;
+    private lastG: number = -1;
+    private lastB: number = -1;
+    private lastA: number = -1;
+    private lastOpaque: boolean = false;
 
     constructor(parent: SceneObject, name: string, order: number) {
         this.obj = global.scene.createSceneObject(name);
@@ -166,12 +178,18 @@ class DynamicLayer {
     }
 
     color(r: number, g: number, b: number, a: number = 1, opaque: boolean = false): void {
-        const key = Math.round(r * 1000) + "," + Math.round(g * 1000) + "," + Math.round(b * 1000)
-            + "," + Math.round(a * 1000) + (opaque ? "n" : "a");
-        if (key === this.lastPaint) {
+        const qr = Math.round(r * 1000);
+        const qg = Math.round(g * 1000);
+        const qb = Math.round(b * 1000);
+        const qa = Math.round(a * 1000);
+        if (qr === this.lastR && qg === this.lastG && qb === this.lastB && qa === this.lastA && opaque === this.lastOpaque) {
             return;
         }
-        this.lastPaint = key;
+        this.lastR = qr;
+        this.lastG = qg;
+        this.lastB = qb;
+        this.lastA = qa;
+        this.lastOpaque = opaque;
         this.mat.mainPass.blendMode = opaque ? BlendMode.Normal : BlendMode.Add;
         this.mat.mainPass.baseColor = new vec4(r, g, b, a);
     }
@@ -249,7 +267,6 @@ export class PaddedRoomController extends BaseScriptComponent {
     private accumulator: number = 0;
     private lastView: number = -1;
     private lastColor: number = -1;
-    private wallLight: LightSource | null = null;
 
     onAwake(): void {
         this.createEvent("OnStartEvent").bind(() => this.start());
@@ -298,10 +315,10 @@ export class PaddedRoomController extends BaseScriptComponent {
         spot.outerConeAngleDegrees = 32;
 
         // A low, asymmetric amber wash reveals the tufting and leaves the sides in shadow.
-        this.wallLight = this.makeLight(root, "WarmDomeWash", LightType.Spot,
+        const wallLight = this.makeLight(root, "WarmDomeWash", LightType.Spot,
             new vec3(-30, 55, -65), new vec3(-20, -20, -205), new vec3(1.0, 0.58, 0.32), this.wallLightIntensity);
-        this.wallLight.innerConeAngleDegrees = 8;
-        this.wallLight.outerConeAngleDegrees = 43;
+        wallLight.innerConeAngleDegrees = 8;
+        wallLight.outerConeAngleDegrees = 43;
 
         const rightWash = this.makeLight(root, "SoftDomeFill", LightType.Point,
             new vec3(125, -65, -125), new vec3(125, -65, -220), new vec3(1.0, 0.45, 0.28), 0.22);
@@ -586,7 +603,6 @@ export class PaddedRoomController extends BaseScriptComponent {
         const sweep = 0.5 + 0.5 * Math.sin(time * 1.7);
         const energy = active ? 1 : 0.16;
 
-        let sum = 0;
         for (let b = 0; b < BANDS; b++) {
             let target: number;
             if (audio) {
@@ -605,7 +621,6 @@ export class PaddedRoomController extends BaseScriptComponent {
             }
             const rate = target > this.bands[b] ? 20 : 7;
             this.bands[b] += (target - this.bands[b]) * (1 - Math.exp(-dt * rate));
-            sum += this.bands[b];
 
             if (this.bands[b] >= this.holds[b]) {
                 this.holds[b] = this.bands[b];
@@ -660,14 +675,8 @@ export class PaddedRoomController extends BaseScriptComponent {
         }
     }
 
-    private palette(): number[] {
-        switch (Vis.color) {
-            case 1: return [1.0, 0.30, 0.64];
-            case 2: return [1.0, 0.055, 0.075];
-            case 3: return [0.0, 0.0, 0.0];
-            case 4: return [1.0, 0.80, 0.08];
-            default: return [1.0, 0.97, 0.92];
-        }
+    private palette(): readonly [number, number, number] {
+        return PALETTES[Vis.color] || PALETTES[0];
     }
 
     private paint(layer: DynamicLayer, brightness: number, hot: number = 0): void {
@@ -737,17 +746,21 @@ export class PaddedRoomController extends BaseScriptComponent {
             }
             const glow = 0.45 + 0.55 * this.level;
             const hot = clamp01((this.peak - 0.55) / 0.45) * 0.65;
-            this.paint(this.wave, 0.78 + 0.22 * this.level, hot);
-            this.paintGlow(this.waveGlow, (black ? 0.22 : 0.16) * glow);
-            this.paintGlow(this.echo, black ? 0.12 : 0.38);
-            this.paint(this.bars, 0.78 + 0.22 * this.level, hot * 0.35);
-            this.paintGlow(this.barGlow, black ? 0.20 * hot : 0.08 + 0.12 * this.level);
-            this.paint(this.barCaps, 1.0, 0.55);
-            this.paintGlow(this.vuFace, 0.48);
-            this.paint(this.vuNeedle, 1.0, hot);
-            this.paint(this.vuLeds, 0.85, hot * 0.35);
-            this.paint(this.vuHolds, 1.0, 0.65);
-            this.paintGlow(this.vuGlow, black ? 0.25 * hot : 0.10 + 0.10 * this.level);
+            if (view === 1) {
+                this.paint(this.wave, 0.78 + 0.22 * this.level, hot);
+                this.paintGlow(this.waveGlow, (black ? 0.22 : 0.16) * glow);
+                this.paintGlow(this.echo, black ? 0.12 : 0.38);
+            } else if (view === 2) {
+                this.paint(this.bars, 0.78 + 0.22 * this.level, hot * 0.35);
+                this.paintGlow(this.barGlow, black ? 0.20 * hot : 0.08 + 0.12 * this.level);
+                this.paint(this.barCaps, 1.0, 0.55);
+            } else if (view === 3) {
+                this.paintGlow(this.vuFace, 0.48);
+                this.paint(this.vuNeedle, 1.0, hot);
+                this.paint(this.vuLeds, 0.85, hot * 0.35);
+                this.paint(this.vuHolds, 1.0, 0.65);
+                this.paintGlow(this.vuGlow, black ? 0.25 * hot : 0.10 + 0.10 * this.level);
+            }
         }
     }
 
