@@ -36,14 +36,14 @@ const LOOP_SECONDS = 16;
 // all             RiffAll            scl_all.wav              scl_all.wav
 // fuzzfirst_all   RiffFuzzFirstAll   scl_fuzzfirst_all.wav    scl_fuzzfirst_all.wav
 const RECORDED_AUDIO_LAYERS: { key: string; name: string; track: AudioTrackAsset; originalFile: string }[] = [
-    { key: "dry", name: "RiffDry", track: requireAsset("../Audio/Recordings/scl_dry.wav") as AudioTrackAsset, originalFile: "scl_dry.wav" },
-    { key: "wah", name: "RiffWah", track: requireAsset("../Audio/Recordings/scl_wah.wav") as AudioTrackAsset, originalFile: "scl_fuzz.wav" },
-    { key: "fuzz", name: "RiffFuzz", track: requireAsset("../Audio/Recordings/scl_fuzz.wav") as AudioTrackAsset, originalFile: "scl_wah.wav" },
-    { key: "delay", name: "RiffDelay", track: requireAsset("../Audio/Recordings/scl_delay.wav") as AudioTrackAsset, originalFile: "scl_delay.wav" },
-    { key: "wah_fuzz", name: "RiffWahFuzz", track: requireAsset("../Audio/Recordings/scl_wah_fuzz.wav") as AudioTrackAsset, originalFile: "scl_fuzz_delay.wav" },
-    { key: "fuzz_delay", name: "RiffFuzzDelay", track: requireAsset("../Audio/Recordings/scl_fuzz_delay.wav") as AudioTrackAsset, originalFile: "scl_wah_fuzz.wav" },
-    { key: "all", name: "RiffAll", track: requireAsset("../Audio/Recordings/scl_all.wav") as AudioTrackAsset, originalFile: "scl_all.wav" },
-    { key: "fuzzfirst_all", name: "RiffFuzzFirstAll", track: requireAsset("../Audio/Recordings/scl_fuzzfirst_all.wav") as AudioTrackAsset, originalFile: "scl_fuzzfirst_all.wav" },
+    { key: "dry", name: "RiffDry", track: requireAsset("../Audio/Recordings/scl_dry.mp3") as AudioTrackAsset, originalFile: "scl_dry.wav" },
+    { key: "wah", name: "RiffWah", track: requireAsset("../Audio/Recordings/scl_wah.mp3") as AudioTrackAsset, originalFile: "scl_fuzz.wav" },
+    { key: "fuzz", name: "RiffFuzz", track: requireAsset("../Audio/Recordings/scl_fuzz.mp3") as AudioTrackAsset, originalFile: "scl_wah.wav" },
+    { key: "delay", name: "RiffDelay", track: requireAsset("../Audio/Recordings/scl_delay.mp3") as AudioTrackAsset, originalFile: "scl_delay.wav" },
+    { key: "wah_fuzz", name: "RiffWahFuzz", track: requireAsset("../Audio/Recordings/scl_wah_fuzz.mp3") as AudioTrackAsset, originalFile: "scl_fuzz_delay.wav" },
+    { key: "fuzz_delay", name: "RiffFuzzDelay", track: requireAsset("../Audio/Recordings/scl_fuzz_delay.mp3") as AudioTrackAsset, originalFile: "scl_wah_fuzz.wav" },
+    { key: "all", name: "RiffAll", track: requireAsset("../Audio/Recordings/scl_all.mp3") as AudioTrackAsset, originalFile: "scl_all.wav" },
+    { key: "fuzzfirst_all", name: "RiffFuzzFirstAll", track: requireAsset("../Audio/Recordings/scl_fuzzfirst_all.mp3") as AudioTrackAsset, originalFile: "scl_fuzzfirst_all.wav" },
 ];
 
 @component

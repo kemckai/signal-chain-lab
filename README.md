@@ -36,7 +36,7 @@ Live mode turns the AR pedalboard into a controller for a real guitar rig. Your 
 
 2. Open **Lens Studio 5.25** (the project was built with 5.25.2) and open `SignalChainLab/BaseTemplate.esproj`.
 3. Set the Preview device to **Spectacles / SPECS** and switch to **Interactive Preview**. Click to pinch, and use WASD / Q / E to move around.
-4. For Live mode, enable **Experimental APIs** in Project Settings, which is required for local `ws://` connections.
+4. Live mode uses a secure WebSocket connection. Leave **Experimental APIs** disabled in Project Settings.
 
 To use the lens on SPECS glasses, send it to your device from Lens Studio. The lens shows only the pedalboard, so it appears in your own surroundings.
 
@@ -72,7 +72,7 @@ python3 -m venv .venv
 
 On macOS, after installing the dependencies, you can also double-click `bridge/start-bridge.command`.
 
-Follow **[LIVE-SETUP.md](LIVE-SETUP.md)** to configure your audio interface, AbletonOSC, and the **K-rack** rack. In Lens Studio Preview, leave `bridgeUrl` at `ws://127.0.0.1:8765`. On SPECS glasses, set it to the LAN address printed by the bridge, and keep the glasses and computer on the same Wi-Fi network.
+Follow **[LIVE-SETUP.md](LIVE-SETUP.md)** to configure your audio interface, AbletonOSC, and the **K-rack** rack. Both Lens Studio Preview and SPECS glasses use wss://apps.eugenekite.com/signal-chain-bridge/ws. Switch to Live mode and enter the pairing code.
 
 See the [bridge README](bridge/README.md) for the message protocol and the virtual MIDI fallback. Run the bridge tests with:
 
@@ -105,7 +105,7 @@ signal-chain-lab/
 
 ## Notes
 
-Live mode uses unencrypted local WebSocket connections through Snap's experimental APIs. Publishing the lens publicly would require a secure `wss://` connection; see [LIVE-SETUP.md](LIVE-SETUP.md).
+Live mode uses a secure, authenticated WebSocket connection through a reverse SSH tunnel to the VPS; see [LIVE-SETUP.md](LIVE-SETUP.md). Demo mode does not connect to the bridge.
 
 ## License
 

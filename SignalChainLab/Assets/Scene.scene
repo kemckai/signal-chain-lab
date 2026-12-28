@@ -1129,7 +1129,7 @@
   PrefabRemaps:
     []
   Name: LEAF Plugin Bridge
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -2963,13 +2963,15 @@
   ScriptInputsDefault:
     internetModule: true
     bridgeUrl: true
+    bridgeToken: true
     reconnectIntervalSec: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       internetModule: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
-      bridgeUrl: "ws://127.0.0.1:8765"
+      bridgeUrl: "wss://apps.eugenekite.com/signal-chain-bridge/ws"
+      bridgeToken: ""
       reconnectIntervalSec: !<float> 2.000000
   ScriptTypes:
     "":
@@ -5149,7 +5151,7 @@
   PrefabRemaps:
     []
   Name: LeafIndex
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}

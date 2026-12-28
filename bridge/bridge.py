@@ -6,9 +6,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
+import os
 import signal
 import sys
 
+from scl_bridge.auth import PUBLIC_URL, default_token_file, load_or_create_token
 from scl_bridge.server import BridgeConfig, SCLBridgeServer
 
 
@@ -16,7 +18,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Signal Chain Lab — WebSocket to Ableton Live (OSC / Virtual MIDI) bridge",
     )
-    p.add_argument("--host", default="0.0.0.0", help="WebSocket bind host (default: 0.0.0.0)")
+    p.add_argument("--host", default="127.0.0.1", help="WebSocket bind host (default: 127.0.0.1)")
     p.add_argument("--port", type=int, default=8765, help="WebSocket port (default: 8765)")
     p.add_argument(
         "--mode",
@@ -58,6 +60,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Capture only input channel N (1-based); default uses the first two channels",
     )
     p.add_argument("--list-audio-devices", action="store_true", help="List audio input devices and exit")
+    p.add_argument(
+        "--token-file",
+        default=None,
+        help="File containing the pairing code (default: SCL_BRIDGE_TOKEN_FILE or the user's private config folder)",
+    )
+    p.add_argument(
+        "--public-url",
+        default=os.environ.get("SCL_BRIDGE_PUBLIC_URL", PUBLIC_URL),
+        help="Secure public URL shown at startup",
+    )
+    p.add_argument("--show-pairing-code", action="store_true", help="Print the pairing code and exit")
     p.add_argument("--verbose", "-v", action="store_true", help="Log every state update and OSC/MIDI packet")
     return p
 
@@ -81,6 +94,10 @@ async def run_bridge(config: BridgeConfig) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.show_pairing_code:
+        from pathlib import Path
+        print(load_or_create_token(Path(args.token_file).expanduser() if args.token_file else default_token_file()))
+        return 0
     if args.list_audio_devices:
         from scl_bridge.audio_features import list_audio_devices
         try:
@@ -118,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
         audio=args.audio,
         audio_device=args.audio_device,
         audio_channel=args.audio_channel,
+        token_file=args.token_file,
+        public_url=args.public_url,
     )
     try:
         asyncio.run(run_bridge(config))

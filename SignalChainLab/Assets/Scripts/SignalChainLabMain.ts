@@ -76,6 +76,7 @@ export class SignalChainLabMain extends BaseScriptComponent {
 
     private state: SignalChainLabState = new SignalChainLabState();
     private started: boolean = false;
+    private pairingMessage: string = "";
     private lastPedalSelectAt: number = -10;
     private playSelectGuardUntil: number = -10;
 
@@ -129,6 +130,10 @@ export class SignalChainLabMain extends BaseScriptComponent {
         if (this.bridgeClient) {
             this.bridgeClient.setStatusListener((connected: boolean) => {
                 this.labUi.setBridgeConnected(connected);
+            });
+            this.bridgeClient.setPairingListener((message: string) => {
+                this.pairingMessage = message;
+                this.labUi.setChainText(message || this.state.snapshot().chainText);
             });
         }
 
@@ -209,6 +214,9 @@ export class SignalChainLabMain extends BaseScriptComponent {
         this.audioController.setLiveMode(next);
         this.cableController.setLiveMode(next);
         this.labUi.setLiveMode(next);
+        if (this.bridgeClient) {
+            this.bridgeClient.setActive(next);
+        }
         this.pushPresentation(false, true);
     }
 
@@ -360,7 +368,7 @@ export class SignalChainLabMain extends BaseScriptComponent {
 
     private pushPresentation(orderChanged: boolean, immediateBridge: boolean = false): void {
         const snap = this.state.snapshot();
-        this.labUi.setChainText(snap.chainText);
+        this.labUi.setChainText(this.pairingMessage || snap.chainText);
         if (orderChanged) {
             this.labUi.pulseChainReadout();
         }

@@ -29,6 +29,7 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    bridgeToken: false
     bridgeUrl: false
     internetModule: false
     reconnectIntervalSec: false
@@ -42,12 +43,14 @@
     []
   DefaultScriptInputs:
     - internetModule: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
-      bridgeUrl: "ws://127.0.0.1:8765"
+      bridgeUrl: "wss://apps.eugenekite.com/signal-chain-bridge/ws"
+      bridgeToken: ""
       reconnectIntervalSec: !<float> 2.000000
   ScriptTypes:
     -
       {}
   InputLines:
     - // @input Asset.InternetModule internetModule
-    - '// @input string bridgeUrl = "ws://127.0.0.1:8765"'
+    - '// @input string bridgeUrl = "wss://apps.eugenekite.com/signal-chain-bridge/ws"'
+    - '// @input string bridgeToken = ""'
     - // @input float reconnectIntervalSec = 2

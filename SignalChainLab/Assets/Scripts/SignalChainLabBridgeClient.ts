@@ -3,6 +3,7 @@
  * via Lens Studio InternetModule.
  *
  * Protocol:
+ *   Lens -> Bridge: {"type":"auth","token":"<pairing code>"} (first message)
  *   Bridge -> Lens: {"type":"hello","server":"scl-bridge"}
  *   Lens -> Bridge: {"type":"state","chain":["wah","fuzz","delay"],
  *                    "active":{"wah":bool,"fuzz":bool,"delay":bool},
@@ -59,7 +60,11 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     internetModule!: InternetModule;
 
     @input
-    bridgeUrl: string = "ws://127.0.0.1:8765";
+    bridgeUrl: string = "wss://apps.eugenekite.com/signal-chain-bridge/ws";
+
+    // Leave empty in published builds so each user enters their own pairing code.
+    @input
+    bridgeToken: string = "";
 
     @input
     reconnectIntervalSec: number = 2.0;
@@ -131,11 +136,162 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     private latestSnapshot: ChainSnapshot | null = null;
     private onStatusChanged: ((connected: boolean) => void) | null = null;
     private resolvedModule: InternetModule | null = null;
+    private active: boolean = false;
+    private started: boolean = false;
+    private savedToken: string = "";
+    private savedUrl: string = "";
+    private pairingBlocked: boolean = false;
+    private keyboardOpen: boolean = false;
+    private pairingListener: ((message: string) => void) | null = null;
+    private static readonly TOKEN_KEY = "signalChainLab.bridgeToken";
+    private static readonly URL_KEY = "signalChainLab.bridgeUrl";
 
     onAwake(): void {
         this.createEvent("OnStartEvent").bind(() => this.onStart());
         this.createEvent("UpdateEvent").bind(() => this.onUpdate());
         this.createEvent("OnDestroyEvent").bind(() => this.onDestroy());
+    }
+
+    setPairingListener(listener: (message: string) => void): void {
+        this.pairingListener = listener;
+    }
+
+    /** Only Live mode opens a connection to the bridge. */
+    setActive(active: boolean): void {
+        if (this.active === active) {
+            return;
+        }
+        this.active = active;
+        if (!active) {
+            this.closeSocket();
+            this.pendingSnapshot = null;
+            this.setConnected(false);
+            SignalChainLabBridgeClient.latestAudio = null;
+            if (this.keyboardOpen) {
+                this.keyboardOpen = false;
+                try {
+                    global.textInputSystem.dismissKeyboard();
+                } catch (_e) {
+                    // Keyboard may be unavailable.
+                }
+            }
+            this.notifyPairing("");
+            return;
+        }
+        if (this.started) {
+            this.beginLive();
+        }
+    }
+
+    private notifyPairing(message: string): void {
+        if (this.pairingListener) {
+            this.pairingListener(message);
+        }
+    }
+
+    private token(): string {
+        return (this.savedToken || this.bridgeToken || "").trim();
+    }
+
+    private url(): string {
+        return (this.savedUrl || this.bridgeUrl || "").trim();
+    }
+
+    private beginLive(): void {
+        this.resolvedModule = this.resolveInternetModule();
+        if (!this.resolvedModule) {
+            this.notifyPairing("Live connection unavailable");
+            return;
+        }
+        if (!this.token() || this.pairingBlocked) {
+            this.requestPairing();
+            return;
+        }
+        this.connect();
+    }
+
+    /** Accepts a pairing code, or "<wss URL> <pairing code>" for another bridge. */
+    private requestPairing(): void {
+        if (!this.active || this.keyboardOpen) {
+            return;
+        }
+        this.notifyPairing("Enter your bridge pairing code");
+        let entered = "";
+        let finished = false;
+        const finish = () => {
+            if (finished) {
+                return;
+            }
+            finished = true;
+            this.keyboardOpen = false;
+            if (!this.active) {
+                return;
+            }
+            const parts = entered.trim().split(/\s+/);
+            let url = "";
+            let token = parts[0] || "";
+            if (parts.length === 2 && parts[0].indexOf("wss://") === 0) {
+                url = parts[0];
+                token = parts[1];
+            } else if (parts.length !== 1) {
+                token = "";
+            }
+            if (!token) {
+                this.notifyPairing("Not paired. Switch to Demo and back to Live to retry.");
+                return;
+            }
+            this.savedToken = token;
+            this.savedUrl = url;
+            this.pairingBlocked = false;
+            this.notifyPairing("");
+            this.connect();
+        };
+        try {
+            try {
+                require("LensStudio:TextInputModule");
+            } catch (_e) {
+                // The keyboard can still be requested directly.
+            }
+            const options = new TextInputSystem.KeyboardOptions();
+            options.initialText = "";
+            options.keyboardType = TextInputSystem.KeyboardType.Text;
+            options.onTextChanged = (text: string) => {
+                entered = text;
+            };
+            options.onReturnKeyPressed = () => {
+                finish();
+                try {
+                    global.textInputSystem.dismissKeyboard();
+                } catch (_e) {
+                    // Already dismissed.
+                }
+            };
+            options.onKeyboardStateChanged = (open: boolean) => {
+                if (!open) {
+                    finish();
+                }
+            };
+            options.onError = () => {
+                finished = true;
+                this.keyboardOpen = false;
+                this.notifyPairing("Could not open the keyboard for pairing");
+            };
+            this.keyboardOpen = true;
+            global.textInputSystem.requestKeyboard(options);
+        } catch (_e) {
+            this.keyboardOpen = false;
+            this.notifyPairing("Set a pairing code in the bridge settings");
+        }
+    }
+
+    private savePairing(): void {
+        try {
+            const store = global.persistentStorageSystem.store;
+            store.putString(SignalChainLabBridgeClient.TOKEN_KEY, this.savedToken);
+            store.putString(SignalChainLabBridgeClient.URL_KEY, this.savedUrl);
+        } catch (_e) {
+            // Pairing still works for this session.
+        }
     }
 
     setStatusListener(listener: (connected: boolean) => void): void {
@@ -148,6 +304,9 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     }
 
     sendState(snapshot: ChainSnapshot, immediate: boolean = false): void {
+        if (!this.active) {
+            return;
+        }
         this.latestSnapshot = snapshot;
         if (!this.connected || !this.socket) {
             this.pendingSnapshot = snapshot;
@@ -164,15 +323,24 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     }
 
     private onStart(): void {
-        this.resolvedModule = this.resolveInternetModule();
-        if (!this.resolvedModule) {
-            print("[SignalChainLabBridge] InternetModule unavailable; bridge client idle.");
-            return;
+        try {
+            const store = global.persistentStorageSystem.store;
+            this.savedToken = store.getString(SignalChainLabBridgeClient.TOKEN_KEY) || "";
+            this.savedUrl = store.getString(SignalChainLabBridgeClient.URL_KEY) || "";
+        } catch (_e) {
+            this.savedToken = "";
+            this.savedUrl = "";
         }
-        this.connect();
+        this.started = true;
+        if (this.active) {
+            this.beginLive();
+        }
     }
 
     private onUpdate(): void {
+        if (!this.active || this.pairingBlocked) {
+            return;
+        }
         const now = getTime();
         if (this.connected && this.pendingSnapshot && now - this.lastSentAt >= THROTTLE_SEC) {
             this.transmit(this.pendingSnapshot);
@@ -200,6 +368,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     }
 
     private onDestroy(): void {
+        this.active = false;
         this.closeSocket();
         this.setConnected(false);
     }
@@ -220,30 +389,35 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
     }
 
     private connect(): void {
-        if (!this.resolvedModule || !this.bridgeUrl) {
+        const url = this.url();
+        const token = this.token();
+        if (!this.active || !this.resolvedModule || !url || !token || this.pairingBlocked) {
+            return;
+        }
+        if (url.indexOf("wss://") !== 0) {
+            this.pairingBlocked = true;
+            this.notifyPairing("Live mode requires a secure wss:// address");
             return;
         }
         this.closeSocket();
         this.connecting = true;
         try {
-            const ws = this.resolvedModule.createWebSocket(this.bridgeUrl);
+            const ws = this.resolvedModule.createWebSocket(url);
             this.socket = ws;
             ws.onopen = () => {
-                if (this.socket !== ws) {
+                if (this.socket !== ws || !this.active) {
                     return;
                 }
-                this.connecting = false;
-                this.setConnected(true);
-                print("[SignalChainLabBridge] Connected to " + this.bridgeUrl);
-                if (this.latestSnapshot) {
-                    this.transmit(this.latestSnapshot);
-                    this.lastSentAt = getTime();
-                    this.pendingSnapshot = null;
-                    this.sentInitialOnSocket = true;
+                try {
+                    ws.send(JSON.stringify({ type: "auth", token: token }));
+                } catch (_e) {
+                    this.closeSocket();
+                    this.setConnected(false);
+                    this.scheduleReconnect();
                 }
             };
             ws.onmessage = (event: WebSocketMessageEvent) => {
-                if (this.socket !== ws) {
+                if (this.socket !== ws || !this.active) {
                     return;
                 }
                 const raw = typeof event.data === "string" ? event.data : "";
@@ -252,13 +426,27 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
                 }
                 try {
                     const msg = JSON.parse(raw);
+                    if (msg && msg.type === "auth_error") {
+                        this.pairingBlocked = true;
+                        this.savedToken = "";
+                        this.savedUrl = "";
+                        this.savePairing();
+                        this.closeSocket();
+                        this.setConnected(false);
+                        this.notifyPairing("Pairing code rejected. Switch to Demo and back to Live to retry.");
+                        return;
+                    }
                     if (msg && msg.type === "audio") {
-                        SignalChainLabBridgeClient.acceptAudioMessage(msg);
+                        if (this.connected) {
+                            SignalChainLabBridgeClient.acceptAudioMessage(msg);
+                        }
                         return;
                     }
                     if (msg && msg.type === "hello" && msg.server === "scl-bridge") {
-                        print("[SignalChainLabBridge] Handshake received from scl-bridge");
+                        this.connecting = false;
                         this.setConnected(true);
+                        this.savePairing();
+                        this.notifyPairing("");
                         if (!this.sentInitialOnSocket && this.latestSnapshot) {
                             this.transmit(this.latestSnapshot);
                             this.lastSentAt = getTime();
@@ -267,7 +455,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
                         }
                     }
                 } catch (_e) {
-                    // ignore non-JSON frames
+                    // Ignore malformed messages.
                 }
             };
             ws.onerror = () => {
@@ -290,7 +478,7 @@ export class SignalChainLabBridgeClient extends BaseScriptComponent {
             this.closeSocket();
             this.setConnected(false);
             this.scheduleReconnect();
-            print("[SignalChainLabBridge] Connect failed: " + e);
+            // Retry quietly on the next reconnect interval.
         }
     }
 

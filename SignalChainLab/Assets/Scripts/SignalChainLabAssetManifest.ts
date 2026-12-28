@@ -11,7 +11,7 @@ export const MOMENTARY_DELAY_PREFAB = requireAsset("../GeneratedMeshes/Momentary
 export const GUITAR_INPUT_PREFAB = requireAsset("../GeneratedMeshes/GuitarInput.glb") as ObjectPrefab;
 export const AMP_PREFAB = requireAsset("../GeneratedMeshes/Amp.glb") as ObjectPrefab;
 
-export const GUITAR_RIFF_TRACK = requireAsset("../GeneratedSFX/GuitarRiff.wav") as AudioTrackAsset;
+export const GUITAR_RIFF_TRACK = requireAsset("../GeneratedSFX/GuitarRiff.mp3") as AudioTrackAsset;
 export const BUTTON_CLICK_TRACK = requireAsset("../GeneratedSFX/ButtonClick.wav") as AudioTrackAsset;
 export const BYPASS_TOGGLE_TRACK = requireAsset("../GeneratedSFX/BypassToggle.wav") as AudioTrackAsset;
 export const PEDAL_REORDER_TRACK = requireAsset("../GeneratedSFX/PedalReorder.wav") as AudioTrackAsset;

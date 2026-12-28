@@ -2,7 +2,7 @@
 
 Low-latency WebSocket -> Ableton Live bridge for Keith McKay's **Signal Chain Lab** Snap SPECS AR lens.
 
-Your guitar runs straight into your audio interface and Ableton Live (near-zero audio latency). The AR pedalboard in Lens Studio / SPECS sends stomp, reorder, and knob state over WebSocket (`0.0.0.0:8765`), and this bridge drives the **K-rack** Audio Effect Rack in real time.
+Your guitar runs straight into your audio interface and Ableton Live (near-zero audio latency). The AR pedalboard in Lens Studio / SPECS sends stomp, reorder, and knob state over WebSocket (`127.0.0.1:8765`), and this bridge drives the **K-rack** Audio Effect Rack in real time.
 
 ## Quick Start
 
@@ -14,8 +14,8 @@ cd ~/Documents/SignalChainLab/bridge
 ```
 
 On startup, the bridge prints both URLs:
-- **Lens Studio Preview (same Mac):** `ws://127.0.0.1:8765`
-- **Real SPECS (same Wi-Fi):** `ws://<MAC_LAN_IP>:8765`
+- **Lens Studio Preview and SPECS:** wss://apps.eugenekite.com/signal-chain-bridge/ws
+- **Local listener:** 127.0.0.1:8765
 
 ## Backends
 
@@ -27,8 +27,9 @@ On startup, the bridge prints both URLs:
 
 ## Protocol
 
-- **Server:** `ws://0.0.0.0:8765`
-- **On connect:** Server sends `{"type":"hello","server":"scl-bridge"}`
+- **Server:** local listener 127.0.0.1:8765, exposed as wss://apps.eugenekite.com/signal-chain-bridge/ws
+- **First client message:** {"type":"auth","token":"<pairing code>"}. Unauthenticated clients are closed without receiving data.
+- **After authentication:** Server sends {"type":"hello","server":"scl-bridge"}
 - **Client sends (up to ~30 Hz):**
 
 ```json

@@ -6,7 +6,10 @@ import asyncio
 import json
 import logging
 import socket
-from dataclasses import dataclass
+import time
+from collections import deque
+from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Literal
 
 import websockets
@@ -14,6 +17,7 @@ from websockets.asyncio.server import Server, ServerConnection
 from websockets.protocol import State
 
 from .ableton_osc import AbletonOSCBackend
+from .auth import PUBLIC_URL, default_token_file, load_or_create_token, matches
 from .audio_features import AudioStreamer
 from .midi_out import MidiBackend
 from .protocol import (
@@ -48,7 +52,7 @@ def detect_lan_ip() -> str:
 
 @dataclass(frozen=True)
 class BridgeConfig:
-    host: str = "0.0.0.0"
+    host: str = "127.0.0.1"
     port: int = 8765
     mode: BridgeMode = "osc"
     osc_host: str = "127.0.0.1"
@@ -66,6 +70,9 @@ class BridgeConfig:
     audio: Literal["meter", "off"] = "meter"
     audio_device: str | None = None
     audio_channel: int | None = None
+    token_file: str | None = None
+    public_url: str = PUBLIC_URL
+    auth_timeout_s: float = 5.0
 
 
 class SCLBridgeServer:
@@ -74,6 +81,9 @@ class SCLBridgeServer:
     def __init__(self, config: BridgeConfig) -> None:
         self.config = config
         self._clients: set[ServerConnection] = set()
+        self._token: str | None = None
+        self._pending_auth = 0
+        self._auth_failures: deque[float] = deque()
         self._audio_clients: set[ServerConnection] = set()
         self._audio_sends: dict[ServerConnection, asyncio.Task[None]] = {}
         self.audio_dropped = 0
@@ -154,6 +164,8 @@ class SCLBridgeServer:
             self.midi_backend.emit(key, value)
 
     async def start(self) -> None:
+        path = Path(self.config.token_file).expanduser() if self.config.token_file else default_token_file()
+        self._token = load_or_create_token(path)
         try:
             if self.midi_backend is not None:
                 self.midi_backend.start()
@@ -181,12 +193,14 @@ class SCLBridgeServer:
             await self.stop()
             raise
 
-        lan_ip = detect_lan_ip()
         port = self.bound_port
         log.info("========================================================")
         log.info("  Signal Chain Lab Bridge v1.0.0  [mode=%s]", self.config.mode)
-        log.info("  Local (Lens Studio):  ws://127.0.0.1:%d", port)
-        log.info("  LAN   (Real Specs):   ws://%s:%d", lan_ip, port)
+        log.info("  Secure (SPECS):       %s", self.config.public_url)
+        log.info("  Local listener:       %s:%d", self.config.host, port)
+        log.info("  Pairing code file:    %s", path)
+        if self.config.host not in ("127.0.0.1", "localhost", "::1"):
+            log.info("  LAN:                  ws://%s:%d", detect_lan_ip(), port)
         log.info("  Smoothing: %.0f ms @ %.0f Hz", self.config.smooth_ms, self.config.tick_hz)
         log.info("========================================================")
 
@@ -256,7 +270,39 @@ class SCLBridgeServer:
         except Exception as exc:
             log.debug("Audio frame send failed: %s", exc)
 
+    async def _authenticate(self, ws: ServerConnection) -> bool:
+        now = time.monotonic()
+        while self._auth_failures and now - self._auth_failures[0] > 60:
+            self._auth_failures.popleft()
+        if len(self._auth_failures) >= 20 or self._pending_auth >= 20:
+            await ws.close(code=1013, reason="Try again later")
+            return False
+        self._pending_auth += 1
+        try:
+            raw = await asyncio.wait_for(ws.recv(), timeout=self.config.auth_timeout_s)
+            if isinstance(raw, bytes):
+                raw = raw.decode("utf-8")
+            data = json.loads(raw) if len(raw) <= 1024 else None
+            ok = isinstance(data, dict) and data.get("type") == "auth" and matches(data.get("token"), self._token)
+        except (asyncio.TimeoutError, ValueError, UnicodeDecodeError):
+            ok = False
+        except websockets.exceptions.ConnectionClosed:
+            return False
+        finally:
+            self._pending_auth -= 1
+        if not ok:
+            self._auth_failures.append(time.monotonic())
+            log.warning("Rejected unauthenticated bridge connection")
+            try:
+                await ws.send(json.dumps({"type": "auth_error"}))
+                await ws.close(code=1008, reason="Authentication required")
+            except websockets.exceptions.ConnectionClosed:
+                pass
+        return ok
+
     async def _handle_client(self, ws: ServerConnection) -> None:
+        if not await self._authenticate(ws):
+            return
         peer = ws.remote_address
         self._clients.add(ws)
         log.info("Lens client connected from %s (total=%d)", peer, len(self._clients))

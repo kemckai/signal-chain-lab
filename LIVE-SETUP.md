@@ -100,8 +100,8 @@ Double-click:
 ```
 
 Terminal will open and print:
-- **Local (Lens Studio):** `ws://127.0.0.1:8765`
-- **LAN (Real Specs):** `ws://<MAC_LAN_IP>:8765` *(updates automatically if your Wi-Fi IP changes)*
+- **Secure (SPECS):** wss://apps.eugenekite.com/signal-chain-bridge/ws
+- **Local listener:** 127.0.0.1:8765
 - `Connected to Ableton rack 'K-rack' (track=..., device=...): mapped 10/10 parameters`
 
 Live's bottom status bar will also flash: `SCL Bridge linked to K-rack (10/10 params)`.
@@ -110,16 +110,32 @@ Live's bottom status bar will also flash: `SCL Bridge linked to K-rack (10/10 pa
 
 ## 5. Connect from Lens Studio Preview (or Real SPECS)
 
-### In Lens Studio Preview (on your Mac)
-1. Make sure **Device Type Override** is set to **Spectacles / SPECS** (WebSockets only run in Preview with Spectacles device override).
-2. In Project Settings, make sure **Experimental APIs** is enabled (required by Snap for `ws://` local connections).
-3. In the Signal Chain Lab lens, set `bridgeUrl` to `ws://127.0.0.1:8765` and toggle **Live Mode** on.
-4. Play your guitar and stomp, sweep, or drag-reorder the AR pedals — Ableton follows in real time!
+Both Lens Studio Preview and SPECS glasses connect to wss://apps.eugenekite.com/signal-chain-bridge/ws. The VPS terminates HTTPS with a Let's Encrypt certificate and forwards the connection through a reverse SSH tunnel that the Mac opens to the VPS. No incoming ports or shared Wi-Fi network are needed.
 
-### On Real Snap SPECS Glasses
-1. Connect the glasses to the **same Wi-Fi network** as your Mac.
-2. Set the lens `bridgeUrl` to the **LAN URL** printed by `start-bridge.command` (currently `ws://<MAC_LAN_IP>:8765`).
-3. **macOS Firewall:** If macOS Firewall is enabled, allow incoming connections for `python` (in `bridge/.venv/bin/python`).
+1. Start the bridge. The tunnel starts automatically when you log in to the MacBook.
+2. Show the pairing code in Terminal:
+
+   ~~~sh
+   cd ~/Documents/SignalChainLab/bridge
+   .venv/bin/python bridge.py --show-pairing-code
+   ~~~
+
+3. In Lens Studio Preview, set **Device Type Override** to **Spectacles / SPECS**. Leave **Experimental APIs** off.
+4. Switch the lens to **Live**, enter the pairing code, and press Return. The lens saves the code on the device after the bridge accepts it. Demo mode does not connect.
+5. Play your guitar and stomp, sweep, or drag-reorder the AR pedals. Ableton follows in real time.
+
+To use another bridge, enter the other wss URL, a space, and its pairing code in the same prompt. The SignalChainLabBridgeClient component also has **Bridge Url** and **Bridge Token** inputs. Leave **Bridge Token** empty in committed and published builds.
+
+The pairing code is stored outside the repository in ~/Library/Application Support/SignalChainLab/pairing-code. Override the file with bridge.py --token-file <path> or SCL_BRIDGE_TOKEN_FILE.
+
+Tunnel commands:
+
+~~~sh
+# Stop until the next login
+launchctl bootout gui/$(id -u)/com.kemckai.signalchainlab-tunnel
+# Start again
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kemckai.signalchainlab-tunnel.plist
+~~~
 
 ---
 
@@ -181,6 +197,6 @@ If Soundflower is already installed, the same routing works with **Soundflower (
 
 ## Known Limitations & Notes
 
-- **`ws://` vs `wss://` on Snap SPECS:** Snap's `InternetModule.createWebSocket` allows `ws://` when **Experimental APIs** is enabled — great for studio use, Lens Studio Preview, and your hackathon demo video, **but lenses using `ws://` cannot be publicly published**. If you ever publish the lens, use a secure `wss://` tunnel with a trusted certificate (e.g., `cloudflared tunnel --url http://localhost:8765`, which gives a `wss://...trycloudflare.com` URL without self-signed certificate issues on SPECS OS, at the cost of ~20-40 ms extra control latency).
+- **Secure connection:** Live mode requires a secure WebSocket and an internet connection to the VPS. Control and visualization data travel through the VPS; guitar audio stays on the computer.
 - **Delay tails when reordering:** Switching chain order via Chain Selector is instant and glitch-free, but if a long delay tail is ringing in one chain and you drag the pedals into a new order, the old chain's tail will mute when the new chain becomes active.
 - **Audio tone vs analog hardware:** Ableton's `Auto Filter` + `Pedal` + `Delay` get very close to your Cry Baby, Fuzz War, and Quickstep with zero extra plugins, and you can swap any of the 3 devices inside the 6 chains for your favorite VST/AU amp/pedal plugins anytime — just re-map the same 10 macro names!
