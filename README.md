@@ -14,7 +14,7 @@ The board includes three pedals:
 
 [Watch or download the demo video](media/signal-chain-lab-demo.mp4) (1:30, 1080p) · [Captions (SRT)](media/signal-chain-lab-demo.srt)
 
-YouTube: (link coming)
+YouTube: [Watch the demo](https://youtu.be/jZp1N6XfKIk)
 
 The video shows Demo mode running in the Lens Studio preview:
 
