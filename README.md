@@ -10,6 +10,22 @@ The board includes three pedals:
 - **Death By Audio Fuzz War**
 - **IdiotBox Quickstep** momentary delay
 
+## Demo
+
+[Watch or download the demo video](media/signal-chain-lab-demo.mp4) (1:30, 1080p) · [Captions (SRT)](media/signal-chain-lab-demo.srt)
+
+YouTube: (link coming)
+
+The video shows Demo mode running in the Lens Studio preview:
+
+- Tapping a pedal opens its controls.
+- Reordering the signal chain: the wah moves past the fuzz, and the delay can go anywhere in the chain.
+- Footswitch toggles switch effects on and off.
+- Parameters are tweaked live.
+- The audio is made of recordings of a guitar riff played through the real pedals.
+
+Built in Lens Studio 5.25.
+
 ## Using the pedalboard
 
 - **Reorder:** Pinch and drag a pedal to another slot. The pedal snaps into place, and the patch cables reroute from the guitar input through all three pedals to the amp. All six pedal orders are supported.
@@ -34,7 +50,7 @@ Live mode turns the AR pedalboard into a controller for a real guitar rig. Your 
    git clone https://github.com/kemckai/signal-chain-lab.git
    ```
 
-2. Open **Lens Studio 5.25** (the project was built with 5.25.2) and open `SignalChainLab/BaseTemplate.esproj`.
+2. Open **Lens Studio 5.25** (the project was built with 5.25.2) and open `SignalChainLab/SignalChainLab.esproj`.
 3. Set the Preview device to **Spectacles / SPECS** and switch to **Interactive Preview**. Click to pinch, and use WASD / Q / E to move around.
 4. Live mode uses a secure WebSocket connection. Leave **Experimental APIs** disabled in Project Settings.
 
@@ -42,7 +58,7 @@ To use the lens on SPECS glasses, send it to your device from Lens Studio. The l
 
 ## Ableton rack
 
-Download [ableton/K-rack.adg](ableton/SCL%20Pedalboard.adg) and drag it onto an audio track in Ableton Live 12. Set the track's **Audio From** to your guitar input and set **Monitor** to **In**. The rack contains all six pedal orders, using Ableton's Auto Filter for the wah, Pedal for the fuzz, and Delay for the delay.
+Download [ableton/K-rack.adg](ableton/K-rack.adg) and drag it onto an audio track in Ableton Live 12. Set the track's **Audio From** to your guitar input and set **Monitor** to **In**. The rack contains all six pedal orders, using Ableton's Auto Filter for the wah, Pedal for the fuzz, and Delay for the delay.
 
 | # | Macro | Controls |
 | --- | --- | --- |
@@ -90,10 +106,11 @@ The lens was built with **CLAD** together with the **Lens Studio MCP**, starting
 ```text
 signal-chain-lab/
 ├── SignalChainLab/          Lens Studio project
-│   ├── BaseTemplate.esproj  Open this file in Lens Studio
+│   ├── SignalChainLab.esproj  Open this file in Lens Studio
 │   ├── Assets/              Scene, TypeScript scripts, 3D models, audio, and LEAF tests
 │   ├── Packages/            Spectacles Interaction Kit, UI Kit, and other dependencies
 │   └── Plugins/             LEAF testing plugin
+├── media/                   Demo video and captions
 ├── bridge/                  Python WebSocket-to-Ableton bridge and its tests
 ├── ableton/                 Ready-to-use K-rack rack and its generator script
 ├── devpost/                 Contest design brief

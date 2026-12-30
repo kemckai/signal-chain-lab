@@ -52,5 +52,5 @@
   InputLines:
     - // @input Asset.InternetModule internetModule
     - '// @input string bridgeUrl = "wss://apps.eugenekite.com/signal-chain-bridge/ws"'
-    - '// @input string bridgeToken = ""'
+    - // @input string bridgeToken
     - // @input float reconnectIntervalSec = 2

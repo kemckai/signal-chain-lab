@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,050
+Signal Chain Lab — by Keith McKai / Eugene Kite, for Snap Spectacles
+
+2
+00:00:06,500 --> 00:00:08,800
+A life-size AR pedalboard with wah, fuzz, and delay
+
+3
+00:00:09,250 --> 00:00:15,050
+Press Play to hear a riff recorded through the real pedals
+
+4
+00:00:15,500 --> 00:00:27,800
+Tap a pedal to open its controls
+
+5
+00:00:28,250 --> 00:00:30,850
+Reorder the signal chain: the wah moves after the fuzz
+
+6
+00:00:31,300 --> 00:00:38,000
+Footswitch toggles the effect on and off
+
+7
+00:00:38,450 --> 00:00:49,350
+Close the panel, then select the delay pedal
+
+8
+00:00:49,800 --> 00:01:02,700
+Move the delay anywhere in the chain
+
+9
+00:01:03,150 --> 00:01:17,550
+Tweak parameters live
+
+10
+00:01:18,000 --> 00:01:22,600
+Demo mode runs entirely in the Lens Studio preview
+
+11
+00:01:23,050 --> 00:01:30,100
+Signal Chain Lab on GitHub: github.com/kemckai/signal-chain-lab — Built in Lens Studio 5.25
